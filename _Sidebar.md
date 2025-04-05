@@ -11,6 +11,8 @@
         <ul>
             <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/4.4.-Daily-Scrum">4.4.</a></li>
         </ul>
+    </details>
+    <details>
         <summary>
             🤖 4.7.~4.11.
         </summary>
