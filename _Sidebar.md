@@ -1,9 +1,9 @@
-<h1> 🦷 Main Page </h1>
+<h1> 🏠 Main Page </h1>
     <ul>
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki"> 🏠 Home</a> </li>
     </ul>
 
-<h1> 🤡 Daily Scrum </h1>
+<h1> ☀️ Daily Scrum </h1>
     <details>
         <summary>
             🤖 3.31.~4.4.
