@@ -1,6 +1,6 @@
 <h1> 🦷 Main Page </h1>
     <ul>
-        <li><a href="https://github.com/rbgus2002/be-was/wiki/test"> 🏠 Home</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki"> 🏠 Home</a> </li>
     </ul>
 
 <h1> 🤡 Daily Scrum </h1>
