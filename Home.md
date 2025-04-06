@@ -2,6 +2,7 @@
 
 ### 프로젝트 기간: YYYY.MM.DD ~ (예: 2025.00.00 ~ ) <br>
 ### [서비스 바로가기](your-link)
+### [기획 바로가기](https://www.figma.com/design/2cKdYhvEiI0YnsYGB1rmVG/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=2273-540548&p=f&t=HYrg5rTfMXIyBGfA-0)
 
 <br>
 
@@ -35,8 +36,14 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| 이름 (예: void.yeon) | 백엔드 | - |
-| 이름 | 프론트엔드 | - |
+| gray.chang(장예훈) | 백엔드 | 팀장 |
+| zwen.ji(지원재) | 프론트엔드 | - |
+| simon.lee(이상원) | 인공지능 | - |
+| noah.kim(김다현) | 인공지능 | - |
+| zero.yoon(윤서영) | 클라우드 | - |
+| aaron.lee(이유성) | 클라우드 | - |
+
+
 
 <br>
 
