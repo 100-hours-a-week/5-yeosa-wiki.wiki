@@ -2,7 +2,7 @@
 
 ### 프로젝트 기간: YYYY.MM.DD ~ (예: 2025.00.00 ~ ) <br>
 ### [서비스 바로가기](your-link)
-### [기획 바로가기](https://www.figma.com/design/2cKdYhvEiI0YnsYGB1rmVG/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=2273-540548&p=f&t=HYrg5rTfMXIyBGfA-0)
+### [기획 피그마 바로가기](https://www.figma.com/design/2cKdYhvEiI0YnsYGB1rmVG/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=2273-540548&p=f&t=HYrg5rTfMXIyBGfA-0)
 
 <br>
 
@@ -19,8 +19,8 @@
 <br>
 
 ## 프로젝트 소개
-- **이름**: 프로젝트 이름
-- **목표**: (서비스가 해결하고자 하는 문제 또는 목적)
+- **이름**: 온기
+- **목표**: 스마트한 사진정리 기반 SNS
 
 <br>
 
