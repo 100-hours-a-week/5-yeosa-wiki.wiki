@@ -19,16 +19,15 @@
 <br>
 
 ## 프로젝트 소개
-- **이름**: 온기
+- **이름**: 온기(온세상의 기록)
 - **목표**: 스마트한 사진정리 기반 SNS
 
 <br>
 
 ## 주요 기능
-- 기능 1 (예: 모임 개설 / 참여 / 삭제)
-- 기능 2
-- 기능 3
-- 기능 4
+- AI 기반 사진 태깅 후 정리 기능
+- 각 앨범별 방문지역 표시
+- 카카오톡을 통한 앨범 공유기능
 
 <br>
 
@@ -52,7 +51,7 @@
 | 분류 | 기술 |
 |------|------|
 | Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
+| Backend | Spring Boot |
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
 
 <br>
@@ -61,10 +60,10 @@
 
 | 기간 | 주요 작업 |
 |------|-----------|
-| MM/DD ~ MM/DD | 기획 |
-| MM/DD ~ MM/DD | 디자인 |
-| MM/DD ~ MM/DD | 개발 |
-| MM/DD ~ MM/DD | 테스팅 및 배포 |
+| 03/31 ~ 04/09 | 기획 |
+| 04/09 ~ 04/18 | 설계 |
+| 04/21 ~ 05/02 | MVP 개발 및 배포 |
+| MM/DD ~ MM/DD | 업데이트 |
 
 <br>
 
@@ -74,7 +73,7 @@
 <br>
 
 ## API 명세서
-- [Google Sheet](#)
+- [Google Sheet](https://docs.google.com/spreadsheets/d/1aBDJPClibODKuk0cEdzjs10WZNpJjNYzicrsWxYVgtc/edit?gid=1878554884#gid=1878554884)
 
 <br>
 
