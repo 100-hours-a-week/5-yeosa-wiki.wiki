@@ -16,6 +16,7 @@
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Roadmap"> 🛣️ Roadmap</a> </li>
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Release%E2%80%90Planning"> 📝 Release Planning</a> </li>
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Product%E2%80%90Backlog"> 🍀 Product Backlog</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Spring-Planning"> 🏃 Sprint Planning</a> </li>
     </ul>
 <h1> Daily Scrum </h1>
     <details>
