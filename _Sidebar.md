@@ -6,7 +6,7 @@
 <h1> 📖 Wiki </h1>
     <ul>
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Frontend-Wiki"> 🗒️ Frontend Wiki</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Backend-Wiki"> ⚙️ Backlend Wiki</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Backend-Wiki"> ⚙️ Backend Wiki</a> </li>
     </ul>
 
 <h1> 📽️ Project Planning</h1>
