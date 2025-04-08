@@ -19,4 +19,5 @@
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Product%E2%80%90Backlog"> 🍀 Product Backlog</a> </li>
          ------------------------------
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Planning"> 🏃 Sprint Planning</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Backlog"> 📔 Sprint Backlog</a> </li>
     </ul>
