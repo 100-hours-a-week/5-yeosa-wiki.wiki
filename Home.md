@@ -1,6 +1,6 @@
 # 온세상의 기록, 온기(Ongi)
 
-### 프로젝트 기간: 2025.03.31 ~  <br>
+### 프로젝트 기간: 2025.03.31 ~ present <br>
 ### [서비스 바로가기](your-link)
 ### [기획 피그마 바로가기](https://www.figma.com/design/2cKdYhvEiI0YnsYGB1rmVG/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EB%A7%88?node-id=2273-540548&p=f&t=HYrg5rTfMXIyBGfA-0)
 
