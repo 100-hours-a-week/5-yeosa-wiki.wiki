@@ -5,7 +5,6 @@
 
 <h1> 📽️ Project Planning</h1>
     <ul>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Vision"> 🌙 Vision</a> </li>
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Roadmap"> 🛣️ Roadmap</a> </li>
          ------------------------------
         <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Service-Planning"> 🚚 Service Planning</a> </li>
