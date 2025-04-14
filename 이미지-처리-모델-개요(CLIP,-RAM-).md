@@ -1,3 +1,20 @@
+# CLIP vs RAM++: 이미지 태깅 모델 비교 요약
+
+| 항목 | **CLIP** | **RAM++** |
+| --- | --- | --- |
+| **출시** | 2021 (OpenAI) | 2023 (Xinyu Huang 외) |
+| **모델 구조** | Vision Transformer (ViT-B/32 등) + Text Transformer | Swin Transformer (Large) + BERT Encoder |
+| **입력 형식** | 이미지 + 텍스트 쌍 (e.g. “a photo of a cat”) | 이미지만 입력 |
+| **출력 방식** | 이미지와 텍스트의 cosine similarity로 가장 유사한 텍스트 선택 | 사전 정의된 4,585개 태그에 대해 multi-label 분류 (sigmoid로 확률 예측) |
+| **태깅 방식** | Open vocabulary (프롬프트에 따라 자유롭게 태깅 가능) | Fixed vocabulary (정해진 태그셋 기반 자동 태깅) |
+| **텍스트 처리** | CLIP의 text encoder로 직접 입력된 프롬프트 임베딩 | 사전 학습된 4585개 태그에 대한 label classifier 사용 (텍스트 임베딩은 inference에 사용되지 않음) |
+| **모델 크기** | ViT-B/32 기준 약 151M 파라미터 | Swin-L 기반으로 약 200M 이상 추정 |
+| **추론 속도** | 빠름 (batch inference에 매우 최적화) | 느림 (리소스 많이 소모) |
+| **장점** | - 자유로운 텍스트 입력 가능- 다양한 zero-shot 태스크 가능- 빠른 추론 | - 높은 정확도- 세밀한 태그셋 제공- 텍스트 없이 이미지만으로 태깅 가능 |
+| **단점** | - 태그 정제 필요 (프롬프트 설계 중요)- 구체성 낮은 경우도 있음 | - 느린 추론 속도- 태그셋 고정- 커스텀 태그 추가 어려움 |
+
+---
+
 # RAM++
 
 ## 📌 RAM++ (Recognize Anything Plus) 요약
