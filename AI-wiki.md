@@ -13,7 +13,7 @@
 
 ## 🚀 03. 사용 모델 검토
 - 이미지 임베딩(CLIP vs RAM++)
-  - 모델 개요
+  - [모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94(CLIP,-RAM-))
   - 성능 테스트
 
 ## 📦 04. API 설계
