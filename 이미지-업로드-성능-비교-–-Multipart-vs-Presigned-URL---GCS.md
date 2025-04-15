@@ -42,17 +42,12 @@
 
 ## 📷 결과 그래프
 
-### 📌 Multipart 방식 결과
+### 📌 Multipart 방식 결과 Presigned URL + GCS 방식 결과
 
-![Multipart 1](attachment:3c6db063-e2d4-4346-8fae-e491737e9121:스크린샷_2025-04-15_오후_9.02.47.png)
-
-![Multipart 2](attachment:29b8583e-b4df-4aa8-91bf-07bc86e961cf:스크린샷_2025-04-15_오후_9.01.12.png)
-
-### 📌 Presigned URL + GCS 방식 결과
-
-![Presigned 1](attachment:4266a4e6-cfd8-4d59-b9e2-8ac81360999d:스크린샷_2025-04-15_오후_9.00.40.png)
-
-![Presigned 2](attachment:eb5e4f92-700f-4264-a462-29842e487cb8:스크린샷_2025-04-15_오후_9.01.41.png)
+![image](https://github.com/user-attachments/assets/fb744845-b83f-4c96-91ea-840455fa9297)
+![image](https://github.com/user-attachments/assets/33bbc24c-70ed-490d-9400-ee342fc76755)
+![image](https://github.com/user-attachments/assets/64a26cd0-ac81-4c97-96f3-e2def1c0c50a)
+![image](https://github.com/user-attachments/assets/f38f93c1-8dcd-4d46-8f8c-3919fd079b19)
 
 ---
 
