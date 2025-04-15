@@ -121,7 +121,7 @@ deploy |
 <br />
 
 ## ERD
-> ERD 이미지 또는 링크 삽입
+> [ERD 설계 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/ERD-%EC%84%A4%EA%B3%84)
 
 <br />
 
