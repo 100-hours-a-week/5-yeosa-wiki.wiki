@@ -1,4 +1,5 @@
 # ai 파트 개발 컨벤션
+<br>
 
 ## PEP8의 주요 규칙 요약
 
@@ -11,6 +12,7 @@
 | **공백 사용** | 연산자 앞뒤에는 공백, 괄호 안쪽은 공백 ❌ |
 | **이름 규칙** | `함수, 변수: snake_case`, `클래스: PascalCase` |
 | **docstring** | 함수/클래스에는 설명용 주석 (트리플 따옴표) 추가 |
+<br>
 
 ### 줄 간격 예시
 
@@ -28,6 +30,7 @@ def save_to_file(data):
     with open("data.json", "w") as f:
         json.dump(data, f)
 ```
+<br>
 
 ### **임포트 정렬 예시**
 
@@ -40,6 +43,7 @@ import requests
 
 from app.models import User
 ```
+<br>
 
 ### **공백 사용 예시**
 
@@ -62,12 +66,13 @@ func( x , y )
 | 클래스 | `PascalCase` | `UserService` |
 | 상수 | `UPPER_SNAKE_CASE` | `DEFAULT_TIMEOUT` |
 | 모듈/파일명 | `snake_case.py` | `user_service.py` |
+<br>
 
 ### **코딩 규칙, 함수/클래스 명명 규칙 정의**
 
 - 함수는 동사형: `get_user_info`, `send_email`
 - 클래스는 명사형: `UserService`, `EmailSender`
-
+<br>
 
 ## ✍️ Type hint는 필수
 
@@ -79,7 +84,7 @@ def get_user(user_id: int) -> Optional[User]:
 - **함수 인자, 반환값에 모두 명시**
 - 타입 모호할 경우 → `Any` 또는 `Union`, `Literal` 등 사용
 - `None` 반환 가능 시 → `Optional[Type]` 또는 `-> None`
-
+<br>
 
 ## 📝 주석 & Docstring 스타일
 
@@ -87,6 +92,7 @@ def get_user(user_id: int) -> Optional[User]:
 | --- | --- | --- |
 | **Docstring (`"""`)** | 함수/클래스/모듈의 **기능, 입력, 출력 설명** | `def func(): """..."""` |
 | **일반 주석 (`#`)** | 코드 내부의 **구현 설명, 예외 처리 이유 등** | `# 예외 처리 로직` |
+<br>
 
 ### ▶️ Docstring 규칙
 
@@ -108,6 +114,7 @@ def add(a: int, b: int) -> int:
         int: 두 수의 합
     """
 ```
+<br>
 
 ### ▶️ 주석 규칙
 
@@ -119,7 +126,7 @@ def add(a: int, b: int) -> int:
 | `# HACK:` | 임시 코드, 추후 개선 필요 | `# HACK: 간단한 우회로 처리함` |
 | `# WARN:` | 경고, 주의 사항 (비용 큼, 느림 등) | `# WARN: 이 함수는 매우 느립니다.` |
 | 일반 주석 | 구현 설명, 흐름 설명, 예외 처리 이유 등 | `# 파일이 없으면 기본값으로 생성` |
-
+<br>
 
 ## ⛏️ PEP8 적용 도구
 
