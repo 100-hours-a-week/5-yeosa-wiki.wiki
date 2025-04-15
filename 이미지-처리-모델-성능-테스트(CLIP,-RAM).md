@@ -46,6 +46,7 @@
 - 모든 테스트는 **같은 100장 이미지**에 대해 수행됨
 
 ---
+# 테스트 결과
 
 ## 📊 CLIP vs RAM++ (임베딩 + 태깅) 성능 테스트 결과 (100장 기준)
 
@@ -66,7 +67,7 @@
 
 ---
 
-## ✅ 1. **총 시간 (Total Time)** 기준 비교
+### ✅ 1. **총 시간 (Total Time)** 기준 비교
 
 ![토탈1](https://github.com/user-attachments/assets/86b61cf0-c94e-4a62-8fa4-ead46c1e9701)
 
@@ -81,7 +82,7 @@
 
 ---
 
-## ✅ 2. **1장당 평균 시간 (Avg Time/Image)** 기준 비교
+### ✅ 2. **1장당 평균 시간 (Avg Time/Image)** 기준 비교
 
 ![토탈2](https://github.com/user-attachments/assets/944b2c11-61d7-4635-ba6d-0f55b6d107b8)
 
@@ -95,7 +96,7 @@
 
 ---
 
-## ✅ 3. **GPU 메모리 사용량** 기준 비교
+### ✅ 3. **GPU 메모리 사용량** 기준 비교
 
 ![토탈3](https://github.com/user-attachments/assets/e54a7c78-4237-4b52-9540-8416f5befea2)
 
@@ -110,7 +111,7 @@
 
 ---
 
-## ✅ 4. **CPU 사용률 (CPU Utilization)** 기준 비교
+### ✅ 4. **CPU 사용률 (CPU Utilization)** 기준 비교
 
 ![토탉4](https://github.com/user-attachments/assets/d31f5ad8-925a-402c-8085-85558f409060)
 
