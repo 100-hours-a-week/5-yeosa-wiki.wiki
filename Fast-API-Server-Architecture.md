@@ -31,7 +31,7 @@ app/
 
 ## 흐름 요약
 
-### 1. 앨범 생성 요청 (`POST /api/v1/album/create`)
+### 1. 앨범 생성 요청 (`POST /api/v1/album`)
 
 - `album_router.py` → `album_controller.py` →
     
@@ -59,7 +59,7 @@ app/
 
 ```
 
-### 2. 스타일 변환 요청 (`POST /api/v1/style/transform`)
+### 2. 스타일 변환 요청 (`POST /api/v1/style`)
 
 - `style_router.py` → `style_controller.py`
     
