@@ -213,6 +213,10 @@ terraform/
 
 ---
 
+## 📖 과제
+- [Cloud 1단계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki-%E2%80%90-1%EB%8B%A8%EA%B3%84)
+
+
 ## 📎 참고 링크
 
 - [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
