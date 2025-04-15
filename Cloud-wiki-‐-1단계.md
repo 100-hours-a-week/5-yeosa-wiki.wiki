@@ -32,7 +32,7 @@
 
 | 역할 | 머신 타입 | 사양 | 예상 월 요금 |
 | --- | --- | --- | --- |
-| Web 서버 (Nginx + React + Spring Boot) | `e2-standard-4` | 4vCPU / 16GB RAM | 약 $106.56 |
+| Web 서버 (Nginx + React + Spring Boot) | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
 | AI CPU 서버 | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
 | AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
 
