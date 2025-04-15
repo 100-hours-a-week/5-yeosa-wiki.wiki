@@ -15,7 +15,7 @@
 - 이미지 임베딩(CLIP vs RAM++)
   - [모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94(CLIP,-RAM-))
   - [성능 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8(CLIP,-RAM))
-  - 병목 요소 식별
+  - [병목 요소 식별](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EB%B3%91%EB%AA%A9-%EC%9A%94%EC%86%8C-%EC%8B%9D%EB%B3%84)
 
 ## 📦 04. API 설계
 - [스타일 변환 API 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8A%A4%ED%83%80%EC%9D%BC-%EB%B3%80%ED%99%98-API-%EC%84%A4%EA%B3%84)
