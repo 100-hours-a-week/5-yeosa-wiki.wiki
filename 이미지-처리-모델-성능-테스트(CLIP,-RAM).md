@@ -1,7 +1,4 @@
-# 최종 테스트 설계
-
-상위 작업: CLIP vs RAM++ 임베딩 테스트 (https://www.notion.so/CLIP-vs-RAM-1d3c703e970580ca9432f4c2f3c11b15?pvs=21)
-진행 상태: 시작 전
+# 테스트 설계
 
 ## 🧪 이미지 태깅 성능 비교 테스트 설계 요약
 
