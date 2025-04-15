@@ -15,6 +15,7 @@ app/
 │   ├── album/
 │   │   ├── preprocess.py               # 사진 전처리
 │   │   ├── embedding_service.py        # 이미지 임베딩 추출
+│   │   ├── person_clustering.py        # 사람 분류 (군집화)
 │   │   ├── duplicate_detection.py      # 중복 사진 판별
 │   │   └── tagging_service.py          # 태깅 처리 (ex. beach, food)
 │   └── style/
