@@ -10,13 +10,30 @@
 | provider      | varchar(50)  | NOT NULL         | OAuth 제공자 이름 (kakao 등) |
 | provider_id   | varchar(20)  | NOT NULL         | OAuth 제공자의 고유 유저 ID |
 | nickname      | varchar(30)  | NOT NULL         | 사용자 닉네임 (최대 30자) |
-| profile_image | varchar(512) | NOT NULL, 기본값: `/default_img` | 기본 프로필 이미지(카톡 프로필이미지가 없을 경우) |
+| profile_image | varchar(512) | NOT NULL | 기본값 : 기본 프로필 이미지(카톡 프로필이미지가 없을 경우 / 카톡 프로필이미지 있으면 그거 씀) |
 |email|varchar(320)|NOT NULL|OAuth를 통해 제공받는 이메일|
 |created_at|timestamp|NOT NULL||
 |updated_at|timestamp|NOT NULL||
 |status|enum|NOT NULL, 기본값: `ACTIVE`|회원이 탈퇴하면 `RESIGNED`, 기본값은 `ACTIVE`의 enum class|
+| 제약조건      | -            | UNIQUE(provider, provider_id)                   | 소셜 로그인 유일 식별자 조합 |
 
 * 현재 서비스는 kakao OAuth만 구현하지만 향후 다른 OAuth를 적용할 것을 고려(google, github 등)하여  provider 관련 정보를 같은 테이블에 저장
+* 이메일은 공식문서 참고(rfc2821상 이메일은 최대 320자) 
+
+---
+
+## Follow(팔로우)
+
+| 필드명       | 타입      | 제약조건                               | 설명 |
+|--------------|-----------|----------------------------------------|------|
+| id           | bigint    | PK, NOT NULL, Auto Increment           | 팔로우 ID |
+| follower_id  | bigint    | FK → User.id, NOT NULL                 | 팔로우를 건 유저 ID |
+| following_id | bigint    | FK → User.id, NOT NULL                 | 팔로우 당한 유저 ID |
+| created_at   | timestamp | NOT NULL                               | 팔로우 시각 |
+| 제약조건     | -         | UNIQUE (follower_id, following_id)     | 유저 간 중복 팔로우 금지 |
+
+* 유저가 유저 스스로를 다대다 매핑하는 형태, 그 중간을 Follow로 매핑
+* created_at 컬럼으로 팔로우를 언제 걸었는지 확인가능
 
 ---
 
@@ -28,8 +45,10 @@
 | user_id    | bigint | FK → User.id     | 유저 ID |
 | album_id   | bigint | FK → Album.id    | 앨범 ID |
 | role       | enum   | NOT NULL         | 앨범 권한 (OWNER, NORMAL) |
+| 제약조건   | -        | UNIQUE(user_id, album_id)            | 유저가 같은 앨범에 중복 참여 불가 |
 
-> 앨범 생성자는 OWNER, 초대받은 사용자는 NORMAL 권한을 가집니다.
+* 앨범 생성자는 OWNER, 앨범에 초대받은 사용자는 NORMAL 권한을 가짐
+* 각 앨범에 대한 유저들의 권한을 각기 다르게 설정하기 위해 유저와 앨범 사이에 테이블을 추가하여 다대다 관계 구현
 
 ---
 
@@ -38,10 +57,11 @@
 | 필드명      | 타입        | 제약조건    | 설명 |
 |-------------|-------------|--------------|------|
 | id          | bigint      | PK, NOT NULL | 앨범 ID |
-| album_name  | varchar(120)| NOT NULL     | 앨범 이름 |
+| album_name  | varchar(12)| NOT NULL     | 앨범 이름 |
 | created_at  | timestamp   | NOT NULL     | 생성일 |
 | deleted_at  | timestamp   | NULL         | 삭제일 |
 | is_deleted  | bool        | NULL         | 삭제 여부 |
+* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 
 ---
 
@@ -51,7 +71,7 @@
 |---------------|--------------|------------------|------|
 | id            | bigint       | PK, NOT NULL     | 사진 ID |
 | album_id      | bigint       | FK → Album.id    | 앨범 ID |
-| image_url     | varchar(512) | NOT NULL         | S3 이미지 저장 URL |
+| image_url     | varchar(1024) | NOT NULL         | S3 이미지 저장 URL |
 | tag           | varchar(8)   | NULL             | AI 이미지 태그 |
 | is_duplicated | bool         | 기본값: false    | 중복 사진 여부 |
 | is_shaky      | bool         | 기본값: false    | 흔들린 사진 여부 |
@@ -59,6 +79,27 @@
 | created_at    | datetime     | NOT NULL         | 사진 생성일 |
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
+| is_deleted  | bool        | NULL         | 삭제 여부 |
+* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+* 사진 생성일과 위도, 경도는 사진 메타데이터에서 추출, 메타데이터가 없을 수도 있으니 null 허용
+* 사진 메타데이터랑 장소를 분리한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
+* image_url은 프론트에서 백으로 반환하는 값, presigned-url 방식 채택 예정 / 기존 varchar(512) -> varchar(1024)로 변경
+    * 서명 알고리즘, 인코딩된 인증정보, 요청 타임스탬프, 시그니처 등이 포함되어 
+
+---
+
+### Place(장소)
+
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | bigint | PK, NOT NULL, Auto Increment | 장소 ID
+| picture_id      | bigint       | FK → Picture.id    | 사진 ID |
+sido | varchar(15) | NULL | 시/도 명
+gu | varchar(15) | NULL | 구/군 명
+dong | varchar(15) | NULL | 동/읍/면 명
+* 우리나라에서 가장 긴 지역명이 13자리임. 만일을 대비하여 제한을 15자로 설정
+* 시, 구, 동은 picture의 latitude, longitude를 kakaomap api를 사용하여 변환한 region1~3을 사용
+* 사진의 메타데이터가 없을 수도 있고, kakaomap api 특성 상 바다에서 찍은 경우 응답 결과에 아무것도 시현되지 않으므로(`documents.length == 0`) 해당 상황 반영하여 null 허용 
 
 ---
 
@@ -71,6 +112,8 @@
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
+| is_deleted  | bool        | NULL         | 삭제 여부 |
+* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 
 ---
 
@@ -81,3 +124,31 @@
 | id         | bigint | PK, NOT NULL           | 피드-사진 ID |
 | picture_id | bigint | FK → Picture.id        | 사진 ID |
 | feed_id    | bigint | FK → Feed.id           | 피드 ID |
+| 제약조건      | -            | UNIQUE(picture_id, feed_id) | 하나의 피드에 동일 사진이 여러번 등록되면 안됨 |
+
+--- 
+## FeedLike(좋아요)
+
+| 필드명     | 타입      | 제약조건                               | 설명 |
+|------------|-----------|----------------------------------------|------|
+| id         | bigint    | PK, NOT NULL, Auto Increment           | 좋아요 ID |
+| user_id    | bigint    | FK → User.id, NOT NULL                 | 좋아요 누른 유저 ID |
+| feed_id    | bigint    | FK → Feed.id, NOT NULL                 | 좋아요 대상 피드 ID |
+| created_at | timestamp | NOT NULL                               | 좋아요 누른 시각 |
+| 제약조건   | -         | UNIQUE (user_id, feed_id)              | 유저가 동일 피드에 중복 좋아요 금지 |
+
+* 
+
+--- 
+## Comment(댓글)
+
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | bigint | PK, NOT NULL, Auto Increment | 댓글 ID
+feed_id | bigint | FK → Feed.id, NOT NULL | 피드 ID
+user_id | bigint | FK → User.id, NOT NULL | 작성자 유저 ID
+content | text | NOT NULL | 댓글 내용
+created_at | timestamp | NOT NULL | 작성 시각
+updated_at | timestamp | NOT NULL | 수정 시각
+
+--- 
