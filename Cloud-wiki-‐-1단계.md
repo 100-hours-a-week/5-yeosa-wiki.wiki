@@ -41,7 +41,7 @@
 | 단계 | 작업 내용 | 담당자 | 도구/명령어 | 예상 시간 |
 | --- | --- | --- | --- | --- |
 | 1 | 기존 프로세스 중지 | Cloud | `sudo kill -9 <PID>` 또는 `pkill -f jar` | 1분 |
-| 2 | jar 파일 빌드 | Backend | `./gradlew bootJar` | 1분 |
+| 2 | jar 파일 빌드 | Backend | `./gradlew clean build` | 1분 |
 | 3 | jar 파일 전송 | Backend | `scp build/libs/app.jar ubuntu@<IP>:/home/ubuntu/app` | 1분 |
 | 4 | jar 파일 실행 | Cloud | `java -jar /home/ubuntu/app/app.jar &` | 1분 |
 | 5 | React 빌드 | Frontend | `npm run build` | 1분 |
