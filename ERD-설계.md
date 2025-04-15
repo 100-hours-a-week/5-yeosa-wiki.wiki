@@ -10,7 +10,13 @@
 | provider      | varchar(50)  | NOT NULL         | OAuth 제공자 이름 (kakao 등) |
 | provider_id   | varchar(20)  | NOT NULL         | OAuth 제공자의 고유 유저 ID |
 | nickname      | varchar(30)  | NOT NULL         | 사용자 닉네임 (최대 30자) |
-| profile_image | varchar(512) | NOT NULL, 기본값: `/default_img` | 기본 프로필 이미지 (없을 시 Kakao 프로필 이미지 사용) |
+| profile_image | varchar(512) | NOT NULL, 기본값: `/default_img` | 기본 프로필 이미지(카톡 프로필이미지가 없을 경우) |
+|email|varchar(320)|NOT NULL|OAuth를 통해 제공받는 이메일|
+|created_at|timestamp|NOT NULL||
+|updated_at|timestamp|NOT NULL||
+|status|enum|NOT NULL, 기본값: `ACTIVE`|회원이 탈퇴하면 `RESIGNED`, 기본값은 `ACTIVE`의 enum class|
+
+* 현재 서비스는 kakao OAuth만 구현하지만 향후 다른 OAuth를 적용할 것을 고려(google, github 등)하여  provider 관련 정보를 같은 테이블에 저장
 
 ---
 
