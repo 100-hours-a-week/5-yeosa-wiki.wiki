@@ -53,6 +53,7 @@ if(a==b)
 func( x , y )
 ```
 
+
 ## 네이밍 컨벤션
 
 | 항목 | 컨벤션 예시 | 규칙 |
@@ -67,6 +68,7 @@ func( x , y )
 - 함수는 동사형: `get_user_info`, `send_email`
 - 클래스는 명사형: `UserService`, `EmailSender`
 
+
 ## ✍️ Type hint는 필수
 
 ```python
@@ -77,6 +79,7 @@ def get_user(user_id: int) -> Optional[User]:
 - **함수 인자, 반환값에 모두 명시**
 - 타입 모호할 경우 → `Any` 또는 `Union`, `Literal` 등 사용
 - `None` 반환 가능 시 → `Optional[Type]` 또는 `-> None`
+
 
 ## 📝 주석 & Docstring 스타일
 
@@ -116,6 +119,7 @@ def add(a: int, b: int) -> int:
 | `# HACK:` | 임시 코드, 추후 개선 필요 | `# HACK: 간단한 우회로 처리함` |
 | `# WARN:` | 경고, 주의 사항 (비용 큼, 느림 등) | `# WARN: 이 함수는 매우 느립니다.` |
 | 일반 주석 | 구현 설명, 흐름 설명, 예외 처리 이유 등 | `# 파일이 없으면 기본값으로 생성` |
+
 
 ## ⛏️ PEP8 적용 도구
 
