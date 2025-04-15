@@ -1,8 +1,10 @@
 ### 유사 사이트 필사, 아이디어 구체화 : [피그잼 바로가기](https://www.figma.com/board/5OPBqiH2LrQLQrVlYOLJjy/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EC%9E%BC?node-id=63-516&t=yegaE9Y5zgr3zHOL-0)
+<img width="1186" alt="스크린샷 2025-04-15 13 19 28" src="https://github.com/user-attachments/assets/66de350b-c63b-49d0-b112-f2e8c4afa5ea" />
 
 ---
 
 ### 자료조사
+* 정리된 버전은 피그잼에서 확인 가능, [피그잼 바로가기](https://www.figma.com/board/5OPBqiH2LrQLQrVlYOLJjy/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EC%9E%BC?node-id=0-1&p=f&t=hSkFpiQbLhVJrD36-0)
 
 | 신뢰도 | 조사종류 | 제목 | 작성자 | 자료 작성 날짜 | 내용 | 생각 | 링크 | 정리 날짜 |
 |--------|----------|------|--------|----------------|------|------|------|------------|
@@ -26,6 +28,8 @@
 ----
 
 ### 문제정의
+* 정리된 버전은 피그잼에서 확인 가능, [피그잼 바로가기](https://www.figma.com/board/5OPBqiH2LrQLQrVlYOLJjy/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EC%9E%BC?node-id=0-1&p=f&t=hSkFpiQbLhVJrD36-0)
+
 | 질문 | 정의 |
 |------|------|
 | 만들고 싶은 서비스는 무엇인가요? | - 여행 사진을 태그로 그룹화하고 디자인적으로 배치하여 공유하는 SNS 서비스<br>- 여행 사진을 기반으로 여행을 기록, 계획, 공유하는 아카이빙 + 일정 생성 플랫폼<br>- 여행 중 찍은 사진을 지도 기반으로 정리하고 공유하는 서비스<br>- 여행 후 포토북 제작까지 가능한 종합 여행 기록 서비스 |
@@ -41,6 +45,8 @@
 ---
 
 ### 경쟁사 분석
+* 정리된 버전은 피그잼에서 확인 가능, [피그잼 바로가기](https://www.figma.com/board/5OPBqiH2LrQLQrVlYOLJjy/5%EC%A1%B0-%ED%94%BC%EA%B7%B8%EC%9E%BC?node-id=0-1&p=f&t=hSkFpiQbLhVJrD36-0)
+
 | 서비스명 | 회사명 | 출시일 | 슬로건 | 홈페이지 링크 | 월간 트래픽 | 누적 투자 금액 | 장점 | 단점 | 넥스트유니온 링크 | 더브이씨 링크 | 혁신의숲 링크 | 작성일 |
 |----------|--------|--------|--------|----------------|--------------|------------------|------|------|-------------------|----------------|----------------|--------|
 | Instagram | Meta | 2010.10.6. | Connection is evolving and so are we. | [링크](https://www.instagram.com/) | 69억 | * | - 독보적인 유저 수<br>- 간단하지만 매력적인 디자인<br>- 피드 올리기 간편 | 여행 특화 기능 부재 | - | - | - | 2025.04.02 |
