@@ -147,7 +147,7 @@ def add(a: int, b: int) -> int:
     - **미사용 변수, import, 중복 변수 선언** 등 불필요한 코드 제거 유도
     - 함수, 변수, 클래스가 올바른 네이밍 패턴(`snake_case`, `PascalCase`)을 따르는지 검사
     - import 순서 정렬
-<br>
+<br>  
 
 # 🔍 AI 파트 로깅 컨벤션
 
