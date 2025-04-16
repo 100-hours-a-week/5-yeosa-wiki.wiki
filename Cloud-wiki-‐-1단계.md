@@ -42,7 +42,7 @@
 
 ![5-ys-MVP-v2](https://github.com/user-attachments/assets/31ce0e81-769f-4674-aced-e5ae8c8c1e57)
 
-간단한 구조도: `단일 GCP VM` → `nginx → frontend → backend → DB`
+간단한 구조도: `단일 GCP VM` → `nginx → frontend → backend → DB` -> `AI`
 
 구성 요약:
 
@@ -99,6 +99,7 @@
 4. **롤백 어려움**: 배포 실패 시 빠르게 되돌릴 수 있는 구조가 없음
 5. **확장성 부족**: 멀티 인스턴스 운영 시 복잡도 상승
 6. **다운타임**: 약 2~3분
+
 
 ## Big Bang 배포 개선방안은?
 
