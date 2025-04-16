@@ -59,7 +59,7 @@
     - k6를 활용한 병목 지점 분석 및 최적화
 - **아키텍처:** GCE + GCS
 
-➡️ [[1차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/1.md)]
+➡️ [[1차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki.wiki.git)]
 
 ---
 
