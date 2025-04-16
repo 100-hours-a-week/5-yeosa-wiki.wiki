@@ -108,8 +108,3 @@
 3. **CI/CD 자동화**: GitHub Actions → jar 빌드 및 서버로 자동 전송, React도 빌드 후 자동 업로드
 4. **API 비동기 처리 전환**: GCP Pub/Sub 또는 Kafka 등 메시징 큐 도입으로 이미지 업로드 → 태깅 작업 비동기화
 5. **보안강화**: 외부 접근은 Nginx에서만 허용, DB/AI 서버는 내부 통신만 허용 (VPC 설정 개선)
-
----
-
-### **추가 자료(선택)**
-S3 도입배경 성능지표 - [이미지 업로드 성능 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)
