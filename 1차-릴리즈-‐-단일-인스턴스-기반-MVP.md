@@ -3,11 +3,12 @@
 <hr>
 <h2><strong>과제</strong></h2>
 <p>
-[1단계 - Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)
+## 과제
 
-</p>
-<p>[2단계]</p>
-<p>[3단계]</p>
+[[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)  
+[2단계 - Docker 기반 3-Tier 구축]  
+[3단계 - EKS 기반 마이그레이션]
+
 <hr>
 <h2>🐈기술 선정 배경</h2>
 <p>S3 도입 - <a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS">이미지 업로드 성능 비교</a>
