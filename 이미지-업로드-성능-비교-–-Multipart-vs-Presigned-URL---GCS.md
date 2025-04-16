@@ -1,5 +1,5 @@
 # 📸 Multipart vs Presigned URL + GCS
-##  이미지 업로드 성능 비교 – 
+##  이미지 업로드 성능 비교
 
 ## 📝 개요
 
