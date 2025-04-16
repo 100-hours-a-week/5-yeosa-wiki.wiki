@@ -28,7 +28,7 @@
 - 단일 인스턴스 **nginx(proxy server)-front-back-db** 구축
 - AI 모델이 들어갈 GPU 인스턴스
 - 정적 파일 **Presigned URL**로 S3에 저장 후 서버에서 호출
-- 현재 서비스는 GCP의 단일 VM 인스턴스를 사용하여 배포되고 있으며, 모든 구성 요소(frontend, backend, DB)는 동일 인스턴스 내부에서 동작
+- 현재 서비스 웹의 모든 구성 요소(frontend, backend, DB)는 동일 인스턴스 내부에서 동작하고, AI 경량 모델은 CPU서버에서 동작하고, 대형 모델은 GPU서버로 분리되어 처리 
 
 | 역할 | 머신 타입 | 사양 | 예상 월 요금 |
 | --- | --- | --- | --- |
