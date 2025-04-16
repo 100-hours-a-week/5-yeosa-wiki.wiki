@@ -5,6 +5,10 @@
 
 ---
 
+### ERD 클라우드 : [바로가기](https://www.erdcloud.com/d/fxJadrpQybQtygLgt)
+
+---
+
 ## 1. User(유저)
 
 | 필드명        | 타입         | 제약조건        | 설명 |
