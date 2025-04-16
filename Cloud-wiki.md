@@ -1,225 +1,97 @@
-# 🌩️ Cloud Infrastructure Wiki
+# 🚀 프로젝트 릴리즈 기록 및 위키 메인 페이지
 
-이 위키는 프로젝트의 클라우드 인프라, CI/CD, IaC, 보안 및 운영 관련 전반적인 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
-
----
-
-## 📐 01. 아키텍처 개요
-
-### 시스템 구성도
-
-- 모놀리식 → 마이크로서비스 전환 고려
-- VPC, 서브넷, NAT, 인터넷 게이트웨이 구성
-- Bastion Host / Load Balancer / DB / Object Storage 등
-
-### 네트워크 구성
-
-- Public / Private Subnet 분리
-- 서브넷 간 라우팅 정책 정의
-- 보안 그룹 / NACL 구성
-
-### 서비스 흐름
-
-1. 사용자가 Load Balancer 접근
-2. 서비스는 컨테이너 내부로 라우팅
-3. 백엔드는 RDS 및 외부 API 호출
-4. 결과는 캐시 or 직접 응답
+이 문서는 프로젝트의 각 스프린트 릴리즈 기록을 정리한 메인 페이지입니다.  
+아래 릴리즈 링크를 통해 각 단계에서 어떤 작업이 진행되었고, 어떤 인프라/보안/운영 요소가 도입되었는지를 확인할 수 있습니다.
 
 ---
 
-## 🧪 02. 환경 구성
+## 🗂️ 목차 (Table of Contents)
 
-### 환경 구분
-
-| 환경      | 목적         | 특징                     |
-|-----------|--------------|--------------------------|
-| Dev       | 개발용       | 자유로운 실험 가능       |
-| Staging   | 테스트       | 운영 환경과 유사         |
-| Prod      | 실제 서비스  | 고가용성, 보안 최우선    |
-
-### 환경별 리소스 예시
-
-- S3 버킷: `myapp-dev-*`, `myapp-stg-*`, `myapp-prod-*`
-- EKS 클러스터: `eks-dev`, `eks-stg`, `eks-prod`
-- DB 인스턴스: 스테이징은 RDS 테스트 클래스 사용
+- [1차 릴리즈 - 단일 인스턴스 기반 MVP](#1차-릴리즈---단일-인스턴스-기반-mvp)
+- [2차 릴리즈 - EKS 전환 및 Helm 기반 배포](#2차-릴리즈---eks-전환-및-helm-기반-배포)
+- [3차 릴리즈 - 장애 대응 자동화 및 문서화](#3차-릴리즈---장애-대응-자동화-및-문서화)
+- [4차 릴리즈 - 운영 최적화 및 리소스 보호](#4차-릴리즈---운영-최적화-및-리소스-보호)
 
 ---
 
-## 🚀 03. 배포 전략 및 CI/CD
+## ✅ 릴리즈 요약
 
-### 파이프라인 개요
+| 릴리즈 | 주요 목표 | 핵심 작업 | 완료일 | 링크 |
+|--------|-----------|-----------|--------|------|
+| **1차 릴리즈** | MVP 기초 기능 배포 | 단일 인스턴스, 기본 모니터링, 로그 수집 | Sprint 4 완료 시점 | [문서 보기](#1차-릴리즈---단일-인스턴스-기반-mvp) |
+| **2차 릴리즈** | Kubernetes 전환 | EKS 클러스터 도입, 서비스 이전, Helm 배포 | Sprint 7 완료 시점 | [문서 보기](#2차-릴리즈---eks-전환-및-helm-기반-배포) |
+| **3차 릴리즈** | 장애 대응 및 운영 자동화 | 장애 테스트, 복구 시나리오, 운영 문서화 | Sprint 9 완료 시점 | [문서 보기](#3차-릴리즈---장애-대응-자동화-및-문서화) |
+| **4차 릴리즈** | 운영 최적화 및 보호 | 비용/성능 최적화, 태깅, 기술 부채 해소 | Sprint 10 완료 시점 | [문서 보기](#4차-릴리즈---운영-최적화-및-리소스-보호) |
 
-```
-개발자 → Git Push
-         ↓
- GitHub Actions → 도커 빌드 & 이미지 Push
-         ↓
-     Helm 변경 → GitOps Repo 반영
-         ↓
-       Argo CD 자동 Sync
-```
+---
+### 스프린트 10단계 로드맵
+# 🗓️ 스프린트 계획 및 주요 작업 정리
 
-### GitHub Actions
+| 스프린트 | 주요 목표 | 세부 내용 |
+|----------|-----------|-----------|
+| **Sprint 1** | 기획 | - 요구사항 정리<br>- MVP 정의 |
+| **Sprint 2** | 빅뱅 배포 - 단일 인스턴스 아키텍처 설계<br>**분업**<br>1. 실제 개발 - zero<br>2. 반박 및 테스트 후 2차 개발 - aaron | - 빅뱅배포 아키텍처 설계 (1차)<br>- Docker 기반 3-Tier 설계 (2차)<br>- EKS 아키텍처 설계 (3차)<br>- IAM 권한 분리<br>- 도메인 구매 |
+| **Sprint 3** | 단일 인스턴스 환경 구축 | - 단일 인스턴스 기반 구현 |
+| **Sprint 4** | ⭐️ **1차 출시**<br>출시 이후 모니터링 & 로깅 | - CloudWatch, Grafana 도입 트래픽 모니터링<br>- 로그 수집 및 지표 확인<br>- 장애 알람 설정 (Discord) |
+| **Sprint 5** | Docker 기반 3-Tier 구축 + CI/CD 구축 | - Docker로 3-Tier 구성<br>- GitHub Actions 또는 CodePipeline 적용<br>- HTTPS 인증서(ACM) 및 도메인 연결(Route53)<br>- S3 버킷 클래스 및 Life Cycle 설정<br>- VPC / 서브넷 네트워크 구축<br>- CI/CD 도입 |
+| **Sprint 6** | Docker 구축 테스트 + 보안 강화 | - Docker 도입 후 테스트<br>- SQL Injection 대응 테스트<br>- WAF 및 보안 그룹 최적화<br>- IAM 최소 권한 적용 |
+| **Sprint 7** | ⭐️ **2차 출시**<br>출시 후 EKS 도입 (단일 VPC) | - 단일 VPC 내 EKS 클러스터 구축<br>- 기존 서비스 이전<br>- Helm 도입 |
+| **Sprint 8** | EKS 멀티 VPC 확장 | - EKS 클러스터 다중 VPC 구축<br>- Transit Gateway 구성 |
+| **Sprint 9** | ⭐️ **3차 출시**<br>장애 대응 + 문서화 | - 장애 시나리오 테스트<br>- 자동 복구 설정<br>- 운영 및 복구 문서 작성 |
+| **Sprint 10** | ⭐️ **4차 출시**<br>AWS 리소스 보호 + 최적화 | - 리소스 Locking 시스템 구축<br>- 비용 모니터링 및 태깅<br>- 성능 최적화 및 기술 부채 정리 |
 
-- `.github/workflows/deploy.yml`
-- 주요 단계: Lint → Test → Build → Push → Notify
+---
+## 📦 릴리즈 상세
 
-### Argo CD
+### 1차 릴리즈 - 단일 인스턴스 기반 MVP
+- **스프린트:** Sprint 4
+- **주요 작업:**
+  - 단일 EC2 인스턴스 기반 배포 완료
+  - CloudWatch 및 Grafana를 통한 트래픽 모니터링 시작
+  - 로그 수집, 장애 감지 알람 (Discord Webhook)
+- **아키텍처:** EC2 + Apache/Nginx + RDS + S3
 
-- App of Apps 패턴 사용
-- 자동/수동 Sync 제어
-- Health Check 기반 롤백
-
-### 배포 전략
-
-- **Staging**: 롤링 배포
-- **Production**: 블루그린 or 카나리
+➡️ [1차 릴리즈 상세 페이지](./releases/1.md)
 
 ---
 
-## 📦 04. Docker 및 컨테이너 관리
+### 2차 릴리즈 - EKS 전환 및 Helm 기반 배포
+- **스프린트:** Sprint 7
+- **주요 작업:**
+  - 단일 VPC 내 EKS 클러스터 구축
+  - 기존 서비스를 EKS로 이전
+  - Helm Chart를 통한 애플리케이션 배포 자동화
+- **도입 기술:** EKS, Helm, Ingress-Nginx, ECR, ServiceAccount
 
-### Dockerfile 표준
-
-- 멀티 스테이지 빌드
-- 취약점 스캔: Trivy, Grype
-
-### 이미지 관리
-
-- 레지스트리: AWS ECR or GitHub Packages
-- 태깅 정책: `latest`, `dev-<hash>`, `release-<ver>`
-
-### 실행환경
-
-- EKS + Helm + ArgoCD 연동
-- 리소스 제한: CPU/Memory 설정 명확히
+➡️ [2차 릴리즈 상세 페이지](./releases/2.md)
 
 ---
 
-## 🏗️ 05. IaC 및 Terraform
+### 3차 릴리즈 - 장애 대응 자동화 및 문서화
+- **스프린트:** Sprint 9
+- **주요 작업:**
+  - 장애 시나리오 테스트 (RDS 장애, Node Failover 등)
+  - 자동 복구 전략 구축 (HPA, Auto Healing, Multi-AZ RDS)
+  - 운영/장애 복구 문서 작성
 
-### 디렉토리 구조 예시
-
-```
-terraform/
-├── modules/
-│   ├── vpc/
-│   └── eks/
-├── environments/
-│   ├── dev/
-│   └── prod/
-└── backend.tf
-```
-
-### 모듈화 전략
-
-- 재사용 가능한 공통 모듈 구성
-- `locals` / `outputs` 활용
-
-### 상태 관리
-
-- 원격 backend: S3 + DynamoDB
-- 환경별 workspace 사용
+➡️ [3차 릴리즈 상세 페이지](./releases/3.md)
 
 ---
 
-## 🩺 06. 모니터링 및 관측성
+### 4차 릴리즈 - 운영 최적화 및 리소스 보호
+- **스프린트:** Sprint 10
+- **주요 작업:**
+  - 비용 최적화를 위한 S3 Lifecycle, EC2 예약 인스턴스 적용
+  - 태그 기반 비용 분석 체계화
+  - 리소스 잠금(Locking), 기술 부채 정리
 
-### 주요 도구
-
-| 목적        | 도구              |
-|-------------|-------------------|
-| Metrics     | Prometheus, CloudWatch |
-| Logs        | Loki, EFK stack   |
-| Tracing     | Tempo, Jaeger     |
-
-### 알림 시스템
-
-- Slack 연동
-- AlertManager 룰 정의
+➡️ [4차 릴리즈 상세 페이지](./releases/4.md)
 
 ---
 
-## 🔒 07. 보안 설계
+## 🧩 관련 링크
 
-### IAM 정책
-
-- 최소 권한 원칙 (Least Privilege)
-- Role 기반 접근 제어 (RBAC)
-
-### Secrets 관리
-
-- AWS Secrets Manager or SOPS
-- GitHub Actions에 Mask 처리
-
-### 네트워크 보안
-
-- 보안 그룹 제한
-- DB 접근은 Bastion Host 통해서만
-
----
-
-## 💥 08. 재해 복구 및 백업
-
-### 복구 전략
-
-- RTO: 1시간 내
-- RPO: 5분 내
-
-### 백업 구성
-
-- RDS 자동 백업
-- S3 버전 관리 + 수명 주기 정책
-- Terraform 상태파일 주기적 백업
-
-### 시나리오 예시
-
-- DB 장애 → 스냅샷 복원 후 재연결
-- 리전 장애 → DR 리전에 템플릿 기반 재구성
-
----
-
-## 🛠️ 09. 운영 가이드
-
-### 신규 서비스 배포
-
-1. GitHub PR 생성
-2. 리뷰 및 머지
-3. CI → CD 파이프라인 자동 실행
-
-### 인프라 변경 절차
-
-- Terraform 변경 PR → `plan` 결과 확인 → 머지 후 `apply`
-
-### 장애 대응
-
-- Prometheus Alert → Slack
-- `kubectl logs` + `describe`로 1차 확인
-- 필요 시 롤백
-
----
-
-## 🧰 10. 사용 도구 및 버전
-
-| 도구         | 버전      | 설명                          |
-|--------------|-----------|-------------------------------|
-| Terraform    | 1.6.x     | IaC 구성                      |
-| Helm         | 3.x       | Kubernetes 패키징             |
-| Argo CD      | 2.x       | GitOps CD                     |
-| GitHub Actions | 최신     | CI / 릴리스 자동화           |
-| Prometheus   | 2.x       | 모니터링 시스템               |
-| Grafana      | 9.x       | 시각화 대시보드               |
-| Trivy        | 최신      | 컨테이너 이미지 보안 스캔    |
-
----
-
-## 📖 과제
-- [Cloud 1단계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki-%E2%80%90-1%EB%8B%A8%EA%B3%84)
-- [이미지 업로드 성능 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)
-
-
-## 📎 참고 링크
-
-- [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
-- [Terraform 베스트 프랙티스](https://developer.hashicorp.com/terraform)
-- [GitHub Actions 문서](https://docs.github.com/actions)
+- [전체 인프라 아키텍처 위키](./infra-overview.md)
+- [CI/CD 파이프라인 구성](./cicd.md)
+- [보안 및 인증 체계](./security.md)
+- [기술 스택 및 서비스 목록](./tech-stack.md)
