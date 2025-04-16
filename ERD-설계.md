@@ -181,4 +181,6 @@ updated_at | timestamp | NOT NULL | 수정 시각
 1. soft delete 전략 채택 이유
   * 유저의 데이터 복구 요청 시 복구 가능
   * 데이터 삭제 시 연관관계 데이터를 건드리지 않음으로서 연관성 유지 가능
-2. 
+2. Notification 테이블을 Feed, Follow, Album과 연관관계를 설정하지 않은 이유
+  * 향후 추가기능이 생겨 새로운 연관관계를 설정해야 할 경우 DDL을 재설정 불필요(enum class만 수정하면 됨)
+  * 알림 종류가 많아질 경우 수정 용이
