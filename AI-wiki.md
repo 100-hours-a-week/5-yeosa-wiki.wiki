@@ -18,6 +18,13 @@
   - [병목 요소 식별](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EB%B3%91%EB%AA%A9-%EC%9A%94%EC%86%8C-%EC%8B%9D%EB%B3%84)
   - [최적화 전략](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%A0%84%EB%9E%B5)
 
+- 얼굴 인식
+  - [모델 개요 및 비교]()
+  - [리소스 사용량]()
+
+- 스타일 변환
+  - [리소스 사용량]()
+
 ## 📦 04. API 설계
 - [API 설계 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 
