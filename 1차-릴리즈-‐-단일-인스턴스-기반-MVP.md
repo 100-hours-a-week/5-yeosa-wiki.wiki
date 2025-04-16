@@ -3,7 +3,7 @@
 <hr>
 <h2><strong>과제</strong></h2>
 <p>
-[[1단계 - Big Bang 방식 수작업 배포]]
+[1단계 - Big Bang 방식 수작업 배포]
 
 </p>
 <p>[2단계]</p>
