@@ -36,23 +36,6 @@
 | AI CPU 서버 | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
 | AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
 
-### 배포 프로세스 설명서
-
-| 단계 | 작업 내용 | 담당자 | 도구/명령어 | 예상 시간 |
-| --- | --- | --- | --- | --- |
-| 1 | 기존 프로세스 중지 | Cloud | `sudo kill -9 <PID>` 또는 `pkill -f jar` | 1분 |
-| 2 | jar 파일 빌드 | Backend | `./gradlew clean build` | 1분 |
-| 3 | jar 파일 전송 | Backend | `scp build/libs/app.jar ubuntu@<IP>:/home/ubuntu/app` | 1분 |
-| 4 | jar 파일 실행 | Cloud | `java -jar /home/ubuntu/app/app.jar &` | 1분 |
-| 5 | React 빌드 | Frontend | `npm run build` | 1분 |
-| 6 | React build 폴더 전송 | Frontend | `scp -r build/ ubuntu@<IP>:/home/ubuntu/app/front/` | 1분 |
-| 7 | Nginx 확인 | Cloud | `sudo systemctl restart nginx` 또는 config 확인 | 1분 |
-| 8 | 배포 확인 | All | 브라우저 접속 후 테스트 | 1~2분 |
-
-⏱️ **총 소요 시간 약 7~10분**
-
-⚠️ **Spring Boot 재시작 중 약 2~3분간 API 중단**
-
 ---
 
 ### **구성도 및 명세 작성**
@@ -71,7 +54,24 @@
 - **Cloud Storage (GCS)**: 이미지 저장
 - **MySQL**: 메타데이터 저장
 
-### **배포 절차 설명서**
+### 배포 프로세스 설명서
+
+| 단계 | 작업 내용 | 담당자 | 도구/명령어 | 예상 시간 |
+| --- | --- | --- | --- | --- |
+| 1 | 기존 프로세스 중지 | Cloud | `sudo kill -9 <PID>` 또는 `pkill -f jar` | 1분 |
+| 2 | jar 파일 빌드 | Backend | `./gradlew clean build` | 1분 |
+| 3 | jar 파일 전송 | Backend | `scp build/libs/app.jar ubuntu@<IP>:/home/ubuntu/app` | 1분 |
+| 4 | jar 파일 실행 | Cloud | `java -jar /home/ubuntu/app/app.jar &` | 1분 |
+| 5 | React 빌드 | Frontend | `npm run build` | 1분 |
+| 6 | React build 폴더 전송 | Frontend | `scp -r build/ ubuntu@<IP>:/home/ubuntu/app/front/` | 1분 |
+| 7 | Nginx 확인 | Cloud | `sudo systemctl restart nginx` 또는 config 확인 | 1분 |
+| 8 | 배포 확인 | All | 브라우저 접속 후 테스트 | 1~2분 |
+
+⏱️ **총 소요 시간 약 7~10분**
+
+⚠️ **Spring Boot 재시작 중 약 2~3분간 API 중단**
+
+---
 
 **배포 전 준비 사항**
 
