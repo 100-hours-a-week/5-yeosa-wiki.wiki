@@ -147,8 +147,8 @@ def add(a: int, b: int) -> int:
     - **미사용 변수, import, 중복 변수 선언** 등 불필요한 코드 제거 유도
     - 함수, 변수, 클래스가 올바른 네이밍 패턴(`snake_case`, `PascalCase`)을 따르는지 검사
     - import 순서 정렬
-
 <br>
+
 # 🔍 AI 파트 로깅 컨벤션
 
 ## ✅ 기본 원칙
@@ -161,8 +161,8 @@ def add(a: int, b: int) -> int:
 | **상황 중심 메시지 작성** | 단순 상태가 아닌 **맥락 있는 설명** 포함 |
 | **요청 식별자 포함** | 필요한 경우 요청 ID 등 삽입 |
 | **예외는 로그 + raise 병행** | 예외는 `exc_info=True`로 스택 트레이스 포함 |
-
 <br>
+
 ## 구조적 로깅
 
 ```json
@@ -176,8 +176,8 @@ def add(a: int, b: int) -> int:
   "exception": "Traceback (most recent call last):\n  File \"/app/services/image_service.py\", line 42, in create_album\n    result = call_external_api()\n  File \"/app/services/api_client.py\", line 10, in call_external_api\n    raise TimeoutError(\"Request timed out\")\nTimeoutError: Request timed out"
 }
 ```
-
 <br>
+
 ## 로깅 구조 예시
 
 ```python
@@ -196,8 +196,8 @@ def process_image(image_id: str) -> None:
 ```
 
 ---
-
 <br>
+
 ## 📚 로깅 레벨 가이드
 
 | 레벨 | 사용 시점 | 예시 |
@@ -209,8 +209,8 @@ def process_image(image_id: str) -> None:
 | `CRITICAL` | 치명적 오류, 즉시 조치 필요 | "GPU 리소스 없음", "전체 서비스 중단 감지" |
 
 ---
-
 <br>
+
 ## 로거 이름 통일
 
 ```python
@@ -227,8 +227,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 ```
-
 <br>
+
 ## ✍️ 로그 메시지 작성 스타일
 
 - 고유 명사 영어를 더 많이 쓰는 용어는 영어로(예: ControlNet, OpenCV, DB 등)
@@ -242,8 +242,10 @@ logger = logging.getLogger(__name__)
 | "안됨" | "ControlNet 추론 중 OpenCV 오류 발생" |
 
 <br>
+
 ## ✅ 예외 처리 시 로그 + raise 병행
 <br>
+
 ### ✔️ 원칙
 
 - **예외가 발생하면 무조건 로그를 남기고, 필요한 경우 다시 예외를 던져야 한다.**
@@ -261,6 +263,7 @@ logger = logging.getLogger(__name__)
         ```
         
 <br>
+
 ### ✔️ 예시
 
 ```python
