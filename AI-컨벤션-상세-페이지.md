@@ -147,3 +147,126 @@ def add(a: int, b: int) -> int:
     - **미사용 변수, import, 중복 변수 선언** 등 불필요한 코드 제거 유도
     - 함수, 변수, 클래스가 올바른 네이밍 패턴(`snake_case`, `PascalCase`)을 따르는지 검사
     - import 순서 정렬
+
+<br>
+# 🔍 AI 파트 로깅 컨벤션
+
+## ✅ 기본 원칙
+
+| 원칙 | 설명 |
+| --- | --- |
+| **구조적 로깅** | 로그는 JSON 형태로, 추후 분석 및 필터링이 용이하게 구성 |
+| **레벨 구분 철저** | `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` 단계별 역할 명확히 |
+| **로거 이름 통일** | `__name__` 또는 모듈명 기준으로 통일 |
+| **상황 중심 메시지 작성** | 단순 상태가 아닌 **맥락 있는 설명** 포함 |
+| **요청 식별자 포함** | 필요한 경우 요청 ID 등 삽입 |
+| **예외는 로그 + raise 병행** | 예외는 `exc_info=True`로 스택 트레이스 포함 |
+
+<br>
+## 구조적 로깅
+
+```json
+{
+  "timestamp": "2025-04-16T09:00:00",
+  "level": "ERROR",
+  "message": "앨범 생성 실패",
+  "name": "app.services.image_service",
+  "album_id": "al_001",
+  "reason": "timeout",
+  "exception": "Traceback (most recent call last):\n  File \"/app/services/image_service.py\", line 42, in create_album\n    result = call_external_api()\n  File \"/app/services/api_client.py\", line 10, in call_external_api\n    raise TimeoutError(\"Request timed out\")\nTimeoutError: Request timed out"
+}
+```
+
+<br>
+## 로깅 구조 예시
+
+```python
+import logging
+
+logger = logging.getLogger(__name__)
+
+def process_image(image_id: str) -> None:
+    try:
+        logger.info("Start processing", extra={"image_id": image_id})
+        ...
+        logger.debug("Image resized", extra={"image_id": image_id, "size": (224, 224)})
+    except Exception as e:
+        logger.error("Image processing failed", exc_info=True, extra={"image_id": image_id})
+        raise
+```
+
+---
+
+<br>
+## 📚 로깅 레벨 가이드
+
+| 레벨 | 사용 시점 | 예시 |
+| --- | --- | --- |
+| `DEBUG` | 디버깅용, 로직 흐름 파악 | "임베딩 계산 시작", "API 응답 파싱 완료" |
+| `INFO` | 정상 흐름 요약, 단계 표시 | "앨범 생성 완료", "유저 요청 처리 시작" |
+| `WARNING` | 문제 가능성 있음, 오류 아님 | "입력 이미지가 작습니다", "재시도 요청 감지됨" |
+| `ERROR` | 실행 중 오류 발생 | "DB 연결 실패", "API 요청 실패" |
+| `CRITICAL` | 치명적 오류, 즉시 조치 필요 | "GPU 리소스 없음", "전체 서비스 중단 감지" |
+
+---
+
+<br>
+## 로거 이름 통일
+
+```python
+logger = logging.getLogger(__name__)
+```
+
+- `__name__`은 현재 파일의 모듈명 (`app.services.clustering` 등)을 자동으로 참조함
+- 로그에 **출처(module 단위)**가 자동으로 찍혀서 **어떤 코드에서 발생한 로그인지 추적이 쉬움**
+- **이용 방식**
+
+```python
+# app/services/image_service.py
+import logging
+
+logger = logging.getLogger(__name__)
+```
+
+<br>
+## ✍️ 로그 메시지 작성 스타일
+
+- 고유 명사 영어를 더 많이 쓰는 용어는 영어로(예: ControlNet, OpenCV, DB 등)
+- 행동 & 상태는 한글로 작성
+- 메시지는 행동+상태 형태로 명확히 작성
+
+| 잘못된 예 | 개선된 예 |
+| --- | --- |
+| "실패" | "앨범 생성 중 DB 저장 실패" |
+| "시작함" | "인물 클러스터링 작업 시작" |
+| "안됨" | "ControlNet 추론 중 OpenCV 오류 발생" |
+
+<br>
+## ✅ 예외 처리 시 로그 + raise 병행
+<br>
+### ✔️ 원칙
+
+- **예외가 발생하면 무조건 로그를 남기고, 필요한 경우 다시 예외를 던져야 한다.**
+    - 단순히 `raise`만 하면 어디서 어떤 상황에 발생했는지 알기 어려움
+    - `logger.error(..., exc_info=True)`로 **스택 트레이스까지 출력하기**
+        - **스택 트레이스**
+        
+        ```
+        Traceback (most recent call last):
+          File "app/image.py", line 12, in process_image
+            resize_image(img)
+          File "app/image.py", line 5, in resize_image
+            return img.resize((0, 0))  # <- 여기서 에러 발생
+        ValueError: height and width must be > 0
+        ```
+        
+<br>
+### ✔️ 예시
+
+```python
+try:
+    run_ai_pipeline()
+except Exception as e:
+    logger.error("AI 파이프라인 실패", exc_info=True, extra={"user_id": user_id})
+    raise
+```
