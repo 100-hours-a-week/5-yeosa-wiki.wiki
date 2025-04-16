@@ -3,16 +3,17 @@
 <hr>
 <h2><strong>과제</strong></h2>
 <p>
-## 과제
 
 [[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)  
 [2단계 - Docker 기반 3-Tier 구축]  
 [3단계 - EKS 기반 마이그레이션]
 
 <hr>
-<h2>🐈기술 선정 배경</h2>
-<p>S3 도입 - <a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS">이미지 업로드 성능 비교</a>
-Nginx 도입 - <a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Proxy-Server-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0-%EB%B0%8F-Nginx-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0">https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Proxy-Server-사용-이유-및-Nginx-선정-이유</a>)</p>
+<h2> 🐈 기술 선정 배경 </h2>
+
+- S3 도입: [이미지 업로드 성능 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)  
+- Nginx 도입: [Proxy Server 사용 이유 및 Nginx 선정 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Proxy-Server-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0-%EB%B0%8F-Nginx-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
+
 <h2><strong>📐 01. 아키텍처 개요</strong></h2>
 <p><strong>시스템 구성도</strong></p>
 <ul>
@@ -21,7 +22,11 @@ Nginx 도입 - <a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pr
 <li>VM instance (CPU, ai model)</li>
 <li>Google Cloud Storage</li>
 </ul>
-<p><img src="attachment:b11cdc37-558e-4cb5-8e52-57f0ef496dda:image.png" alt="image.png"></p>
+<p>
+
+![433805989-31ce0e81-769f-4674-aced-e5ae8c8c1e57](https://github.com/user-attachments/assets/61385f72-3edd-44f5-9eed-983da2630589)
+
+</p>
 <p><strong>네트워크 구성</strong></p>
 <ul>
 <li>단일 VPC</li>
@@ -61,74 +66,6 @@ Nginx 도입 - <a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pr
 -- | -- | --
 Dev | 개발용 | 개발
 Prod | 실제 서비스 | 실제 운영
-
-
-<hr>
-<p><strong>📎 참고 링크</strong></p>
-<!-- notionvc: 37fe9435-5242-4e9e-a826-89953e5e60ef -->이 페이지는 프로젝트의 **1차 릴리즈(단일 인스턴스 기반 MVP)에 관한 전반적인 내용을 문서화한 페이지입니다.**
-
-각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
-
----
-
-## **과제**
-
-**[[1단계 - Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/1%EC%B0%A8-%EB%A6%B4%EB%A6%AC%EC%A6%88-%E2%80%90-%EB%8B%A8%EC%9D%BC-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B8%B0%EB%B0%98-MVP/**%3Chttps://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84%3E)](**https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)
-
-[2단계]
-
-[3단계]
-
----
-
-## 🐈기술 선정 배경
-
-S3 도입 - [[이미지 업로드 성능 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)
-Nginx 도입 - https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Proxy-Server-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0-%EB%B0%8F-Nginx-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0) 
-
-## **📐 01. 아키텍처 개요**
-
-**시스템 구성도**
-
-- VM instance (nginx + springboot + mysql)
-- VM instance (GPU, ai model)
-- VM instance (CPU, ai model)
-- Google Cloud Storage
-
-![image.png](attachment:b11cdc37-558e-4cb5-8e52-57f0ef496dda:image.png)
-
-**네트워크 구성**
-
-- 단일 VPC
-- Public Subnet
-
-**서비스 흐름**
-
-1. 사용자가 웹 브라우저에서 서비스에 접속하면, **HTTP 요청이 GCP의 CPU 인스턴스에 있는 Nginx로 전달**
-2. Nginx는 리버스 프록시 역할을 하며, React로 구성된 **프론트엔드 애플리케이션을 서비스**
-3. 사용자가 이미지를 업로드하려고 하면, React는 백엔드(Spring Boot)에 **Cloud Storage에 직접 업로드할 수 있는 Presigned URL 요청**을 보냄
-4. 백엔드는 해당 요청을 받아 GCP의 Cloud Storage용 **Presigned URL을 생성하여 React에 전달**
-5. React는 전달받은 URL을 통해 Cloud Storage에 이미지를 직접 업로드
-6. 이미지가 업로드되면, Spring Boot는 그 이미지의 URL, 업로드 시간, 유저 정보 등 **메타데이터를 MySQL DB에 저장**
-7. **Spring Boot → AI Server 연동** 
-- 저장된 이미지 정보가 AI Server로 전달되어,
-    - GPU 인스턴스에서는 **썸네일 생성 AI**가 실행되고
-    - CPU 인스턴스에서는 **이미지 분류 AI**가 실행됨
-        
-        → 이 분석 결과가 다시 Spring Boot로 전달됨.
-        
-1. AI 결과(분류/태그/썸네일 정보 등)는 DB에 **메타데이터로 다시 저장되거나 갱신**
-
----
-
-## **🧪 02. 환경 구성**
-
-**환경 구분**
-
-| **환경** | **목적** | **특징** |
-| --- | --- | --- |
-| Dev | 개발용 | 개발 |
-| Prod | 실제 서비스 | 실제 운영 |
 
 ---
 
