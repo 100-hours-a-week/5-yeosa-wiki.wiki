@@ -3,7 +3,8 @@
 <hr>
 <h2><strong>과제</strong></h2>
 <p>
-[[1단계 - Big Bang 방식 수작업 배포](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)]
+[[1단계 - Big Bang 방식 수작업 배포]]
+
 </p>
 <p>[2단계]</p>
 <p>[3단계]</p>
