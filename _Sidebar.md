@@ -1,25 +1,25 @@
 <h1> 🏠 Main Page </h1>
     <ul>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki"> 🏠 Home</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Vision"> 🌙 Vision</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki"> 1. 🏠 Home</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Vision"> 2. 🌙 Vision</a> </li>
     </ul>
 
 <h1> 📽️ Project Planning</h1>
     <ul>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Roadmap"> 🛣️ Roadmap</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Roadmap"> 1. 🛣️ Roadmap</a> </li>
          ------------------------------
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Service-Planning"> 🚚 Service Planning</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Release%E2%80%90Planning"> 📝 Release Planning</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Product%E2%80%90Backlog"> 🍀 Product Backlog</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Service-Planning"> 1. 🚚 Service Planning</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Release%E2%80%90Planning"> 2. 📝 Release Planning</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Product%E2%80%90Backlog"> 3. 🍀 Product Backlog</a> </li>
          ------------------------------
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Planning"> 🏃 Sprint Planning</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Backlog"> 📔 Sprint Backlog</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Planning"> 1. 🏃 Sprint Planning</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-Backlog"> 2. 📔 Sprint Backlog</a> </li>
     </ul>
 
 <h1> 📖 Wiki </h1>
     <ul>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Frontend-Wiki"> 🗒️ Frontend Wiki</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Backend-Wiki"> ⚙️ Backend Wiki</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki"> ⛈ Cloud Wiki</a> </li>
-        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-wiki"> 🤖 AI Wiki</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Frontend-Wiki"> 1. 🗒️ Frontend Wiki</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Backend-Wiki"> 2. ⚙️ Backend Wiki</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki"> 3. ⛈ Cloud Wiki</a> </li>
+        <li><a href="https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-wiki"> 4. 🤖 AI Wiki</a> </li>
     </ul>
