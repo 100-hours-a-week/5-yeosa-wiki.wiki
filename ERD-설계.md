@@ -18,7 +18,9 @@
 | 제약조건      | -            | UNIQUE(provider, provider_id)                   | 소셜 로그인 유일 식별자 조합 |
 
 * 현재 서비스는 kakao OAuth만 구현하지만 향후 다른 OAuth를 적용할 것을 고려(google, github 등)하여  provider 관련 정보를 같은 테이블에 저장
-* 이메일은 공식문서 참고(rfc2821상 이메일은 최대 320자) 
+* 이메일은 공식문서 참고(rfc2821상 이메일은 최대 320자)
+* 탈퇴할 경우 OWNER 권한은 자동으로 앨범 내 공동사용자 중 한명에게 이양(한명 선정기준 : UserAlbum.findbyId(앨범아이디) 시 본인을 제외한 가장 첫번째 값)
+* 권한은 넘겨줄 수 있음
 
 ---
 
@@ -34,6 +36,23 @@
 
 * 유저가 유저 스스로를 다대다 매핑하는 형태, 그 중간을 Follow로 매핑
 * created_at 컬럼으로 팔로우를 언제 걸었는지 확인가능
+
+---
+
+## Notification(알림)
+
+| 필드명     | 타입         | 제약조건                     | 설명 |
+|------------|--------------|------------------------------|------|
+| id         | bigint       | PK, NOT NULL, Auto Increment | 알림 ID |
+| user_id    | bigint       | FK → User.id, NOT NULL       | 알림 받을 유저 ID |
+| actor_id   | bigint       | FK → User.id, NOT NULL       | 알림을 유발한 유저 ID |
+| type       | enum         | NOT NULL                     | 알림 타입 (`ALBUM_INVITE`, `ALBUM_TRANSFER`, `FEED_LIKE`, `FEED_COMMENT`, `FOLLOW`) |
+| ref_id     | bigint       | NOT NULL                     | 관련 리소스 ID (앨범 or 피드 등) |
+| is_read    | bool         | NOT NULL, 기본값: false        | 읽음 여부 |
+| created_at | timestamp    | NOT NULL                     | 생성 시각 |
+* `ALBUM_INVITE` : 앨범에 초대되었을 때, `ALBUM_TRANSFER` : 앨범의 OWNER 권한을 받았을 때, `FEED_LIKE` : 피드에 좋아요가 달렸을 때, `FEED_COMMENT`: 피드에 댓글이 달렸을 때, `FOLLOW` : 누군가가 팔로우를 걸었을 때
+* ref_id : 앨범 아이디, 피드 아이디
+* 메세지는 `type` enum class에서 동적으로 생성 예정
 
 ---
 
@@ -60,8 +79,9 @@
 | album_name  | varchar(12)| NOT NULL     | 앨범 이름 |
 | created_at  | timestamp   | NOT NULL     | 생성일 |
 | deleted_at  | timestamp   | NULL         | 삭제일 |
-| is_deleted  | bool        | NULL         | 삭제 여부 |
+| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+* 앨범을 삭제하면 연관관계의 사진들도 삭제된다.
 
 ---
 
@@ -71,7 +91,8 @@
 |---------------|--------------|------------------|------|
 | id            | bigint       | PK, NOT NULL     | 사진 ID |
 | album_id      | bigint       | FK → Album.id    | 앨범 ID |
-| image_url     | varchar(1024) | NOT NULL         | S3 이미지 저장 URL |
+| place_id      | bigint       | FK → Place.id    | 장소 ID |
+| image_url     | varchar(512) | NOT NULL         | S3 이미지 저장 URL |
 | tag           | varchar(8)   | NULL             | AI 이미지 태그 |
 | is_duplicated | bool         | 기본값: false    | 중복 사진 여부 |
 | is_shaky      | bool         | 기본값: false    | 흔들린 사진 여부 |
@@ -79,12 +100,13 @@
 | created_at    | datetime     | NOT NULL         | 사진 생성일 |
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
-| is_deleted  | bool        | NULL         | 삭제 여부 |
+| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 사진 생성일과 위도, 경도는 사진 메타데이터에서 추출, 메타데이터가 없을 수도 있으니 null 허용
-* 사진 메타데이터랑 장소를 분리한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
-* image_url은 프론트에서 백으로 반환하는 값, presigned-url 방식 채택 예정 / 기존 varchar(512) -> varchar(1024)로 변경
-    * 서명 알고리즘, 인코딩된 인증정보, 요청 타임스탬프, 시그니처 등이 포함되어 
+* 사진 메타데이터랑 장소를 분리하여 다대일 매핑을 한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
+* image_url은 프론트에서 백으로 반환하는 값, S3에 저장하는 url을 반환하므로 varchar(512)
+* 피드가 삭제되도 사진은 삭제되지 않는다.
+* 앨범이 삭제되면 사진도 삭제된다.
 
 ---
 
@@ -93,10 +115,11 @@
 필드명 | 타입 | 제약조건 | 설명
 -- | -- | -- | --
 id | bigint | PK, NOT NULL, Auto Increment | 장소 ID
-| picture_id      | bigint       | FK → Picture.id    | 사진 ID |
 sido | varchar(15) | NULL | 시/도 명
 gu | varchar(15) | NULL | 구/군 명
 dong | varchar(15) | NULL | 동/읍/면 명
+| 제약조건      | -            | UNIQUE(sido, gu, dong) | 한 지역은 한번만 등록되어야 함 |
+
 * 우리나라에서 가장 긴 지역명이 13자리임. 만일을 대비하여 제한을 15자로 설정
 * 시, 구, 동은 picture의 latitude, longitude를 kakaomap api를 사용하여 변환한 region1~3을 사용
 * 사진의 메타데이터가 없을 수도 있고, kakaomap api 특성 상 바다에서 찍은 경우 응답 결과에 아무것도 시현되지 않으므로(`documents.length == 0`) 해당 상황 반영하여 null 허용 
@@ -112,8 +135,9 @@ dong | varchar(15) | NULL | 동/읍/면 명
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
-| is_deleted  | bool        | NULL         | 삭제 여부 |
+| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+* 피드는 삭제되면 피드-사진 관계는 자동 삭제되지만 사진은 삭제되지 않는다.
 
 ---
 
@@ -125,7 +149,7 @@ dong | varchar(15) | NULL | 동/읍/면 명
 | picture_id | bigint | FK → Picture.id        | 사진 ID |
 | feed_id    | bigint | FK → Feed.id           | 피드 ID |
 | 제약조건      | -            | UNIQUE(picture_id, feed_id) | 하나의 피드에 동일 사진이 여러번 등록되면 안됨 |
-
+* 피드가 삭제되면 피드-사진 관계는 cascade로 삭제된다.
 --- 
 ## FeedLike(좋아요)
 
@@ -150,5 +174,11 @@ user_id | bigint | FK → User.id, NOT NULL | 작성자 유저 ID
 content | text | NOT NULL | 댓글 내용
 created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
+| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 
 --- 
+### 중점사항
+1. soft delete 전략 채택 이유
+  * 유저의 데이터 복구 요청 시 복구 가능
+  * 데이터 삭제 시 연관관계 데이터를 건드리지 않음으로서 연관성 유지 가능
+2. 
