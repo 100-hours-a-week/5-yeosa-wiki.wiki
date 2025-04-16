@@ -25,8 +25,6 @@
 
 * 현재 서비스는 kakao OAuth만 구현하지만 향후 다른 OAuth를 적용할 것을 고려(google, github 등)하여  provider 관련 정보를 같은 테이블에 저장
 * 이메일은 공식문서 참고(rfc2821상 이메일은 최대 320자)
-* 탈퇴할 경우 OWNER 권한은 자동으로 앨범 내 공동사용자 중 한명에게 이양(한명 선정기준 : UserAlbum.findbyId(앨범아이디) 시 본인을 제외한 가장 첫번째 값)
-* 권한은 앨범 내 NORMAL 권한 보유자에게 넘겨줄 수 있음
 
 ---
 
@@ -57,8 +55,8 @@
 | is_read    | bool         | NOT NULL, 기본값: false        | 읽음 여부 |
 | created_at | timestamp    | NOT NULL                     | 생성 시각 |
 * `ALBUM_INVITE` : 앨범에 초대되었을 때, `ALBUM_TRANSFER` : 앨범의 OWNER 권한을 받았을 때, `FEED_LIKE` : 피드에 좋아요가 달렸을 때, `FEED_COMMENT`: 피드에 댓글이 달렸을 때, `FOLLOW` : 누군가가 팔로우를 걸었을 때
-* ref_id : 앨범 아이디, 피드 아이디
-* 메세지는 `type` enum class에서 동적으로 생성 예정
+* ref_id : 앨범 아이디, 피드 아이디 등 알람이 발생한 리소스의 아이디
+* 메세지는 `type` enum class에서 동적으로 생성할 예정으로 컬럼으로 두지 않음
 
 ---
 
@@ -74,6 +72,8 @@
 
 * 앨범 생성자는 OWNER, 앨범에 초대받은 사용자는 NORMAL 권한을 가짐
 * 각 앨범에 대한 유저들의 권한을 각기 다르게 설정하기 위해 유저와 앨범 사이에 테이블을 추가하여 다대다 관계 구현
+* 탈퇴할 경우 OWNER 권한은 자동으로 앨범 내 공동사용자 중 한명에게 이양(한명 선정기준 : UserAlbum.findbyId(앨범아이디) 시 본인을 제외한 가장 첫번째 값)
+* OWNER권한은 앨범 내 NORMAL 권한 보유자에게 넘겨줄 수 있음. 넘겨주면 넘겨준 사람은 OWNER->NORMAL로 권한 변경
 
 ---
 
