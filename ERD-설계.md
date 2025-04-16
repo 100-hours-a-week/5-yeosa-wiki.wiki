@@ -1,7 +1,7 @@
 # 온기 서비스 ERD
 ---
 
-![Uploading 온기 (5).png…]()
+![온기 (5)](https://github.com/user-attachments/assets/569b7416-1e04-4380-9c05-1b3a196dd0cf)
 
 ---
 
