@@ -215,6 +215,7 @@ terraform/
 
 ## 📖 과제
 - [Cloud 1단계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki-%E2%80%90-1%EB%8B%A8%EA%B3%84)
+- [이미지 업로드 성능 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%E2%80%93-Multipart-vs-Presigned-URL---GCS)
 
 
 ## 📎 참고 링크
