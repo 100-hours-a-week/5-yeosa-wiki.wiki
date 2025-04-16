@@ -59,7 +59,7 @@
     - k6를 활용한 병목 지점 분석 및 최적화
 - **아키텍처:** GCE + GCS
 
-➡️ [[1차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/1.md)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/1.md)
+➡️ [[1차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/1.md)]
 
 ---
 
@@ -77,7 +77,7 @@
     - 로그 수집, 장애 감지 알람 설정 (Discord Webhook)
 - **도입 기술:** Docker, GitHub Actions, ACM, Route53, S3, IAM
 
-➡️ [[2차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/2.md)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/2.md)
+➡️ [[2차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/2.md)]
 
 ---
 
@@ -92,7 +92,7 @@
     - Transit Gateway 구성, EKS 다중 VPC 확장
 - **도입 기술:** EKS, Helm, Ingress-Nginx, ECR, ServiceAccount, TGW
 
-➡️ [[3차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/3.md)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/3.md)
+➡️ [[3차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/3.md)]
 
 ---
 
@@ -105,7 +105,7 @@
     - 태그 기반 비용 분석 체계화
     - 리소스 잠금(Locking), 기술 부채 정리
 
-➡️ [[4차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/4.md)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/4.md)
+➡️ [[4차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/4.md)]
 
 ---
 
