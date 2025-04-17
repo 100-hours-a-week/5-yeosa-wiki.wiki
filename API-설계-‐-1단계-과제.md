@@ -5,7 +5,7 @@
 
 ### API 명세 페이지
 
-https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884
+[구글 스프레드 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 
 # 1. 엔드포인트 목록 및 기능 설명
 
