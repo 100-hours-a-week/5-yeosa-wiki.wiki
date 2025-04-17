@@ -404,6 +404,15 @@ class EmbeddingRequiredResponse(BaseModel):
     4. 각 서비스는 `services/` 내 모듈 호출
     5. `services/` 내 모듈은 필요시 `core/`, `utils/` 내 모듈 호출
     6. 결과는 `controller`를 통해 응답 JSON으로 변환
+- 동기/비동기 흐름 정리:
+    
+    ```html
+    embedding ──> category  ──> score
+    					├─> duplicate
+    					└─> quality
+    ────────────> people
+    ────────────> style
+    ```
 - 공통 에러 응답
     
     
