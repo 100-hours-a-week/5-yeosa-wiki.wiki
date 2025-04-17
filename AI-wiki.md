@@ -12,11 +12,14 @@
 - 중복 이미지 필터링
 
 ## 🚀 03. 사용 모델 검토
-- 이미지 임베딩(CLIP vs RAM++)
+- 카테고리 분류(CLIP vs RAM++)
   - [모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94(CLIP,-RAM-))
   - [성능 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8(CLIP,-RAM))
   - [병목 요소 식별](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EB%B3%91%EB%AA%A9-%EC%9A%94%EC%86%8C-%EC%8B%9D%EB%B3%84)
   - [최적화 전략](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%A0%84%EB%9E%B5)
+
+- 하이라이트 사진 추천
+  - [CLIP 모델 활용 가능성]()
 
 - 얼굴 인식
   - [모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC-%EB%B6%84%EB%A5%98-%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8(face%E2%80%90recognition,-insightFace,-clip))
