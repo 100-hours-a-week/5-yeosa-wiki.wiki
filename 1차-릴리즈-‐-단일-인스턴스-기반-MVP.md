@@ -5,7 +5,7 @@
 <p>
 
 [[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)  
-[2단계 - Docker 기반 3-Tier 구축]  
+[2단계 - CI(지속적 통합) 파이프라인 구축]  
 [3단계 - EKS 기반 마이그레이션]
 
 <hr>
