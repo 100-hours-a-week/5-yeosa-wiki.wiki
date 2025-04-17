@@ -19,7 +19,7 @@
   - [최적화 전략](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%A0%84%EB%9E%B5)
 
 - 하이라이트 사진 추천
-  - [CLIP 모델 활용 가능성](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%8A%A4%EC%BD%94%EC%96%B4%EC%97%90-CLIP%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8B%A4%3F)
+  - [CLIP 모델 활용 근거](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%8A%A4%EC%BD%94%EC%96%B4%EC%97%90-CLIP%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8B%A4%3F)
 
 - 얼굴 인식
   - [모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC-%EB%B6%84%EB%A5%98-%EB%AA%A8%EB%8D%B8-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8(face%E2%80%90recognition,-insightFace,-clip))
