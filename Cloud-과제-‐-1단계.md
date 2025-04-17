@@ -24,7 +24,7 @@
 - AI 서버는 분류된 태그 정보를 백엔드에 반환하고, 백엔드는 이를 MySQL에 저장하여 앨범과 태그 정보로 활용합니다.
 - 프론트엔드는 다시 사용자가 요청할 때 저장된 태그 기반으로 이미지를 불러오고, 앨범 내 사진 추가 시에는 전체 이미지를 기반으로 다시 분류가 진행됩니다.
 
-이러한 전체 흐름은 React → Nginx → Spring Boot → AI 서버 → GCS/MySQL로 이어지는 단방향 또는 피드백 기반의 구성입니다.
+이러한 전체 흐름은 React → Nginx → Spring Boot → GCS/MySQL → AI 서버 → Spring Boot 로 이어지는 구성입니다.
 
 ## 2. MVP 아키텍쳐
 
@@ -37,12 +37,6 @@
                 └── VM3: AI GPU 인스턴스
 ```
 
-| 구성 요소 | 설명 |
-| --- | --- |
-| **VM1** | Web 서버 (Nginx + React + Spring Boot + MySQL) |
-| **VM2** | AI 서버 (CPU 인스턴스, 경량 모델 실행) |
-| **VM3** | AI 서버 (GPU 인스턴스, 고용량 모델 실행) |
-| **GCS** | 사용자 이미지 저장소 (Presigned URL 방식 사용) |
 - Google Cloud Platform의 인스턴스를 활용
 - 단일 인스턴스 + AI(CPU,GPU서버) 총 3개 인스턴스 사용
 - 단일 인스턴스 **nginx(proxy server)-front-back-db** 구축
@@ -50,11 +44,12 @@
 - 정적 파일 **Presigned URL**로 S3에 저장 후 서버에서 호출
 - 현재 서비스 웹의 모든 구성 요소(frontend, backend, DB)는 동일 인스턴스 내부에서 동작하고, AI 경량 모델은 CPU서버에서 동작하고, 대형 모델은 GPU서버로 분리되어 처리
 
-| 역할 | 머신 타입 | 사양 | 예상 월 요금 |
-| --- | --- | --- | --- |
-| Web 서버 (Nginx + React + Spring Boot) | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
-| AI CPU 서버 | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
-| AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
+| 구성 요소 | 역할 | 머신 타입 | 사양 | 예상 월 요금 |
+| --- | --- | --- | --- | --- |
+| VM1 | Web 서버 (Nginx + React + Spring Boot) | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
+| VM2 | AI CPU 서버 | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
+| VM2 | AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
+| GCS | 사용자 이미지 저장소 (Presigned URL 방식 사용) | - | - | 약 $5.2 (약 200GB) |
 
 ### **2-1. 구성도**
 
