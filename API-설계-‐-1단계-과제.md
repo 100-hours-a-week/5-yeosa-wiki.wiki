@@ -1,11 +1,4 @@
-# API 설계(1단계 과제)
-
-진행 상태: 진행 중
-태그: 설계
-
-### API 명세 페이지
-
-[구글 스프레드 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
+### [API 명세 페이지](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 
 # 1. 엔드포인트 목록 및 기능 설명
 
@@ -25,190 +18,204 @@
 
 ### ▸ `/api/v1/albums/embeddings`
 
-- Request
-    
-    ```json
-    {
-      "images": ["http://server:8000/img1.jpg", "http://server:8000/img2.jpg"]
-    }
-    ```
-    
-- Response
-    
-    ```json
-    {
-      "message": "success",
-      "data": null
-    }
-    ```
-    
+- **Request**
+
+```json
+{
+  "images": [
+    "http://server:8000/img1.jpg",
+    "http://server:8000/img2.jpg"
+  ]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": null
+}
+```
 
 ### ▸ `/api/v1/albums/duplicates`
 
-- Request
-    
-    ```json
-    {
-      "images": ["http://server:8000/img1.jpg", "http://server:8000/img2.jpg", "http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
-    }
-    ```
-    
-- Response
-    
-    ```json
-    {
-      "message": "success",
-      "data": {
-        "duplicates": [
-          ["http://server:8000/img1.jpg", "http://server:8000/img3.jpg"],
-          ["http://server:8000/img2.jpg", "http://server:8000/img4.jpg"]
-        ]
-      }
-    }
-    ```
-    
+- **Request**
+
+```json
+{
+  "images": [
+	  "http://server:8000/img1.jpg",
+	  "http://server:8000/img2.jpg",
+	  "http://server:8000/img3.jpg",
+	  "http://server:8000/img4.jpg"
+	]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": [
+    ["http://server:8000/img1.jpg", "http://server:8000/img3.jpg"],
+    ["http://server:8000/img2.jpg", "http://server:8000/img4.jpg"]
+  ]
+}
+```
 
 ### ▸ `/api/v1/albums/quality`
 
-- Request
-    
-    ```json
-    {
-      "images": ["http://server:8000/img1.jpg", "http://server:8000/img2.jpg", "http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
-    }
-    ```
-    
-- Response
-    
-    ```json
-    {
-      "message": "success",
-      "data": {
-        "low-quality": [
-          "http://server:8000/img2.jpg",
-          "http://server:8000/img3.jpg"
-        ]
-      }
-    }
-    ```
-    
+- **Request**
+
+```json
+{
+  "images": [
+	  "http://server:8000/img1.jpg",
+	  "http://server:8000/img2.jpg",
+	  "http://server:8000/img3.jpg",
+	  "http://server:8000/img4.jpg"
+	]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": [
+    "http://server:8000/img2.jpg",
+    "http://server:8000/img3.jpg"
+  ]
+}
+```
 
 ### ▸ `/api/v1/albums/categories`
 
-- Request
-    
-    ```json
+- **Request**
+
+```json
+{
+  "images": [
+	  "http://server:8000/img1.jpg",
+	  "http://server:8000/img2.jpg",
+	  "http://server:8000/img3.jpg",
+	  "http://server:8000/img4.jpg"
+	]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": [
     {
-      "images": ["http://server:8000/img1.jpg", "http://server:8000/img2.jpg", "http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
-    }
-    ```
-    
-- Response
-    
-    ```json
+      "category": "food",
+      "images": ["http://server:8000/img1.jpg"]
+    },
     {
-      "message": "success",
-      "data": {
-        "categories": {
-          "food": ["http://server:8000/img1.jpg"],
-          "beach": ["http://server:8000/img2.jpg"],
-          "others": ["http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
-        }
-      }
+      "category": "beach",
+      "images": ["http://server:8000/img2.jpg"]
+    },
+    {
+      "category": "others",
+      "images": ["http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
     }
-    ```
-    
+  ]
+}
+```
 
 ### ▸ `/api/v1/albums/scores`
 
-- Request
-    
-    ```json
+- **Request**
+
+```json
+{
+  "categories": [
     {
-      "categories": [
-        {
-          "category": "food",
-          "images": ["http://server:8000/img1.jpg"]
-        },
-        {
-          "category": "beach",
-          "images": ["http://server:8000/img2.jpg"]
-        }
+      "category": "food",
+      "images": ["http://server:8000/img1.jpg"]
+    },
+    {
+      "category": "beach",
+      "images": ["http://server:8000/img2.jpg"]
+    }
+  ]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": [
+    {
+      "category": "food",
+      "images": [
+        { "image": "http://server:8000/img1.jpg", "score": 0.91 }
+      ]
+    },
+    {
+      "category": "beach",
+      "images": [
+        { "image": "http://server:8000/img2.jpg", "score": 0.86 }
       ]
     }
-    ```
-    
-- Response
-    
-    ```json
-    {
-      "message": "success",
-      "data": {
-        "food": [
-          { "image": "http://server:8000/img1.jpg", "score": 0.91 }
-        ],
-        "beach": [
-          { "image": "http://server:8000/img2.jpg", "score": 0.86 }
-        ]
-      }
-    }
-    ```
-    
+  ]
+}
+```
 
 ### ▸ `/api/v1/albums/people`
 
-- Request
-    
-    ```json
-    {
-      "images": ["http://server:8000/img1.jpg", "http://server:8000/img2.jpg", "http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
-    }
-    ```
-    
-- Response
-    
-    ```json
-    {
-      "message": "success",
-      "data": {
-        "people_clusters": {
-          "person1": [
-            "http://server:8000/img1.jpg",
-            "http://server:8000/img3.jpg"
-          ],
-          "person2": [
-            "http://server:8000/img2.jpg"
-          ]
-        }
-      }
-    }
-    ```
-    
+- **Request**
 
----
+```json
+{
+  "images": [
+	  "http://server:8000/img1.jpg",
+	  "http://server:8000/img2.jpg",
+	  "http://server:8000/img3.jpg",
+	  "http://server:8000/img4.jpg"
+	]
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": [
+    ["http://server:8000/img1.jpg", "http://server:8000/img3.jpg"],
+    ["http://server:8000/img2.jpg"]
+  ]
+}
+```
 
 ### ▸ `/api/v1/style`
 
-- Request
-    
-    ```json
-    {
-      "images": "http://server:8000/img1.jpg",
-      "style": "ghibli"
-    }
-    ```
-    
-- Response
-    
-    ```json
-    {
-        "message" : "success",
-        "data" : {
-            "image" : "http://server:8000/img1.jpg"
-        }
-    }
-    ```
-    
+- **Request**
+
+```json
+{
+  "image": "http://server:8000/img1.jpg",
+  "style": "ghibli"
+}
+```
+
+- **Response**
+
+```json
+{
+  "message": "success",
+  "data": "http://server:8000/img1_styled.jpg"
+}
+```
 
 ### ▸ 실패 응답 예시
 
@@ -226,9 +233,10 @@
     ```json
     {
         "message" : "invalid_image_url",
-        "data" : {
-            "images": ["invalid_url1", "invalid_url2", "invalid_url3"]
-        }
+        "data" : [
+            "http://server:8000/img4.jpg",
+            "http://server:8000/img6.jpg"
+        ]
     }
     ```
     
@@ -236,16 +244,15 @@
     
     ```json
     {
-      "message": "embedding_required",
-      "data": {
-        "images": [
-          "http://server:8000/img1.jpg"
+        "message" : "invalid_image_url",
+        "data" : [
+            "http://server:8000/img4.jpg",
+            "http://server:8000/img6.jpg"
         ]
-      }
     }
     ```
     
-- **500 Internal Server Error** – 서버 처리 중 예기치 못한 오류
+- 500 Internal Server Error – 서버 처리 중 예기치 못한 오류
     
     ```json
     {
@@ -262,19 +269,22 @@
 ### ▸ 공통 입력 스키마
 
 ```python
-from pydantic import BaseModel, HttpUrl
-from typing import List, Dict, Optional
+from pydantic import BaseModel, HttpUrl, constr
+from typing import List
 
+# /embeddings, /duplicates, /quality, /categories, /people 등에서 공통 사용
 class ImageListRequest(BaseModel):
     images: List[HttpUrl]
 
+# /scores 요청용
 class ImageCategoryGroup(BaseModel):
     category: str
     images: List[HttpUrl]
 
 class CategoryScoreRequest(BaseModel):
     categories: List[ImageCategoryGroup]
-    
+
+# /style 요청용
 class StyleRequest(BaseModel):
     image: HttpUrl
     style: constr(strip_whitespace=True, min_length=1)
@@ -283,64 +293,85 @@ class StyleRequest(BaseModel):
 ### ▸ 공통 출력 스키마
 
 ```python
-class BaseResponse(BaseModel):
-    message: str
-    data: dict | None = None
+from typing import Optional, List, Union
+from pydantic import BaseModel, HttpUrl
+from typing_extensions import Literal
 
-class UrlListResponse(BaseResponse):
+# 공통 메시지 포함
+class BaseMessage(BaseModel):
+    message: str
+
+# /embeddings
+class EmptySuccessResponse(BaseMessage):
+    data: None
+
+# /quality
+class QualityResponse(BaseMessage):
     data: List[HttpUrl]
 
-class CategorizedImageResponse(BaseResponse):
-    data: Dict[str, List[HttpUrl]]  # 예: { "food": [...], "beach": [...] }
+# /duplicates, /people
+class ClusteredImageResponse(BaseMessage):
+    data: List[List[HttpUrl]]
 
+# /categories
+class CategoryGroup(BaseModel):
+    category: str
+    images: List[HttpUrl]
+
+class CategoryResponse(BaseMessage):
+    data: List[CategoryGroup]
+
+# /scores
 class ScoredImage(BaseModel):
     image: HttpUrl
     score: float
 
-class CategoryScoreResponse(BaseResponse):
-    data: Dict[str, List[ScoredImage]]
+class ScoredCategory(BaseModel):
+    category: str
+    images: List[ScoredImage]
 
-class PeopleClusterResponse(BaseResponse):
-    data: Dict[str, List[HttpUrl]]  # person1, person2 등
-    
-class StyleResponse(BaseModel):
-    message: Literal["success"]
-    data: dict
+class ScoreResponse(BaseMessage):
+    data: List[ScoredCategory]
+
+# /style
+class StyleResponse(BaseMessage):
+    data: HttpUrl
 ```
 
 ### ▸ 예외 응답 스키마
 
 ```python
+from typing import Optional, List, Dict
+from pydantic import BaseModel, HttpUrl
+from typing_extensions import Literal
+
+# 400, 500용
 class ErrorResponse(BaseModel):
     message: str
-    data: dict | None = None
+    data: Optional[None] = None
 
-class InvalidRequestResponse(BaseModel):
-    message: Literal["invalid_request"]
-    data: Optional[dict] = None
+# 422: URL 유효성 오류
+class InvalidImageUrlResponse(BaseModel):
+    message: Literal["invalid_image_url"]
+    data: List[HttpUrl]
 
-class InvalidImageUrlResponse(ErrorResponse):
-    data: Dict[str, List[str]]  # 예: {"images": ["invalid_url1", ...]}
-
-class EmbeddingRequiredResponse(ErrorResponse):
+# 428: 캐시 미존재로 인한 선행 임베딩 필요
+class EmbeddingRequiredResponse(BaseModel):
     message: Literal["embedding_required"]
-    data: Dict[str, List[HttpUrl]]  # 예: { "missing": [ ... ] }
-    
-class InternalServerErrorResponse(BaseModel):
-    message: Literal["internal_server_error"]
-    data: Optional[dict] = None
+    data: List[HttpUrl]
 ```
 
 ### ▸ 각 API와 연결 예시
 
 | API Endpoint | Request Model | Success Response | Error Response |
 | --- | --- | --- | --- |
-| `/albums/embeddings` | `ImageListRequest` | `BaseResponse(data=None)` | `InvalidImageUrlResponse`, `ErrorResponse` |
-| `/albums/duplicates` | `ImageListRequest` | `BaseResponse(data={"duplicates": List[List[HttpUrl]]})` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/albums/quality` | `ImageListRequest` | `CategorizedImageResponse` (data key: `"low-quality"`) | `InvalidImageUrlResponse`, `ErrorResponse` |
-| `/albums/categories` | `ImageListRequest` | `CategorizedImageResponse` (data key: `"categories"`) | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/albums/scores` | `CategoryScoreRequest` | `CategoryScoreResponse` | `InvalidImageUrlResponse`, `ErrorResponse` |
-| `/albums/people` | `ImageListRequest` | `PeopleClusterResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `InvalidImageUrlResponse`, `ErrorResponse` |
+| `/api/v1/albums/duplicates` | `ImageListRequest` | `ClusteredImageResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/albums/quality` | `ImageListRequest` | `QualityResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/albums/categories` | `ImageListRequest` | `CategoryResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/albums/scores` | `CategoryScoreRequest` | `ScoreResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/albums/people` | `ImageListRequest` | `ClusteredImageResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/v1/style` | `StyleRequest` | `StyleResponse` | `InvalidImageUrlResponse`, `ErrorResponse` |
 
 ---
 
