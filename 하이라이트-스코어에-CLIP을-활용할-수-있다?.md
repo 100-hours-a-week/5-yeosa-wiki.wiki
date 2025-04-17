@@ -1,8 +1,3 @@
-# CLIP knows image aesthetic 논문 요약
-
-상위 작업: 하이라이트 이미지 추출 모델 검토 (https://www.notion.so/1d6c703e970580bbbcc1ca80866b04be?pvs=21)
-진행 상태: 시작 전
-
 [논문](https://pmc.ncbi.nlm.nih.gov/articles/PMC9732445/)
 
 ## 🧠 논문 요약: CLIP은 미적 감각을 이해할 수 있는가?
