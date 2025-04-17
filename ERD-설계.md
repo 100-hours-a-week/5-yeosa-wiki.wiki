@@ -107,6 +107,7 @@
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
+| deleted_at  | timestamp   | NULL         | 삭제일 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 사진 생성일과 위도, 경도는 사진 메타데이터에서 추출, 메타데이터가 없을 수도 있으니 null 허용
 * 사진 메타데이터랑 장소를 분리하여 다대일 매핑을 한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
@@ -141,6 +142,7 @@ town | varchar(15) | NULL | 동/읍/면 명
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
+| deleted_at  | timestamp   | NULL         | 삭제일 |
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 피드는 삭제되면 피드-사진 관계는 자동 삭제되지만 사진은 삭제되지 않는다.
@@ -183,6 +185,7 @@ content | text | NOT NULL | 댓글 내용
 created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
+| deleted_at  | timestamp   | NULL         | 삭제일 |
 
 --- 
 ### 중점사항
