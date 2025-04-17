@@ -91,7 +91,7 @@
 
 ---
 
-## 6. Picture
+## 6. Picture(사진)
 
 | 필드명        | 타입         | 제약조건         | 설명 |
 |---------------|--------------|------------------|------|
@@ -121,9 +121,9 @@
 필드명 | 타입 | 제약조건 | 설명
 -- | -- | -- | --
 id | bigint | PK, NOT NULL, Auto Increment | 장소 ID
-sido | varchar(15) | NULL | 시/도 명
-gu | varchar(15) | NULL | 구/군 명
-dong | varchar(15) | NULL | 동/읍/면 명
+city | varchar(15) | NULL | 시/도 명
+district | varchar(15) | NULL | 구/군 명
+town | varchar(15) | NULL | 동/읍/면 명
 | 제약조건      | -            | UNIQUE(sido, gu, dong) | 한 지역은 한번만 등록되어야 함 |
 
 * 우리나라에서 가장 긴 지역명이 13자리임. 만일을 대비하여 제한을 15자로 설정
