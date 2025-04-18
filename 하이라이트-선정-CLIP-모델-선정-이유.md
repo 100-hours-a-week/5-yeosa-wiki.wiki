@@ -1,9 +1,3 @@
-# CLIP 모델 선정 이유
-
-진행 상태: 완료
-상위 작업: 하이라이트 사진 추천 (https://www.notion.so/1d954217ba3f808f8802f2ff50ba87a1?pvs=21)
-하위 작업: CLIP knows image aesthetics 논문 요약 (https://www.notion.so/CLIP-knows-image-aesthetics-1d954217ba3f80849fc7c1b141a29e92?pvs=21)
-
 ## 비교 요약
 
 | 항목 | **NIMA** | **CLIP 기반 평가** |
