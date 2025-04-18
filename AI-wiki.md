@@ -11,12 +11,12 @@
 - 카테고리별 이미지 분류
 - 중복 이미지 필터링
 
-## 🚀 03. 사용 모델 검토
-- [모델 검토 및 추론 성능 최적화 - 2단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
-
-## 📦 04. API 설계
+## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 - [모델 API 설계 - 1단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
+
+## 🚀 04. 사용 모델 검토
+- [모델 검토 및 추론 성능 최적화 - 2단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ## ⚙️ 05. 아키텍처
 - [이미지 처리(임베딩, 분류, 중복 필터링) 컨테이너](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88(%EC%9E%84%EB%B2%A0%EB%94%A9,-%ED%83%9C%EA%B9%85,-%EC%A4%91%EB%B3%B5-%ED%95%84%ED%84%B0%EB%A7%81))
