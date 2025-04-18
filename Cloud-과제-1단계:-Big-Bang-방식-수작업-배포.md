@@ -235,6 +235,25 @@ cp -r /var/www/html ~/backup/$(date +"%Y%m%d-%H%M")/html
 | 5 | Nginx 재시작 | `sudo systemctl restart nginx` |
 | 6 | 롤백 완료 확인 | 브라우저에서 서비스 정상 작동 여부 확인 |
 
+### 3-6. 배포 체크리스트
+
+| 단계 | 체크 항목 | 체크 |
+| --- | --- | --- |
+| **1. 서버 접속 및 권한 확인** | GCP VM 인스턴스에 SSH 접속 가능한지 확인 (`ssh ubuntu@<IP>`) | [ ] |
+|  | 배포 스크립트에 실행 권한 부여 완료 (`chmod +x deploy.sh`) | [ ] |
+|  | GitHub 접근을 위한 SSH Key 또는 Personal Access Token 설정 완료 | [ ] |
+|  | sudo 명령어 실행 가능 여부 확인 (Nginx 재시작 등) | [ ] |
+| **2. 코드 및 환경 점검** | 백엔드 디렉토리에서 `git pull origin main`으로 최신 코드 반영 | [ ] |
+|  | 프론트엔드 디렉토리에서도 최신 코드 반영 | [ ] |
+|  | 백엔드 빌드 (`./gradlew clean build`) 성공 여부 확인 | [ ] |
+|  | 프론트엔드 빌드 (`npm install`, `npm run build`) 성공 여부 확인 | [ ] |
+| **3. 외부 서비스 연동 확인** | MySQL 서버 정상 작동 및 연결 여부 확인 | [ ] |
+|  | GCS Bucket에 Presigned URL로 이미지 업로드 테스트 완료 | [ ] |
+|  | AI 서버(CPU/GPU 인스턴스)와 통신 가능 여부 확인 | [ ] |
+| **4. 배포 준비 상태 확인** | 기존 JAR 파일 및 프론트 정적 파일 백업 경로 및 복사 완료 | [ ] |
+|  | Nginx 설정 포트 및 프록시 경로가 현재 인스턴스에 맞게 작성되어 있는지 확인 | [ ] |
+|  | deploy.sh 파일 내 경로(backend, frontend, jar 등) 정확성 확인 | [ ] |
+
 ---
 
 ## Big Bang 배포의 한계점은?
