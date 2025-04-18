@@ -74,9 +74,16 @@
 | 백엔드 배포 | Java | 기존 프로세스 종료 후 jar 재실행 |
 | 롤백 | 수동 | 백업 디렉토리에서 jar & build 복원 |
 | 알림 | 선택 | Discord/Webhook 연동 가능 |
-- **Blue-Green 배포**
+
+- **무중단 배포 도입 (Blue-Green Deployment)**
 
 ![image](https://github.com/user-attachments/assets/b7d57703-2af5-4838-9ddf-9399e7ee5f2e)
+
+초기 Big Bang 배포 방식은 배포 시 약 2~3분의 다운타임이 발생하여 사용자 경험에 영향을 주었습니다.
+
+따라서 트래픽만 전환하는 **Blue-Green 배포 전략으로** 안정적인 무중단 배포를 도입하였습니다. 
+
+<br>
 
 **Blue-Green 배포** 는 새로운 애플리케이션 버전을 배포할 때, 기존 버전(Blue)과 새 버전(Green)을
 
