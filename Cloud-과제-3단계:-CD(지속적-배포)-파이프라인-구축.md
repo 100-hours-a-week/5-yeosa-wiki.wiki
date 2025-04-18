@@ -241,6 +241,4 @@ server {
     
 5. 배포 이력 관리 미흡
     
-    배포 버전 기록이 스크립트 내 로그에만 존재
-    
-    → Git 태그 or Docker 이미지 태그 기반의 배포 이력 관리 도입
+    → Git 태그 or Docker 이미지 태그 or Github Actions Artifacts 배포 이력 관리 도입
