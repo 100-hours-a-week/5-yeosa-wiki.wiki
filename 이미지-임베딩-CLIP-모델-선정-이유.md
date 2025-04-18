@@ -14,7 +14,7 @@
 
 - CLIP은 `"a photo of {tag}"` 형식의 텍스트 쿼리로 원하는 태그셋을 직접 설계 가능
 - RAM++는 태그셋이 고정되어 있어 사용자가 원하는 태그로 확장/수정 불가
-- [성능 비교 테스트 결과](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%83%81%EC%84%B8) 요약
+- [성능 비교 테스트 결과](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC) 요약
     
     
     | 항목 | **CLIP** | **RAM++** |
