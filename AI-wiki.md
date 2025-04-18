@@ -12,7 +12,7 @@
 - 중복 이미지 필터링
 
 ## 🚀 03. 사용 모델 검토
-- [모델 검토 및 추론 성능 최적화 - 2단계 과제]()
+- [모델 검토 및 추론 성능 최적화 - 2단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ## 📦 04. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
