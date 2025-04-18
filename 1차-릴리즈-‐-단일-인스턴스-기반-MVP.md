@@ -6,7 +6,7 @@
 
 [[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-%E2%80%90-1%EB%8B%A8%EA%B3%84)  
 [[2단계 - CI(지속적 통합) 파이프라인 구축]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)<br>
-[3단계 - EKS 기반 마이그레이션]
+[[3단계 - CD(지속적 배포) 파이프라인 구축]]()<br>
 
 <hr>
 <h2> 🐈 기술 선정 배경 </h2>
