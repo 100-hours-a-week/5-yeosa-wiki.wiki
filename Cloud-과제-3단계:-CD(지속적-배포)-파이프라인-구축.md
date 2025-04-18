@@ -1,1 +1,246 @@
-작성중
+## 📌 업무 개요
+
+**업무 제목**: CD 파이프라인 구축
+
+**업무 설명**:
+
+본 업무는 **CI 파이프라인의 결과물(build artifact)** 을 실제 서버에 자동으로 배포하는 **CD(지속적 배포)** 환경을 구축하는 것입니다.
+
+개발 완료된 기능을 운영 서버에 신속하고 안전하게 배포함으로써, 릴리즈 속도와 서비스 품질을 동시에 확보하는 것이 목표입니다.
+
+이 단계는 DevOps 환경 구축의 **3단계**에 해당하며, 실제 사용자에게 전달되는 릴리즈 흐름의 자동화를 구현하는 핵심 작업입니다.
+
+## 🚀 CD 도입 필요성
+
+### 실무 관점
+
+| 문제 | CD 도입 전 | CD 도입 후 |
+| --- | --- | --- |
+| 배포 소요 시간 | 수작업으로 30분 이상 | 자동화로 5~10분 |
+| 배포 시 실수 위험 | 파일 누락, 포트 충돌 | 스크립트 자동화로 최소화 |
+| 사용자 경험 | 다운타임 존재 | 무중단 배포 가능 (Blue-Green) |
+
+## 🎯 설계 과제
+
+### 1. CD 적용 범위 및 방식 결정
+
+- **적용 범위**:
+    - **Prod** 서버 승인 후 수동 배포 → **Continuous Delivery 방식**
+- **배포 전략**:
+    - **Blue-Green 배포 (VM 기반)** 선택
+    - 무중단 배포 가능, 실패 시 Nginx 포트 스위칭만으로 신속 복구 가능
+- **선택 이유**:
+    - 단일 인스턴스 기반 구조에 적합하며, 다운타임 없이 안정적인 운영 가능
+
+### 2. CD 파이프라인 설계
+
+- **🔁 전체 흐름**
+1. GitHub `main` 브랜치에 PR이 머지되면 GitHub Actions가 자동 트리거
+2. SSH를 통해 원격 VM에 접속
+3. 기존 jar 및 프론트 빌드 파일 백업 (자동)
+4. Git Pull 후 새 버전 빌드 & 실행
+5. 프론트는 Nginx 정적 디렉토리에 복사
+6. Nginx 재시작 → 트래픽 스위칭
+7. 문제 발생 시 백업 파일로 **수동 롤백**
+
+- **배포 스크립트 사용이유**
+    1. **서버 내부 환경에 최적화된 로직**
+    - 온기 서비스는 **단일 GCP VM 기반**의 배포 구조로, 백엔드 실행(JAR), 프론트 파일 복사, Nginx 설정 변경 등 **서버 내부에서만 수행 가능한 작업들이 존재**함
+    - 이를 GitHub Actions 워크플로우 내부에서 모두 작성하면 복잡도가 증가하며, **서버 환경 변경에 유연하게 대응하기 어려움**
+    - 배포 스크립트는 이러한 작업들을 서버 환경에 맞게 통합하여 구성함으로써 **실행 안정성**과 **운영 유연성**을 확보할 수 있음
+
+    2. **로컬 상태 기반 동작**
+    - GitHub Actions는 외부 실행 환경으로, 서버 내 현재 상태(예: 실행 중인 포트, 기존 jar 백업, Nginx 설정 상태 등)를 실시간으로 파악하기 어려움
+    - 반면 배포 스크립트는 서버 내에서 동작하기 때문에, **실행 중인 프로세스 확인**, **포트 충돌 방지**, **백업 파일 자동 생성**, **롤백 처리** 등 **현실적인 운영 흐름을 반영할 수 있음**
+
+    3. **보안 관리**
+    - 배포 스크립트를 사용하면 **GitHub에는 SSH 키만 저장**하고, 모든 민감한 로직은 서버 내부에 유지함으로써 **보안 리스크를 최소화**할 수 있음
+
+### 3. 파이프라인 구성 명세
+
+- 트리거 조건
+
+| 이벤트 | 대상 브랜치 | 처리 방식 |
+| --- | --- | --- |
+| Push | `main` | 운영용 CD 트리거 |
+| Pull Request | `main` | 병합 승인 후 CD 트리거 |
+- 주요 구성 요소
+
+| 항목 | 도구 | 설명 |
+| --- | --- | --- |
+| 원격 배포 | SSH, Git | VM에 SSH 접속 후 Git Pull & 실행 |
+| 백업 | Shell Script | 배포 전 jar, 프론트 build 자동 백업 |
+| 프론트 배포 | Nginx | `/var/www/html`로 복사 후 reload |
+| 백엔드 배포 | Java | 기존 프로세스 종료 후 jar 재실행 |
+| 롤백 | 수동 | 백업 디렉토리에서 jar & build 복원 |
+| 알림 | 선택 | Discord/Webhook 연동 가능 |
+- **Blue-Green 배포**
+
+![image](https://github.com/user-attachments/assets/b7d57703-2af5-4838-9ddf-9399e7ee5f2e)
+
+**Blue-Green 배포** 는 새로운 애플리케이션 버전을 배포할 때, 기존 버전(Blue)과 새 버전(Green)을
+
+**동시에 실행**한 뒤, 새 버전이 정상적으로 동작하는 것을 확인한 후에 **트래픽을 전환하는 무중단 배포 전략**입니다.
+
+- 적용방식
+1. 포트 분리: 8081, 8082 두 포트를 번갈아 사용하여, 기존의 서비스를 유지한 채 새 버전 실행
+2. 동시 기동: 새 포트로 Spring Boot 서버를 실행하면서 기존 프로세스는 그대로 유지
+3. 헬스 체크: 새 버전 /health 엔드포인트에 curl 요청으로 정상 여부 확인
+4. 트래픽 전환: Nginx 설정 파일의 프록시 포트를 기존 → 새 포트로 변경 후 reload
+5. 롤백 처리: 헬스체크 실패 시, 새 포트의 프로세스를 종료하고 이전 서비스 유지
+
+- Blue-Green 배포 Back 스크립트
+
+```bash
+#!/bin/bash
+
+APP_NAME="ongi-server"
+JAR_NAME="ongi-server-0.0.1.jar"
+JAR_PATH="./build/libs/$JAR_NAME"
+PORT1=8081
+PORT2=8082
+LOG_DIR="./logs"
+
+# 1. 현재 실행 중인 포트 확인
+if lsof -i :$PORT1 | grep LISTEN >/dev/null; then
+  OLD_PORT=$PORT1
+  NEW_PORT=$PORT2
+else
+  OLD_PORT=$PORT2
+  NEW_PORT=$PORT1
+fi
+
+echo "현재 실행 중인 포트: $OLD_PORT → 새 포트: $NEW_PORT"
+
+# 2. 새 포트로 애플리케이션 실행
+nohup java -jar $JAR_PATH --server.port=$NEW_PORT > $LOG_DIR/$APP_NAME-$NEW_PORT.log 2>&1 &
+
+# 3. 헬스체크 수행
+sleep 10
+if curl -s http://localhost:$NEW_PORT/healthz | grep OK; then
+  echo "새 버전 정상 작동 확인됨"
+
+  # 4. Nginx 프록시 포트 전환
+  sudo sed -i "s/$OLD_PORT/$NEW_PORT/g" /etc/nginx/sites-available/ongi.conf
+  sudo systemctl reload nginx
+
+  # 5. 이전 버전 종료
+  OLD_PID=$(lsof -ti tcp:$OLD_PORT)
+  if [ ! -z "$OLD_PID" ]; then
+    kill -9 $OLD_PID
+    echo "이전 포트 $OLD_PORT 프로세스 종료"
+  fi
+else
+  echo "헬스체크 실패 → 롤백 수행"
+  NEW_PID=$(lsof -ti tcp:$NEW_PORT)
+  [ ! -z "$NEW_PID" ] && kill -9 $NEW_PID
+  exit 1
+fi
+
+```
+
+- Front 배포 스크립트
+
+```bash
+#!/bin/bash
+
+FRONT_DIR="/home/ubuntu/ongi/frontend"
+NGINX_HTML_DIR="/var/www/html"
+
+echo "프론트 빌드 시작"
+cd $FRONT_DIR
+npm install
+npm run build
+
+echo "정적 파일 복사 중"
+sudo rm -rf $NGINX_HTML_DIR/*
+sudo cp -r build/* $NGINX_HTML_DIR/
+
+echo "Nginx 재시작"
+sudo systemctl reload nginx
+
+echo "프론트 배포 완료"
+```
+
+- nginx 설정 파일 `/etc/nginx/sites-available/ongi.conf`
+
+React로 빌드된 정적 파일을 Nginx가 `/` 경로에서 서빙
+
+Spring Boot 서버의 API 요청(`/api/`)은 Nginx가 백엔드 포트(`8081` 또는 `8082`)로 프록시
+
+배포 시 **Blue-Green 전략에 따라 Nginx 프록시 포트를 자동 전환**하여 무중단 배포 구현
+
+```bash
+server {
+    listen 80;
+    server_name localhost;
+
+    # ✅ React 정적 파일 서빙
+    root /var/www/html;
+    index index.html;
+
+    location / {
+        try_files $uri /index.html;
+    }
+
+    # ✅ Spring Boot API 요청 프록시
+    location /api/ {
+        proxy_pass http://localhost:8081/api/;  # <- 배포 시 8081 ↔ 8082 자동 스위칭됨
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+## 📊 CD 도입 효과 요약
+
+| 항목 | 도입 전 | 도입 후 |
+| --- | --- | --- |
+| 배포 시간 | 30분 이상 | 5~10분 |
+| 다운타임 | 있음 (2~3분) | 없음 (Blue-Green 적용 시) |
+| 롤백 전략 | 없음 | 수동 백업/복원 구조 확보 |
+| 배포 안정성 | 낮음 | Git 기반 자동화로 향상 |
+
+## 📈 예상 성과
+
+- 릴리즈 속도 증가 → **하루 2~3회 이상 배포 가능**
+- 오류 발생 시 빠른 롤백 → **서비스 가용성 향상**
+- 반복 가능한 배포 프로세스 → **팀 협업 및 유지보수 효율화**
+
+## 📎 추가 고려사항
+
+- `.env`와 같은 시크릿은 GitHub Secrets 또는 서버 내 안전한 위치에서 관리
+- 이후 고도화 시, Docker 이미지 기반으로 구조 개선 + Blue-Green 인프라 자동화 가능
+- Slack/Discord 알림 연동, 헬스체크 자동화도 도입 가능
+
+## 💡 MVP CD의 한계점 & 개선방안
+
+1. 자동화 범위 제한
+    
+    GitHub Actions는 단순히 `deploy.sh`를 트리거할 뿐, 배포 로직 자체는 여전히 수작업 기반
+    
+    → Docker 이미지 빌드 → 레지스트리 푸시 → 배포 자동화 도입 (CI/CD 완전 통합)
+    
+2. 상태 의존성
+    
+    서버 포트 상태(lsof), 파일 경로 등에 강하게 의존
+    
+    → 컨테이너로 분리
+    
+3. 롤백 유연성 부족
+    
+    → 헬스 체크 결과에 따라 실패 시 자동 롤백 + Discode 알림 연동
+    
+4. 확장성 한계
+    
+    단일 서버에서만 동작하는 구조
+    
+    → K8s 환경 기반으로 Blue-Green 외에도 Canary, Rolling 도입 가능성 확보
+    
+5. 배포 이력 관리 미흡
+    
+    배포 버전 기록이 스크립트 내 로그에만 존재
+    
+    → Git 태그 or Docker 이미지 태그 기반의 배포 이력 관리 도입
