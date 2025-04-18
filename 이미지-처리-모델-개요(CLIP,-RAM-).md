@@ -1,4 +1,4 @@
-# CLIP vs RAM++: 이미지 태깅 모델 비교 요약
+## 🧠 CLIP vs RAM++: 이미지 태깅 모델 비교
 
 | 항목 | **CLIP** | **RAM++** |
 | --- | --- | --- |
@@ -15,87 +15,13 @@
 
 ---
 
-# RAM++
-
-## 📌 RAM++ (Recognize Anything Plus) 요약
-
-### 🔧 핵심 구조 및 개선된 작동 원리
-
-- **통합 정렬 프레임워크 (ITTA)**:
-    - 이미지-텍스트-태그 **3요소(image-tag-text triplets)**를 정렬하는 **alignment decoder** 사용
-    - 기존 CLIP (ITC)나 BLIP (ITM) 방식보다 **multi-tag recognition에 최적화**
-- **다중 계층의 텍스트 감독 (Multi-grained Text Supervision)**:
-    - 기존 글로벌 텍스트 + 개별 태그 감독 결합
-    - *LLM(GPT-3.5)**을 활용해 태그를 더 풍부하게 설명하는 **태그 설명(tag description)** 생성
-    - ex: `"corgi"` → `"a small dog with short legs and a fox-like face"`
-- **자동 리웨이팅 (Automatic Re-weighting)**:
-    - LLM이 생성한 50개의 태그 설명을 가중치 조절하여 이미지 특성과 가장 잘 맞는 설명을 우선 반영
-
-### 🧠 학습 및 데이터 구성
-
-- 학습 규모:
-    - RAM++-4M: 약 400만 이미지
-    - RAM++-14M: 약 1400만 이미지
-- 훈련 데이터:
-    - COCO, Visual Genome, SBU, CC-3M, CC-12M
-- 태그 수:
-    - 약 4,585개
-- 텍스트 인코더: **CLIP의 텍스트 인코더 (고정)**
-- 이미지 인코더: **Swin Transformer (Base or Large)**
-
-### 📈 성능 요약
-
-### 🔍 Zero-shot 태그 인식 (mAP 기준)
-
-| Benchmark | CLIP | RAM | RAM++ |
-| --- | --- | --- | --- |
-| OpenImages-Common | 76.6 | 86.5 | **86.6** |
-| ImageNet-Common | 57.0 | 71.4 | **72.4** |
-| OpenImages-Uncommon | 70.2 | 68.8 | **75.4** |
-| ImageNet-Uncommon | 56.6 | 48.4 | **55.0** |
-| HICO (행동 문구) | 29.8 | 32.9 | **37.7** |
-
-> 💡 RAM++은 모든 벤치마크에서 기존 SOTA 대비 4~10 mAP 이상의 향상을 보임
-> 
-
-### 📤 Inference 시간
-
-- RAM++ (ITTA): 4,000개 태그 기준 약 **0.007초**
-- CLIP (ITC): **0.024초**
-- BLIP (ITM): **89.7초** (×12,800 느림)
-
-### 📌 실험 환경
-
-- **GPU**: NVIDIA A100 (40GB)
-- **배치 크기**: 1 (단일 이미지 기준)
-- **반복 횟수**: 평균값은 **1000회 반복 측정** 기준
-- **모델 버전**: RAM++-14M (Swin-B or Swin-L 기반)
-
-### 📦 입력 데이터
-
-- **태그 수**: 최대 **4,000개의 태그**를 동시에 평가하는 조건
-- **텍스트 표현 방식**: GPT-3.5 기반 **태그 설명 50개** × 4,000개 태그를 미리 임베딩해 둔 상태 (offline inference)
-- **이미지 크기**: 224×224 (pre-training 기준), 384×384 (fine-tuning 시점 기준)
-
-### 💡 RAM++의 주요 특징 요약
-
-- ✅ 기존 RAM 대비 **open-set generalization 강화**
-- ✅ LLM 기반 태그 설명 사용 (학습 + 추론에 모두 활용)
-- ✅ 빠른 추론 속도 + 높은 정확도 동시 달성
-- ✅ 태그 표현이 사람 친화적이며 다양함
-- ✅ Multi-label 이미지 태깅에서 최고 성능
-
----
-
-# CLIP
+## 📌 CLIP (Contrastive Language–Image Pre-training) 요약
 
 [위키피디아](https://en.wikipedia.org/wiki/Contrastive_Language-Image_Pre-training?utm_source=chatgpt.com)
 
 [허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
 
 [깃허브](https://github.com/jianjieluo/OpenAI-CLIP-Feature?utm_source=chatgpt.com)
-
-## 📌 CLIP (Contrastive Language–Image Pre-training) 요약
 
 ### 🔧 모델 구조 및 동작 원리
 
@@ -142,3 +68,50 @@
     - 입력 이미지 크기: 224×224
 - **ViT-L/14@336px**:
     - ViT-L/14 모델을 336×336 해상도로 fine-tuning한 버전
+
+---
+
+## 📌 RAM++ (Recognize Anything Plus) 요약
+
+[허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
+
+[깃허브](https://github.com/xinyu1205/recognize-anything)
+
+### 🔧 핵심 구조 및 개선된 작동 원리
+
+- **통합 정렬 프레임워크 (ITTA)**:
+    - 이미지-텍스트-태그 **3요소(image-tag-text triplets)**를 정렬하는 **alignment decoder** 사용
+    - 기존 CLIP (ITC)나 BLIP (ITM) 방식보다 **multi-tag recognition에 최적화**
+- **다중 계층의 텍스트 감독 (Multi-grained Text Supervision)**:
+    - 기존 글로벌 텍스트 + 개별 태그 감독 결합
+    - *LLM(GPT-3.5)**을 활용해 태그를 더 풍부하게 설명하는 **태그 설명(tag description)** 생성
+    - ex: `"corgi"` → `"a small dog with short legs and a fox-like face"`
+- **자동 리웨이팅 (Automatic Re-weighting)**:
+    - LLM이 생성한 50개의 태그 설명을 가중치 조절하여 이미지 특성과 가장 잘 맞는 설명을 우선 반영
+
+### 🧠 학습 및 데이터 구성
+
+- 학습 규모:
+    - RAM++-4M: 약 400만 이미지
+    - RAM++-14M: 약 1400만 이미지
+- 훈련 데이터:
+    - COCO, Visual Genome, SBU, CC-3M, CC-12M
+- 태그 수:
+    - 약 4,585개
+- 텍스트 인코더: **CLIP의 텍스트 인코더 (고정)**
+- 이미지 인코더: **Swin Transformer (Base or Large)**
+
+### 📈 성능 요약
+
+### 🔍 Zero-shot 태그 인식 (mAP 기준)
+
+| Benchmark | CLIP | RAM | RAM++ |
+| --- | --- | --- | --- |
+| OpenImages-Common | 76.6 | 86.5 | **86.6** |
+| ImageNet-Common | 57.0 | 71.4 | **72.4** |
+| OpenImages-Uncommon | 70.2 | 68.8 | **75.4** |
+| ImageNet-Uncommon | 56.6 | 48.4 | **55.0** |
+| HICO (행동 문구) | 29.8 | 32.9 | **37.7** |
+
+> 💡 RAM++은 모든 벤치마크에서 기존 SOTA 대비 4~10 mAP 이상의 향상을 보임
+>
