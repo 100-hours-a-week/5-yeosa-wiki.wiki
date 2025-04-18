@@ -1,4 +1,5 @@
-# ☁️ Cloud 배포 설계
+
+ # ☁️ Cloud 배포 설계
 
 ---
 
@@ -14,7 +15,7 @@
 
  다음은 서비스 동작방식, MVP 아키텍쳐, 배포 프로세스 설명 그리고 Bing Bang 배포의 한계점과 개선점을 정리하였습니다.
 
-## 1. 현행 Bing Bang 동작방식
+## 1. 서비스 동작방식
 
 <온기> 서비스는 사용자 요청에 따라 이미지 업로드, AI 분류, 태그 저장 및 앨범 생성까지의 흐름을 단일 GCP 인스턴스 기반으로 처리하고 있으며, 전체 서비스는 다음과 같은 방식으로 동작합니다.
 
@@ -24,7 +25,7 @@
 - AI 서버는 분류된 태그 정보를 백엔드에 반환하고, 백엔드는 이를 MySQL에 저장하여 앨범과 태그 정보로 활용합니다.
 - 프론트엔드는 다시 사용자가 요청할 때 저장된 태그 기반으로 이미지를 불러오고, 앨범 내 사진 추가 시에는 전체 이미지를 기반으로 다시 분류가 진행됩니다.
 
-이러한 전체 흐름은 React → Nginx → Spring Boot → GCS/MySQL → AI 서버 → Spring Boot 로 이어지는 구성입니다.
+이러한 전체 흐름은 React → Nginx → Spring Boot → AI 서버 → GCS/MySQL로 이어지는 단방향 또는 피드백 기반의 구성입니다.
 
 ## 2. MVP 아키텍쳐
 
@@ -42,18 +43,18 @@
 - 단일 인스턴스 **nginx(proxy server)-front-back-db** 구축
 - AI 모델이 들어갈 GPU 인스턴스
 - 정적 파일 **Presigned URL**로 S3에 저장 후 서버에서 호출
-- 현재 서비스 웹의 모든 구성 요소(frontend, backend, DB)는 동일 인스턴스 내부에서 동작하고, AI 경량 모델은 CPU서버에서 동작하고, 대형 모델은 GPU서버로 분리되어 처리
+- 현재 서비스 웹의 모든 구성 요소(frontend, backend, DB)는 동일 인스턴스 내부에서 동작하고, AI 모델은 총 3개로 CPU 인스턴스에서 2개, GPU인스턴스에서 1개의 모델을 처리
 
 | 구성 요소 | 역할 | 머신 타입 | 사양 | 예상 월 요금 |
 | --- | --- | --- | --- | --- |
-| VM1 | Web 서버 (Nginx + React + Spring Boot) | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
-| VM2 | AI CPU 서버 | `e2-medium` | 2vCPU / 4GB RAM | 약 $24.19 |
-| VM2 | AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
-| GCS | 사용자 이미지 저장소 (Presigned URL 방식 사용) | - | - | 약 $5.2 (약 200GB) |
+| VM1 | Web 서버 (Nginx + React + Spring Boot) | `e2-standard-4` | 4vCPU / 16GB RAM | 약 $48.40 |
+| VM2 | AI CPU 서버 | `e2-standard-4` | 4vCPU / 16GB RAM | 약 $48.40 |
+| VM3 | AI GPU 서버 | `n1-standard-4 + NVIDIA T4` | 4vCPU / 15GB RAM + 1 GPU | 약 $247.92 |
+| GCS | 사용자 이미지 저장소 (Presigned URL 방식 사용) | - | - | 약 $5.2 (약 200GB 기준) |
 
 ### **2-1. 구성도**
 
-![5-ys-MVP-v2](https://github.com/user-attachments/assets/6793231d-4a08-4438-876e-03074e789eab)
+![5-ys-MVP-v2](https://github.com/user-attachments/assets/51b834c9-80c9-4b2f-8511-4f31caad1708)
 
 간단한 구조도: `단일 GCP VM` → `nginx → frontend → backend → DB` -> `AI`
 
@@ -67,7 +68,29 @@
 - **Cloud Storage (GCS)**: 이미지 저장
 - **MySQL**: 메타데이터 저장
 
-### 2-2. 프록시 경로 설정
+### 2-2. AI 서버 분리 이유
+
+> 온기 서비스는 총 3개의 AI 모델을 사용하고 있으며, 이 중 2개는 CPU에서, 1개는 GPU에서 실행됩니다.
+> 
+> 
+> 특히 CPU 기반 AI 모델들은 **동시 다중 이미지 처리**를 위해 **CPU 전체 코어(400%)를 점유**하며 작동하기 때문에,
+> 
+> Web 서버(Spring Boot, React 등)와 동일한 인스턴스에서 실행할 경우 **자원 충돌로 인해 웹 서버가 다운될 위험이 매우 높습니다.**
+> 
+
+이에 따라 아래와 같은 구조적 분리를 적용하였습니다.
+
+- **CPU 모델 분리**: CPU 리소스를 많이 사용하는 AI 모델 2개는 전용 `e2-standard-4` 서버에서 독립 실행
+- **GPU 모델 분리**: 대형 AI 모델은 별도의 GPU 인스턴스에서 운영
+- **웹 서비스와 분리**: Web 서버는 사용자 요청 처리 및 API 응답을 안정적으로 유지하기 위해 AI와 분리
+
+> 이렇게 역할 기반으로 인스턴스를 분리함으로써, 각 구성 요소의 성능을 최대한 활용하고
+> 
+> 
+> **서비스 안정성**과 **확장 가능성**을 동시에 확보할 수 있습니다.
+> 
+
+### 2-3. 프록시 경로 설정
 
 - `/etc/nginx/sites-available/ongi.conf`
 
@@ -252,7 +275,7 @@ cp -r /var/www/html ~/backup/$(date +"%Y%m%d-%H%M")/html
 |  | AI 서버(CPU/GPU 인스턴스)와 통신 가능 여부 확인 | [ ] |
 | **4. 배포 준비 상태 확인** | 기존 JAR 파일 및 프론트 정적 파일 백업 경로 및 복사 완료 | [ ] |
 |  | Nginx 설정 포트 및 프록시 경로가 현재 인스턴스에 맞게 작성되어 있는지 확인 | [ ] |
-|  | deploy.sh 파일 내 경로(backend, frontend, jar 등) 정확성 확인 | [ ] |
+|  | deploy.sh 파일 내 경로(backend, frontend, jar 등) 정확성 확인 |  |
 
 ---
 
