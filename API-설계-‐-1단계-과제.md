@@ -1,5 +1,9 @@
 ### [API 명세 페이지](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 
+## 보안 정책
+
+외부 클라이언트(브라우저 등)에서의 직접 접근은 차단되며, 허용된 도메인(예: `https://backend.example.com`)을 통해 프록시된 요청만 처리
+
 # 1. 엔드포인트 목록 및 기능 설명
 
 | 기능 | Method | Endpoint | 설명 |
