@@ -101,7 +101,22 @@ PORT1=8081
 PORT2=8082
 LOG_DIR="./logs"
 
-# 1. 현재 실행 중인 포트 확인
+# 로그 디렉토리 생성
+mkdir -p $LOG_DIR
+
+# 최초 배포 감지: 두 포트 모두 비어있을 경우
+if ! lsof -i :$PORT1 | grep LISTEN && ! lsof -i :$PORT2 | grep LISTEN; then
+  echo "최초 배포 감지 → 8081, 8082 모두 실행"
+
+  nohup java -jar $JAR_PATH --server.port=$PORT1 > $LOG_DIR/$APP_NAME-$PORT1.log 2>&1 &
+  sleep 5
+  nohup java -jar $JAR_PATH --server.port=$PORT2 > $LOG_DIR/$APP_NAME-$PORT2.log 2>&1 &
+  
+  echo "8081, 8082 실행 완료 (최초 배포)"
+  exit 0
+fi
+
+# 실행 중인 포트 감지
 if lsof -i :$PORT1 | grep LISTEN >/dev/null; then
   OLD_PORT=$PORT1
   NEW_PORT=$PORT2
@@ -112,23 +127,24 @@ fi
 
 echo "현재 실행 중인 포트: $OLD_PORT → 새 포트: $NEW_PORT"
 
-# 2. 새 포트로 애플리케이션 실행
+# 새 버전 실행
 nohup java -jar $JAR_PATH --server.port=$NEW_PORT > $LOG_DIR/$APP_NAME-$NEW_PORT.log 2>&1 &
-
-# 3. 헬스체크 수행
 sleep 10
+
+# 헬스 체크
 if curl -s http://localhost:$NEW_PORT/healthz | grep OK; then
   echo "새 버전 정상 작동 확인됨"
 
-  # 4. Nginx 프록시 포트 전환
+  # Nginx 포트 전환
   sudo sed -i "s/$OLD_PORT/$NEW_PORT/g" /etc/nginx/sites-available/ongi.conf
   sudo systemctl reload nginx
+  echo "Nginx 프록시 전환 완료"
 
-  # 5. 이전 버전 종료
+  # 이전 버전 종료
   OLD_PID=$(lsof -ti tcp:$OLD_PORT)
   if [ ! -z "$OLD_PID" ]; then
     kill -9 $OLD_PID
-    echo "이전 포트 $OLD_PORT 프로세스 종료"
+    echo "이전 포트 $OLD_PORT 프로세스 종료 완료"
   fi
 else
   echo "헬스체크 실패 → 롤백 수행"
