@@ -190,6 +190,22 @@ updated_at | timestamp | NOT NULL | 수정 시각
 is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 deleted_at  | timestamp   | NULL         | 삭제일 |
 
+## 12. UserOAuthToken(유저 OAuth 토큰관리)
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | BIGINT | PK, AUTO_INCREMENT |  
+user_id | BIGINT | FK → User.id | user와 1:N 매핑
+provider | VARCHAR(50) | NOT NULL | OAuth 제공 서비스
+access_token | TEXT | NOT NULL | 카카오 access token
+refresh_token | TEXT | NOT NULL | 카카오 refresh token
+access_token_expires_at | TIMESTAMP | NOT NULL | access token 만료 시각
+refresh_token_expires_at | TIMESTAMP | NULL | refresh token 만료 시각
+created_at | TIMESTAMP | DEFAULT now() | 최초 저장 시각
+updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
+
+* OAuth token 테이블 도입 이유 : 카카오맵 로컬 api 사용을 위해(좌표를 행정구역으로 변환)
+* refresh_token_expires_at는 kakao의 경우 not null이지만 다른 oauth 도입 시 null이 될 수도 있으므로 확장성 고려 null 허용
+  * 구글 없음, 깃허브는 아예 refresh token 자체가 없음
 --- 
 ### 중점사항
 1. soft delete 전략 채택 이유
@@ -198,3 +214,13 @@ deleted_at  | timestamp   | NULL         | 삭제일 |
 2. Notification 테이블을 Feed, Follow, Album과 연관관계를 설정하지 않은 이유
   * 향후 추가기능이 생겨 새로운 연관관계를 설정해야 할 경우 DDL을 재설정 불필요(enum class만 수정하면 됨)
   * 알림 종류가 많아질 경우 수정 용이
+
+### 피드백 반영사항(4.17.)
+* REFRESH TOKEN : Redis로 사용 예정
+  * REFRESH TOKEN 도입 이유 : ACCESS TOKEN 탈취 시 발생되는 보안문제(악성유저가 마음대로 서비스 이용 가능)를 대응하기 위해
+  * REFRESH TOKEN의 저장위치에 대한 고민
+    * DB에 넣으면 Table 타입으로 영구적인 저장이 가능하다는 장점이 있음, 하지만 디스크 기반이라 IO가 느림
+    * Redis는 메모리 기반이어서 IO가 굉장히 빠르고 TTL 자동계산 가능하여 간단함. 하지만 RDB에 비해서는 안정성이 떨어짐(장애상황시, 휘발성 특징 등)
+    * access token은 보안을 위해 유효기간을 굉장히 짧게 가져갈 예정이다.(5분) 그러니 refresh token 저장소에 대한 접근이 많을 것으로 예상됨
+    * 결론적으로 IO가 빠르고 TTL 자동계산이 용이한 Redis에 refresh token 저장 예정
+    
