@@ -4,7 +4,7 @@
 
 ### ERD 클라우드 : [바로가기](https://www.erdcloud.com/d/fxJadrpQybQtygLgt)
 
-![온기 (6)](https://github.com/user-attachments/assets/c802dbed-a8c6-4976-8dc4-223022e263d4)
+![image](https://github.com/user-attachments/assets/c1e85dc5-729f-47fb-bfd1-a618a0328569)
 
 ---
 
