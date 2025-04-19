@@ -223,4 +223,7 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
     * Redis는 메모리 기반이어서 IO가 굉장히 빠르고 TTL 자동계산 가능하여 간단함. 하지만 RDB에 비해서는 안정성이 떨어짐(장애상황시, 휘발성 특징 등)
     * access token은 보안을 위해 유효기간을 굉장히 짧게 가져갈 예정이다.(5분) 그러니 refresh token 저장소에 대한 접근이 많을 것으로 예상됨
     * 결론적으로 IO가 빠르고 TTL 자동계산이 용이한 Redis에 refresh token 저장 예정
+  * Place 테이블의 sido, gu, dong -> city, district, town 변환 완료
+  * Place 검색 시 User에서 조인되는 테이블이 너무 많은 문제
+    * Place와 Picture를 별도로 1:N 설정해서 Place까지 발생하는 조인 수 감소시킴
     
