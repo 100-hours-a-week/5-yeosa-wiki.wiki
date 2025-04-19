@@ -41,6 +41,14 @@
 * 유저가 유저 스스로를 다대다 매핑하는 형태, 그 중간을 Follow로 매핑
 * created_at 컬럼으로 팔로우를 언제 걸었는지 확인가능
 
+### index
+* `UNIQUE INDEX uq_follow ON Follow (follower_id, following_id)`
+   * 동일 유저 중복 팔로우 방지
+* `INDEX idx_follow_following_id ON Follow (following_id)`
+   * 특정 유저를 팔로잉중인 유저 목록 빠르게 조회
+* `INDEX idx_follow_follower_id ON Follow (follower_id)`
+  * 특정 유저의 팔로워 목록 빠르게 조회
+
 ---
 
 ## 3. Notification(알림)
@@ -57,6 +65,12 @@
 * `ALBUM_INVITE` : 앨범에 초대되었을 때, `ALBUM_TRANSFER` : 앨범의 OWNER 권한을 받았을 때, `FEED_LIKE` : 피드에 좋아요가 달렸을 때, `FEED_COMMENT`: 피드에 댓글이 달렸을 때, `FOLLOW` : 누군가가 팔로우를 걸었을 때
 * ref_id : 앨범 아이디, 피드 아이디 등 알람이 발생한 리소스의 아이디
 * 메세지는 `type` enum class에서 동적으로 생성할 예정으로 컬럼으로 두지 않음
+
+### index
+* `INDEX idx_notification_user_id ON Notification (user_id)`
+  * 유저가 받은 알림 빠르게 조회
+* `INDEX idx_notification_is_read ON Notification (is_read)`
+  * 유저가 안읽은 알림 빠르게 조회
 
 ---
 
@@ -75,6 +89,12 @@
 * 탈퇴할 경우 OWNER 권한은 자동으로 앨범 내 공동사용자 중 한명에게 이양(한명 선정기준 : UserAlbum.findbyId(앨범아이디) 시 본인을 제외한 가장 첫번째 값)
 * OWNER권한은 앨범 내 NORMAL 권한 보유자에게 넘겨줄 수 있음. 넘겨주면 넘겨준 사람은 OWNER->NORMAL로 권한 변경
 
+### index
+* `UNIQUE INDEX idx_user_album_unique ON UserAlbum (user_id, album_id)`
+  * 같은 유저가 동일 엘범에 중복으로 참여 못하게 설정
+* `INDEX idx_user_album_album_id ON UserAlbum (album_id)`
+  * 앨범별로 참여중인 유저 빠르게 조회
+
 ---
 
 ## 5. Album(앨범)
@@ -89,6 +109,12 @@
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 앨범을 삭제하면 연관관계의 사진들도 삭제된다.
+
+### index
+* `INDEX idx_album_thumbnail_id ON Album (thumbnail_id)`
+  * 앨범 썸네일 빠르게 조회
+* `INDEX idx_album_is_deleted ON Album (is_deleted)`
+  * 삭제되지 않은 앨범 빠르게 조회
 
 ---
 
@@ -117,6 +143,16 @@
 * 피드가 삭제되도 사진은 삭제되지 않는다.
 * 앨범이 삭제되면 사진도 삭제된다.
 
+### index
+* `INDEX idx_picture_album_id ON Picture (album_id)`
+  * 앨범별 사진 목록 빠르게 조회
+* `INDEX idx_picture_user_id ON Picture (user_id)`
+  * 유저가 업로드한 사진 빠르게 조회
+* `INDEX idx_picture_place_id ON Picture (place_id)`
+  * 장소별로 사진 조회
+* `INDEX idx_picture_is_deleted ON Picture (is_deleted)`
+  * 삭제 안된 사진들 빠르게 조회
+
 ---
 
 ### 7. Place(장소)
@@ -132,6 +168,10 @@ town | varchar(15) | NULL | 동/읍/면 명
 * 우리나라에서 가장 긴 지역명이 13자리임. 만일을 대비하여 제한을 15자로 설정
 * 시, 구, 동은 picture의 latitude, longitude를 kakaomap api를 사용하여 변환한 region1~3을 사용
 * 사진의 메타데이터가 없을 수도 있고, kakaomap api 특성 상 바다에서 찍은 경우 응답 결과에 아무것도 시현되지 않으므로(`documents.length == 0`) 해당 상황 반영하여 null 허용 
+
+### index
+* `UNIQUE INDEX idx_place_unique ON Place (city, district, town)`
+  * 중복된 장소 저장 방지
 
 ---
 
@@ -150,6 +190,14 @@ town | varchar(15) | NULL | 동/읍/면 명
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 피드는 삭제되면 피드-사진 관계는 자동 삭제되지만 사진은 삭제되지 않는다.
 
+### index
+*`INDEX idx_feed_user_id ON Feed (user_id)`
+  * 유저가 작성한 피드 빠르게 조회
+*`INDEX idx_feed_thumbnail_id ON Feed (thumbnail_id)`
+  * 썸네일 빠르게 조회
+*`INDEX idx_feed_is_deleted ON Feed (is_deleted)`
+  * 삭제되지 않은 피드만 빠르게 조회
+
 ---
 
 ## 9. FeedPicture(피드-사진 관계)
@@ -161,6 +209,12 @@ town | varchar(15) | NULL | 동/읍/면 명
 | feed_id    | bigint | FK → Feed.id           | 피드 ID |
 | 제약조건      | -            | UNIQUE(picture_id, feed_id) | 하나의 피드에 동일 사진이 여러번 등록되면 안됨 |
 * 피드가 삭제되면 피드-사진 관계는 cascade로 삭제된다.
+
+### index
+* `UNIQUE INDEX idx_feed_picture_unique ON FeedPicture (picture_id, feed_id)`
+  * 피드에 동일한 사진이 등록되지 않도록 방지
+* `INDEX idx_feed_picture_feed_id ON FeedPicture (feed_id)`
+  * 피드별로 등록된 사진을 빠르게 조회
 
 --- 
 
@@ -176,6 +230,12 @@ town | varchar(15) | NULL | 동/읍/면 명
 
 * 한 유저는 한 피드에 한번만 좋아요을 누를 수 있음을 제약조건에 명시
 
+### index
+* `UNIQUE INDEX idx_feedlike_unique ON FeedLike (user_id, feed_id)`
+  * 유저가 같은 피드에 여러번 좋아요 못누르게 방지
+* `INDEX idx_feedlike_feed_id ON FeedLike (feed_id)`
+  * 피드별 좋아요 개수 빠르게 집계
+
 --- 
 ## 11. Comment(댓글)
 
@@ -189,6 +249,14 @@ created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
 is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 deleted_at  | timestamp   | NULL         | 삭제일 |
+
+### index
+* `INDEX idx_comment_feed_id ON Comment (feed_id)`
+  * 피드에 달린 댓글 리스트 빠르게 조회
+* `INDEX idx_comment_is_deleted ON Comment (is_deleted)`
+  * 삭제되지 않은 댓글만 빠르게 조회
+
+----
 
 ## 12. UserOAuthToken(유저 OAuth 토큰관리)
 필드명 | 타입 | 제약조건 | 설명
@@ -206,6 +274,11 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
 * OAuth token 테이블 도입 이유 : 카카오맵 로컬 api 사용을 위해(좌표를 행정구역으로 변환)
 * refresh_token_expires_at는 kakao의 경우 not null이지만 다른 oauth 도입 시 null이 될 수도 있으므로 확장성 고려 null 허용
   * 구글 없음, 깃허브는 아예 refresh token 자체가 없음
+
+### index
+* `INDEX idx_oauth_user_id ON UserOAuthToken (user_id)`
+  * 유저별로 발급된 oauth 토큰 빠르게 조회
+
 --- 
 ### 중점사항
 1. soft delete 전략 채택 이유
@@ -214,6 +287,9 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
 2. Notification 테이블을 Feed, Follow, Album과 연관관계를 설정하지 않은 이유
   * 향후 추가기능이 생겨 새로운 연관관계를 설정해야 할 경우 DDL을 재설정 불필요(enum class만 수정하면 됨)
   * 알림 종류가 많아질 경우 수정 용이
+3. soft delete 전략 수립 중 고려사항
+  * 삭제된 데이터들을 계속 가지고 있을 필요가 있나? 하는 의문 발생
+  * 현재까지 아이디어 : 스케쥴링을 통해 일정 주기가 지나면 is_delete가 true인 데이터를 hard delete(14일 정도 길게 설정) 
 
 ### 피드백 반영사항(4.17.)
 * REFRESH TOKEN : Redis로 사용 예정
