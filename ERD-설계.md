@@ -82,6 +82,7 @@
 | 필드명      | 타입        | 제약조건    | 설명 |
 |-------------|-------------|--------------|------|
 | id          | bigint      | PK, NOT NULL | 앨범 ID |
+| thumbnail_id| bigint      | FK → Picture.id| 썸네일 사진 ID|
 | album_name  | varchar(12)| NOT NULL     | 앨범 이름 |
 | created_at  | timestamp   | NOT NULL     | 생성일 |
 | deleted_at  | timestamp   | NULL         | 삭제일 |
@@ -98,10 +99,11 @@
 | id            | bigint       | PK, NOT NULL     | 사진 ID |
 | album_id      | bigint       | FK → Album.id    | 앨범 ID |
 | place_id      | bigint       | FK → Place.id    | 장소 ID |
+| user_id       | bigint       | FK → User.id     | 사진을 올린 유저 ID |
 | image_url     | varchar(512) | NOT NULL         | S3 이미지 저장 URL |
 | tag           | varchar(8)   | NULL             | AI 이미지 태그 |
-| is_duplicated | bool         | 기본값: false    | 중복 사진 여부 |
-| is_shaky      | bool         | 기본값: false    | 흔들린 사진 여부 |
+| is_duplicated | bool         | 기본값: false      | 중복 사진 여부 |
+| is_shaky      | bool         | 기본값: false      | 흔들린 사진 여부 |
 | quality_score | float        | NULL             | 사진 퀄리티 점수 |
 | created_at    | datetime     | NOT NULL         | 사진 생성일 |
 | latitude      | double       | NULL             | 위도 |
@@ -139,6 +141,7 @@ town | varchar(15) | NULL | 동/읍/면 명
 |------------|------------|------------------|------|
 | id         | bigint     | PK, NOT NULL     | 피드 ID |
 | user_id    | bigint     | FK → User.id     | 작성 유저 ID |
+| thumbnail_id| bigint      | FK → Picture.id| 썸네일 사진 ID|
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
@@ -184,8 +187,8 @@ user_id | bigint | FK → User.id, NOT NULL | 작성자 유저 ID
 content | text | NOT NULL | 댓글 내용
 created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
-| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
-| deleted_at  | timestamp   | NULL         | 삭제일 |
+is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
+deleted_at  | timestamp   | NULL         | 삭제일 |
 
 --- 
 ### 중점사항
