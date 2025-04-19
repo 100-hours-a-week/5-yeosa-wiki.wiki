@@ -105,7 +105,7 @@
 | is_duplicated | bool         | 기본값: false      | 중복 사진 여부 |
 | is_shaky      | bool         | 기본값: false      | 흔들린 사진 여부 |
 | quality_score | float        | NULL             | 사진 퀄리티 점수 |
-| created_at    | datetime     | NOT NULL         | 사진 생성일 |
+| created_at    | timestamp    | NOT NULL         | 사진 생성일 |
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
