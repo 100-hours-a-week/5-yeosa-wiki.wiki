@@ -1,10 +1,5 @@
 # face-recognition
 
-진행 상태: 완료
-상위 작업: 2. 성능 테스트 (https://www.notion.so/2-1d954217ba3f806d96e2fead70196816?pvs=21)
-
-## 인물 분류
-
 **사진 100장에 대해서 cpu 사용률 테스트 결과**
 
 ```python
