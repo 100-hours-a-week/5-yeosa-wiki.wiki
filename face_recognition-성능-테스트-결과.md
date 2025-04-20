@@ -1,6 +1,6 @@
 # face-recognition
 
-**사진 100장에 대해서 cpu 사용률 테스트 결과**
+### **사진 100장에 대해서 cpu 사용률 테스트 결과**
 
 ```python
 Elapsed Time: 62.13 seconds
