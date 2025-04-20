@@ -1,4 +1,6 @@
-### [API 명세 페이지](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
+### API 명세 페이지
+
+https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884
 
 ## 보안 정책
 
@@ -9,18 +11,18 @@
 | 기능 | Method | Endpoint | 설명 |
 | --- | --- | --- | --- |
 | 앨범 생성 (임베딩) | `POST` | `/api/v1/albums/embeddings` | 입력 이미지들을 받아 CLIP 기반 임베딩을 생성하고 캐싱 |
-| 앨범 생성 (중복 판별) | `POST` | `/api/v1/albums/duplicates` | 입력 이미지들의 임베딩을 바탕으로 유사도를 계산하고 중복 이미지 그룹화 |
-| 앨범 생성 (품질 측정) | `POST` | `/api/v1/albums/quality` | 이미지 품질(흐림 등)을 평가하고 낮은 품질 이미지를 필터링 |
-| 앨범 생성 (카테고리 분류) | `POST` | `/api/v1/albums/categories` | 입력 이미지들을 사전에 정의된 카테고리로 분류 |
-| 앨범 생성 (하이라이트 점수) | `POST` | `/api/v1/albums/scores` | 카테고리 내 이미지들의 대표성/품질 기반 하이라이트 점수 계산 |
-| 앨범 생성 (인물 클러스터링) | `POST` | `/api/v1/albums/people` | 얼굴 임베딩을 통해 인물별로 이미지 클러스터링 수행 |
-| **사진 스타일 변환** | `POST` | `/api/v1/style` | 지정한 스타일(e.g., ghibli, pixel, comic 등)로 이미지 변환 요청 |
+| 앨범 생성 (중복 판별) | `POST` | `/api/albums/duplicates` | 입력 이미지들의 임베딩을 바탕으로 유사도를 계산하고 중복 이미지 그룹화 |
+| 앨범 생성 (품질 측정) | `POST` | `/api/albums/quality` | 이미지 품질(흐림 등)을 평가하고 낮은 품질 이미지를 필터링 |
+| 앨범 생성 (카테고리 분류) | `POST` | `/api/albums/categories` | 입력 이미지들을 사전에 정의된 카테고리로 분류 |
+| 앨범 생성 (하이라이트 점수) | `POST` | `/api/albums/scores` | 카테고리 내 이미지들의 대표성/품질 기반 하이라이트 점수 계산 |
+| 앨범 생성 (인물 클러스터링) | `POST` | `/api/albums/people` | 얼굴 임베딩을 통해 인물별로 이미지 클러스터링 수행 |
+| **사진 스타일 변환** | `POST` | `/api/style` | 지정한 스타일(e.g., ghibli, pixel, comic 등)로 이미지 변환 요청 |
 
 ---
 
 # 2. API 요청/응답 예시
 
-### ▸ `/api/v1/albums/embeddings`
+### ▸ `/api/albums/embeddings`
 
 - **Request**
 
@@ -42,7 +44,7 @@
 }
 ```
 
-### ▸ `/api/v1/albums/duplicates`
+### ▸ `/api/albums/duplicates`
 
 - **Request**
 
@@ -69,7 +71,7 @@
 }
 ```
 
-### ▸ `/api/v1/albums/quality`
+### ▸ `/api/albums/quality`
 
 - **Request**
 
@@ -96,7 +98,7 @@
 }
 ```
 
-### ▸ `/api/v1/albums/categories`
+### ▸ `/api/albums/categories`
 
 - **Request**
 
@@ -133,7 +135,7 @@
 }
 ```
 
-### ▸ `/api/v1/albums/scores`
+### ▸ `/api/albums/scores`
 
 - **Request**
 
@@ -174,7 +176,7 @@
 }
 ```
 
-### ▸ `/api/v1/albums/people`
+### ▸ `/api/albums/people`
 
 - **Request**
 
@@ -201,7 +203,7 @@
 }
 ```
 
-### ▸ `/api/v1/style`
+### ▸ `/api/style`
 
 - **Request**
 
@@ -232,6 +234,15 @@
     }
     ```
     
+- **403 Forbidden** – 인가되지 않은 접근
+    
+    ```json
+    {
+      "message": "unauthorized_server",
+      "data": null
+    }
+    ```
+    
 - **422 Unprocessable Entity** – URL 유효성 실패
     
     ```json
@@ -256,7 +267,7 @@
     }
     ```
     
-- 500 Internal Server Error – 서버 처리 중 예기치 못한 오류
+- **500 Internal Server Error** – 서버 처리 중 예기치 못한 오류
     
     ```json
     {
@@ -354,6 +365,11 @@ class ErrorResponse(BaseModel):
     message: str
     data: Optional[None] = None
 
+# 403: 인가되지 않은 요청
+class UnauthorizedServerResponse(BaseModel):
+    message: Literal["unauthorized_server"]
+    data: Optional[None] = None
+
 # 422: URL 유효성 오류
 class InvalidImageUrlResponse(BaseModel):
     message: Literal["invalid_image_url"]
@@ -369,13 +385,14 @@ class EmbeddingRequiredResponse(BaseModel):
 
 | API Endpoint | Request Model | Success Response | Error Response |
 | --- | --- | --- | --- |
-| `/api/v1/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `InvalidImageUrlResponse`, `ErrorResponse` |
-| `/api/v1/albums/duplicates` | `ImageListRequest` | `ClusteredImageResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/v1/albums/quality` | `ImageListRequest` | `QualityResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/v1/albums/categories` | `ImageListRequest` | `CategoryResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/v1/albums/scores` | `CategoryScoreRequest` | `ScoreResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/v1/albums/people` | `ImageListRequest` | `ClusteredImageResponse` | `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/v1/style` | `StyleRequest` | `StyleResponse` | `InvalidImageUrlResponse`, `ErrorResponse` |
+| `/api/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `UnauthorizedServerResponse`, 
+`InvalidImageUrlResponse`, `ErrorResponse` |
+| `/api/albums/duplicates` | `ImageListRequest` | `ClusteredImageResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/quality` | `ImageListRequest` | `QualityResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/categories` | `ImageListRequest` | `CategoryResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/scores` | `CategoryScoreRequest` | `ScoreResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/people` | `ImageListRequest` | `ClusteredImageResponse`  | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/style`  | `StyleRequest` | `StyleResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `ErrorResponse` |
 
 ---
 
@@ -412,17 +429,19 @@ class EmbeddingRequiredResponse(BaseModel):
     
     ```html
     embedding ──> category  ──> score
-    	      ├─> duplicate
-    	      └─> quality
+    					├─> duplicate
+    					└─> quality
     ────────────> people
     ────────────> style
     ```
+    
 - 공통 에러 응답
     
     
     | Status | message | data 예시 |
     | --- | --- | --- |
     | 400 | "invalid_request" | null |
+    | 403 | “unauthorized_server” | null |
     | 422 | "invalid_image_url" | `{ "images": ["invalid_url1", "url2"] }` |
     | 428 | "embedding_required" | `{ "missing": ["url1", "url2", ...] }` |
     | 500 | "internal_server_error" | null |
