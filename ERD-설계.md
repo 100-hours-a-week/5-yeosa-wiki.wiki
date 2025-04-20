@@ -20,7 +20,7 @@
 |email|varchar(320)|NOT NULL|OAuth를 통해 제공받는 이메일|
 |created_at|timestamp|NOT NULL||
 |updated_at|timestamp|NOT NULL||
-|status|enum|NOT NULL, 기본값: `ACTIVE`|회원이 탈퇴하면 `RESIGNED`, 기본값은 `ACTIVE`의 enum class|
+|status|varchar(20)|NOT NULL, 기본값: `ACTIVE`|회원이 탈퇴하면 `RESIGNED`, 기본값은 `ACTIVE`의 enum class|
 | 제약조건      | -            | UNIQUE(provider, provider_id)                   | 소셜 로그인 유일 식별자 조합 |
 
 * 현재 서비스는 kakao OAuth만 구현하지만 향후 다른 OAuth를 적용할 것을 고려(google, github 등)하여  provider 관련 정보를 같은 테이블에 저장
@@ -40,6 +40,7 @@
 
 * 유저가 유저 스스로를 다대다 매핑하는 형태, 그 중간을 Follow로 매핑
 * created_at 컬럼으로 팔로우를 언제 걸었는지 확인가능
+* 팔로우/언팔로우는 액션이 빈번할 것으로 예상되므로 Redis Set 사용을 통한 부하 분산 예정
 
 ### index
 * `UNIQUE INDEX uq_follow ON Follow (follower_id, following_id)`
@@ -58,7 +59,7 @@
 | id         | bigint       | PK, NOT NULL, Auto Increment | 알림 ID |
 | user_id    | bigint       | FK → User.id, NOT NULL       | 알림 받을 유저 ID |
 | actor_id   | bigint       | FK → User.id, NOT NULL       | 알림을 유발한 유저 ID |
-| type       | enum         | NOT NULL                     | 알림 타입 (`ALBUM_INVITE`, `ALBUM_TRANSFER`, `FEED_LIKE`, `FEED_COMMENT`, `FOLLOW`) |
+| type       | varchar(20)         | NOT NULL                     | 알림 타입 (`ALBUM_INVITE`, `ALBUM_TRANSFER`, `FEED_LIKE`, `FEED_COMMENT`, `FOLLOW`) |
 | ref_id     | bigint       | NOT NULL                     | 관련 리소스 ID (앨범 or 피드 등) |
 | is_read    | bool         | NOT NULL, 기본값: false        | 읽음 여부 |
 | created_at | timestamp    | NOT NULL                     | 생성 시각 |
@@ -81,7 +82,7 @@
 | id         | bigint | PK, NOT NULL     | 유저-앨범 관계 ID |
 | user_id    | bigint | FK → User.id     | 유저 ID |
 | album_id   | bigint | FK → Album.id    | 앨범 ID |
-| role       | enum   | NOT NULL         | 앨범 권한 (OWNER, NORMAL) |
+| role       | varchar(20)   | NOT NULL         | 앨범 권한 (OWNER, NORMAL) |
 | 제약조건   | -        | UNIQUE(user_id, album_id)            | 유저가 같은 앨범에 중복 참여 불가 |
 
 * 앨범 생성자는 OWNER, 앨범에 초대받은 사용자는 NORMAL 권한을 가짐
@@ -105,7 +106,6 @@
 | thumbnail_id| bigint      | FK → Picture.id| 썸네일 사진 ID|
 | album_name  | varchar(12)| NOT NULL     | 앨범 이름 |
 | created_at  | timestamp   | NOT NULL     | 생성일 |
-| deleted_at  | timestamp   | NULL         | 삭제일 |
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 앨범을 삭제하면 연관관계의 사진들도 삭제된다.
@@ -135,7 +135,6 @@
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
 | is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
-| deleted_at  | timestamp   | NULL         | 삭제일 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 사진 생성일과 위도, 경도는 사진 메타데이터에서 추출, 메타데이터가 없을 수도 있으니 null 허용
 * 사진 메타데이터랑 장소를 분리하여 다대일 매핑을 한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
@@ -181,12 +180,12 @@ town | varchar(15) | NULL | 동/읍/면 명
 |------------|------------|------------------|------|
 | id         | bigint     | PK, NOT NULL     | 피드 ID |
 | user_id    | bigint     | FK → User.id     | 작성 유저 ID |
-| thumbnail_id| bigint      | FK → Picture.id| 썸네일 사진 ID|
+| thumbnail_id| bigint    | FK → Picture.id  | 썸네일 사진 ID|
+| album_id    | bigint    | FK → Album.id    | 앨범 ID | 
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
-| deleted_at  | timestamp   | NULL         | 삭제일 |
-| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
+| is_deleted  | bool        | NOT NULL, 기본값: false | 삭제 여부 |
 * soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
 * 피드는 삭제되면 피드-사진 관계는 자동 삭제되지만 사진은 삭제되지 않는다.
 
@@ -229,6 +228,7 @@ town | varchar(15) | NULL | 동/읍/면 명
 | 제약조건   | -         | UNIQUE (user_id, feed_id)              | 유저가 동일 피드에 중복 좋아요 금지 |
 
 * 한 유저는 한 피드에 한번만 좋아요을 누를 수 있음을 제약조건에 명시
+* 액션이 빈번할 것으로 예상되므로 향후 Redis에서 Set 통한 부하 분산 예정
 
 ### index
 * `UNIQUE INDEX idx_feedlike_unique ON FeedLike (user_id, feed_id)`
@@ -248,7 +248,6 @@ content | text | NOT NULL | 댓글 내용
 created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
 is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
-deleted_at  | timestamp   | NULL         | 삭제일 |
 
 ### index
 * `INDEX idx_comment_feed_id ON Comment (feed_id)`
