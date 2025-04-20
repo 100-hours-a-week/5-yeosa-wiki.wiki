@@ -1,8 +1,3 @@
-# face-recognition
-
-진행 상태: 완료
-상위 작업: 3. 모델 활용 플로우 (https://www.notion.so/3-1d954217ba3f807d92c9e138de8d9dc9?pvs=21)
-
 ## 얼굴 임베딩 + 클러스터링 모델 활용 플로우 (face_recognition 기반)
 
 ### 📌 개요
