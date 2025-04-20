@@ -302,4 +302,8 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
   * Place 테이블의 sido, gu, dong -> city, district, town 변환 완료
   * Place 검색 시 User에서 조인되는 테이블이 너무 많은 문제
     * Place와 Picture를 별도로 1:N 설정해서 Place까지 발생하는 조인 수 감소시킴
+
+
+### reference
+[JWT official docs](https://www.rfc-editor.org/rfc/rfc7519#section-1.1)
     
