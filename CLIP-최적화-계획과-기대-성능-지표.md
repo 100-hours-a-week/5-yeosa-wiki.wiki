@@ -36,7 +36,7 @@
 
 ### **⏱️ 실행 시간**
 
-![배치비교1.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%87%E1%85%A2%E1%84%8E%E1%85%B5%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD1.png)
+![배치비교1](https://github.com/user-attachments/assets/772649e1-9bf6-4e6e-abeb-3bc0b87c98f8)
 
 ```
 Batch 1   : 3.61초
