@@ -48,7 +48,7 @@ Batch 32  : 1.78초  🔽 -4.3% (거의 유지)
 
 ### **🧠 CPU 사용률**
 
-![배치비교2.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%87%E1%85%A2%E1%84%8E%E1%85%B5%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD2.png)
+![배치비교2](https://github.com/user-attachments/assets/5ac1fdbe-7924-4194-ab45-9503d0573a54)
 
 ```
 Batch 1   : 590.76%
@@ -60,7 +60,7 @@ Batch 32  : 584.31% 🔽 (약간 감소)
 
 ### 💾 메모리 사용량
 
-![배치비교3.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%87%E1%85%A2%E1%84%8E%E1%85%B5%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD3.png)
+![배치비교3](https://github.com/user-attachments/assets/17d6ec4c-dec3-4261-9991-10c98b5ed5d9)
 
 ```
 Batch 1   : 1496MB
@@ -144,7 +144,7 @@ Batch 32  : 1545MB 🔼 +35MB
 
 ### **⏱️ 실행 시간 (`num_threads=1` 설정 전후)**
 
-![스레드1.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%89%E1%85%B3%E1%84%85%E1%85%A6%E1%84%83%E1%85%B31.png)
+![스레드1](https://github.com/user-attachments/assets/eee5e13a-95d6-49a3-bac9-ff273d18d02d)
 
 ```
 Batch 1   : 3.61초 → 3.30초  🔽 -8.6%
@@ -157,7 +157,7 @@ Batch 16  : 1.86초 → 2.25초  🔼 +21.0%
 
 ### **🧠 평균 CPU 사용률**
 
-![스레드2.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%89%E1%85%B3%E1%84%85%E1%85%A6%E1%84%83%E1%85%B32.png)
+![스레드2](https://github.com/user-attachments/assets/bda6acda-8f7e-46b3-adb4-cee530c7571b)
 
 ```
 Batch 1   : 590.76% → 122.36%  🔽 -79.3%
@@ -168,7 +168,7 @@ Batch 16  : 594.92% → 118.60%  🔽 -80.1%
 
 ### **💾 평균 메모리 사용량**
 
-![스레드3.png](CLIP%201d954217ba3f80bcb11ee0b50b7cc772/%E1%84%89%E1%85%B3%E1%84%85%E1%85%A6%E1%84%83%E1%85%B33.png)
+![스레드3](https://github.com/user-attachments/assets/a5dacbea-9ae7-4ed5-9ce1-d5976e70b528)
 
 ```
 Batch 1   : 1496.76MB → 1407.30MB  🔽 -6.0%
