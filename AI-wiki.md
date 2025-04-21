@@ -3,6 +3,8 @@
 이 위키는 프로젝트에서 사용될 AI 모델과 서버 구축에 관한 전반적인 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
 
 ---
+## 👨‍⚖️ 00. 컨벤션
+- [AI 컨벤션 상세 페이지]()
 
 ## 📐 01. 개발 일정
 - 스프린트 백로그에서 가져올게요
@@ -26,6 +28,11 @@
 - [이미지 처리(임베딩, 분류, 중복 필터링) 컨테이너](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88(%EC%9E%84%EB%B2%A0%EB%94%A9,-%ED%83%9C%EA%B9%85,-%EC%A4%91%EB%B3%B5-%ED%95%84%ED%84%B0%EB%A7%81))
 - [Fast API 아키텍쳐](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Fast-API-Server-Architecture)
 - [서비스 아키텍처 모듈화 - 3단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
+- [서비스 인프라 확장성과 모니터링 설계 - 7단계 과제]()
+- [최종 통합 설계 및 회고 - 8단계 과제]()
 
-## 👨‍⚖️ 06. 컨벤션
-- [AI 컨벤션 상세 페이지]()
+## ⚙️ 06. 적용 여부 검토
+- [LangChain 기반 멀티스텝 AI 구현 검토 - 4단계 과제]()
+- [RAG 적용 여부 검토 - 5단계 과제]()
+- [MCP 활용 여부 검토 - 6단계 과제]()
+
