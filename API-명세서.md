@@ -1,0 +1,2015 @@
+## 📦 공통 Error Response
+
+### ❗️401 Unauthorized – Access Token 만료
+
+```json
+{
+  "code": "ACCESS_TOKEN_EXPIRED",
+  "message": "access token이 만료되었습니다.",
+  "data": null
+}
+```
+
+### ❗️401 Unauthorized – Refresh Token 만료
+
+```json
+{
+  "code": "REFRESH_TOKEN_EXPIRED",
+  "message": "refresh token이 만료되었습니다.",
+  "data": null
+}
+```
+
+### ❗️500 Internal Server Error – 서버 오류
+
+```json
+{
+  "code": "INTERNAL_SERVER_ERROR",
+  "message": "서버 오류가 발생했습니다.",
+  "data": null
+}
+```
+
+# *유저 관련*
+
+## ✅ 로그인 요청
+
+- **Endpoint**: `/api/auth`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Params**: 없음
+- **Request Body**: 없음
+
+---
+
+### 📤 Response
+
+- **302 Found**
+    
+    사용자를 카카오 로그인 페이지로 리디렉션
+    
+    ```
+    Location: https://kauth.kakao.com/oauth/authorize?response_type=code&client_id={REST_API_KEY}&redirect_uri={REDIRECT_URI}
+    ```
+    
+
+### ⚠️ Error Response
+
+- 에러 발생 없음 (리디렉션 전용 API)
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 **온기 서비스에서 카카오 로그인 페이지로 이동시키기 위한 리디렉션용 API**입니다.
+- 클라이언트는 이 URL에 접근하면 카카오의 인증 페이지로 이동하고, 사용자는 카카오 로그인을 수행한 후 `authorization code`를 포함한 응답을 받게 됩니다.
+- 그 후 클라이언트는 `/api/auth/callback`으로 해당 코드를 넘겨 **토큰 발급 절차를 진행**합니다.
+
+---
+
+## ✅ 로그인 (토큰 발급)
+
+- **Endpoint**: `/api/auth/callback?code={authorization_code}`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Params**
+    - `code` (String): 카카오에서 발급한 authorization code
+- **Request Body**
+    - 없음
+    
+    ---
+    
+
+### 📤 Response
+
+### ✅ Success Response
+
+- 200 OK – 이미 등록된 사용자 (`USER_ALREADY_REGISTERED`)
+    
+    ```json
+    {
+      "code": "USER_ALREADY_REGISTERED",
+      "accessToken": "access_token_value",
+      "refreshTokenExpiresIn": 1209600,
+      "refreshToken": "refresh_token_value",
+      "user": {
+        "userId": 1,
+        "nickname": "gray_123!",
+        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "cacheTtl": 300
+      }
+    }
+    ```
+    
+
+- 200 OK – 신규 사용자 (`USER_NOT_REGISTERED`)
+    
+    ```json
+    {
+      "code": "USER_NOT_REGISTERED",
+      "accessToken": "access_token_value",
+      "refreshTokenExpiresIn": 1209600,
+      "refreshToken": "refresh_token_value",
+      "user": {
+        "userId": 1,
+        "nickname": "gray_123!",
+        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "cacheTtl": 300
+      }
+    }
+    ```
+    
+
+### ⚠️ Error Response
+
+- **400 Bad Request**
+    
+    ```json
+    {
+      "code": "INVALID_REQUEST",
+      "message": "인가 코드가 유효하지 않습니다.",
+      "data": null
+    }
+    ```
+    
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 카카오 로그인 후 받은 `authorization code`를 바탕으로 **온기 서비스 전용 access token과 refresh token을 발급**합니다.
+- 사용자가 이미 가입된 경우와 처음 로그인하는 경우를 구분해 `code` 필드에 상태를 명시합니다.
+- 응답에는 인증 토큰과 함께 유저 정보가 포함되며, 이후 서비스 이용 시 이 토큰이 인증 수단으로 사용됩니다.
+
+---
+
+## ✅ 토큰 재발급
+
+- **Endpoint**: `/api/auth/reissue`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Params**: 없음
+- **Request Body**
+    
+    ```json
+    {
+      "refreshToken": "refresh_token_value"
+    }
+    ```
+    
+
+---
+
+### 📤 Response
+
+### ✅ Success Response
+
+- 200 OK – 토큰 재발급 성공 (`TOKEN_REFRESH_SUCCESS`)
+    
+    ```json
+    {
+      "code": "TOKEN_REFRESH_SUCCESS",
+      "message": "토큰이 재발급되었습니다.",
+      "accessToken": "access_token_value"
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 클라이언트가 보유하고 있는 **Refresh Token을 이용해 Access Token을 재발급**받기 위해 사용됩니다.
+- 사용자는 로그인 후 일정 시간이 지나면 Access Token이 만료되기 때문에, 별도로 저장해둔 Refresh Token으로 `/api/auth/reissue` API를 호출하여 새로운 Access Token을 받게 됩니다.
+- Refresh Token 자체가 만료되었거나 잘못된 경우에는 401 또는 400 오류가 발생합니다.
+
+---
+
+## ✅ 로그아웃
+
+- **Endpoint**: `/api/auth`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params:** 없음
+- **Request Body**
+    
+    ```json
+    {
+      "refreshToken": "refresh_token_value"
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 로그아웃 성공 (`LOGOUT_SUCCESS`)
+    
+    ```json
+    {
+      "code": "LOGOUT_SUCCESS",
+      "message": "로그아웃이 완료되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 서비스에서 로그아웃할 때 호출됩니다.
+- **Access Token**은 헤더로 전달되며, **Refresh Token**은 본문에 포함되어야 합니다.
+- 로그아웃 시 서버는 해당 Refresh Token을 무효화하고, 클라이언트는 보유 중인 인증 정보를 삭제하게 됩니다.
+- 토큰이 누락되었거나 유효하지 않은 경우 적절한 에러 응답이 반환됩니다.
+
+---
+
+## ✅ 유저 정보 확인
+
+- **Endpoint**: `/api/auth/me`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**: 없음
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 유저 정보 조회 성공 (`USER_INFO_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_INFO_SUCCESS",
+      "message": "유저 조회 완료했습니다.",
+      "user": {
+        "userId": 1,
+        "nickname": "gray_123!",
+        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "cacheTtl": 300
+      }
+    }
+    
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 클라이언트가 보유한 Access Token을 기반으로 현재 로그인된 **유저의 정보를 조회**합니다.
+- 프로필, 닉네임 등 기본 정보와 함께 `cacheTtl` 등의 캐시 유효 시간도 포함되어 있으며, **인증된 사용자만 호출 가능**하고 `Authorization` 헤더가 반드시 포함되어야 합니다.
+
+---
+
+## ✅ 유저 닉네임 수정
+
+- **Endpoint**: `/api/user/nickname`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params:** 없음
+- **Request Body**
+
+```json
+{
+  "nickname": "gray_321!"
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 유저 닉네임 변경 성공 (`USER_NICKNAME_UPDATE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_NICKNAME_UPDATE_SUCCESS",
+      "message": "유저 닉네임 변경 완료했습니다.",
+      "user": {
+        "userId": 1,
+        "nickname": "gray_321!",
+        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "cacheTtl": 300
+      }
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 유효하지 않은 닉네임
+    
+    ```json
+    {
+      "code": "INVALID_VALUE",
+      "message": "유효한 닉네임이 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 인증된 사용자가 **닉네임을 수정하는 기능**을 제공합니다.
+- 닉네임은 유효성 검사를 거쳐야 하며, 기존 닉네임과 중복되거나 규칙에 어긋날 경우 404 오류가 반환됩니다.
+- 요청이 성공하면 변경된 닉네임을 포함한 유저 정보를 반환합니다.
+
+---
+
+## ✅ 유저 사진 일간 개수 월별 조회
+
+- **Endpoint**: `/api/user/statistics/image/{yearMonth}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `yearMonth` (String, 필수): 조회할 연월 (예: `"2025-04"`)
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 유저 사진 일간 통계 조회 성공 (`USER_IMAGE_STATISTICS_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_IMAGE_STATISTICS_SUCCESS",
+      "message": "2025년 4월 일별 업로드 수 조회 성공",
+      "data": {
+        "yearMonth": "2025-04",
+        "dailyImageCount": {
+          "2025-04-01": 3,
+          "2025-04-02": 0,
+          "2025-04-03": 7,
+          ...
+          "2025-04-30": 2
+        }
+      }
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 해당 월(`yearMonth`)에 **각 날짜별로 업로드한 사진 수를 조회**할 수 있도록 합니다.
+- 이를 통해 클라이언트는 월별 업로드 추이를 시각화하거나 캘린더 형태의 통계 UI를 제공할 수 있습니다.
+- 반환되는 데이터는 `"dailyImageCount"` 필드에 일별 사진 수가 `yyyy-MM-dd` 키 형식으로 구성됩니다.
+
+---
+
+## ✅ 유저가 올린 모든 사진 개수 조회
+
+- **Endpoint**: `/api/user/statistics/image`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**: 없음
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 유저 사진 개수 조회 성공 (`USER_PICTURE_COUNT_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_PICTURE_COUNT_SUCCESS",
+      "message": "유저 등록 사진 수 조회 성공",
+      "data": {
+        "count": 10
+      }
+    }
+    
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 현재 로그인된 사용자가 지금까지 **업로드한 전체 사진 수**를 조회하기 위한 기능입니다.
+- 사진 개수는 `"data.count"` 필드에 정수로 제공되며, 클라이언트에서는 사용자 활동량, 성취도 UI 등에 활용할 수 있습니다.
+
+---
+
+## ✅ 유저가 방문한 장소 조회 (월별)
+
+- **Endpoint**: `/api/user/statistics/place/{yearMonth}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `yearMonth` (String, 필수): 조회할 연월 (예: `"2025-04"`)
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 유저 방문 장소 조회 성공 (`USER_PLACE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_PLACE_SUCCESS",
+      "message": "유저 방문 장소 조회 성공",
+      "data": [
+        {
+          "city": "강원도",
+          "district": "횡성군",
+          "town": "횡성읍",
+          "count": 10
+        }
+      ]
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 특정 월에 방문했던 **행정구역 단위 장소 목록**을 조회하기 위한 기능입니다.
+- 각 장소는 시(city), 군/구(district), 읍/면/동(town) 단위로 제공되며, 사진이 업로드된 횟수(`count`)를 기반으로 사용자의 방문량을 나타냅니다.
+
+---
+
+---
+
+# 앨범 관련
+
+## ✅ 전체 앨범 목록 월별 조회
+
+- **Endpoint**: `/api/album/monthly?yearMonth={yearmonth}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**
+    - `yearMonth` (String, 필수): 조회하고 싶은 연월 (예: `"2025-04"`)
+    - 최초 요청 시 `null`로 요청
+    - 이후 요청 시 응답으로 받은 `nextYearMonth` 사용
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 목록 조회 성공 (`MONTHLY_ALBUM_SUCCESS`)
+    
+    ```json
+    {
+      "code": "MONTHLY_ALBUM_SUCCESS",
+      "message": "앨범 목록 조회 성공",
+      "data": {
+        "albums": [
+          {
+            "albumId": 1,
+            "albumName": "봄 소풍",
+            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0001.jpg",
+            "createdAt": "2025-04-18T12:00:00",
+            "memberProfileImage": [
+              "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0314.jpg",
+              "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0978.jpg"
+            ]
+          },
+          ...
+        ],
+        "nextYearMonth": "2025-03"
+      }
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 생성한 **앨범을 월 단위로 조회**하는 기능을 제공합니다.
+- 전체 앨범 목록을 한 번에 불러오지 않고, `yearMonth` 쿼리 파라미터를 기준으로 **월별로 끊어서 데이터를 받아오는 방식**입니다.
+- 이 방식은 다음과 같은 무한 스크롤 UI에 최적화되어 있습니다:
+    - 클라이언트는 현재 연월(`2025-04`) 기준으로 API를 호출해 한 달치 앨범 목록을 로드합니다.
+    - 사용자가 아래로 스크롤할 때 다음 달(`2025-03`) 데이터를 추가로 요청하는 식의 **월 단위 페이징** 흐름을 구성할 수 있습니다.
+    - 최대 로딩 사이즈는 24입니다.
+
+---
+
+## ✅ 앨범 요약 조회
+
+- **Endpoint**: `/api/album/{albumId}/summary`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**
+    - `albumId` (Long, 필수): 조회할 앨범의 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 요약 조회 성공 (`ALBUM_SUMMARY_SUCCESS`)
+    
+    ```json
+    {
+      "code": "ALBUM_SUMMARY_SUCCESS",
+      "message": "앨범 요약 조회 성공",
+      "data": [
+        {
+          "pictureId": 501,
+          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
+          "latitude": 37.5441,
+          "longitude": 127.0372
+        },
+        {
+          "pictureId": 502,
+          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+          "latitude": 35.1586,
+          "longitude": 129.1604
+        }
+      ]
+    }
+    
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 앨범의 **대표 사진들**을 요약하여 제공합니다. 각 사진은 위치 정보(위도, 경도)를 포함하며, 사용자가 앨범에 포함된 주요 사진들을 빠르게 확인할 수 있도록 합니다.
+- 이 정보를 활용하여 앨범의 위치 기반 서비스를 제공하거나, 사진들에 대한 미리보기 기능을 제공할 수 있습니다.
+
+---
+
+## ✅ 앨범 상세 조회
+
+- **Endpoint**: `/api/album/{albumId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**
+    - `albumId` (Long, 필수): 조회할 앨범의 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 조회 성공 (`ALBUM_ACCESS_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_ACCESS_SUCCESS",
+  "message": "앨범 조회 성공",
+  "data": [
+    {
+      "title": "제주도 여행",
+      "picture": [
+        {
+          "pictureId": 501,
+          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+          "latitude": 35.1586,
+          "longitude": 129.1604,
+          "tag": "여행",
+          "isDullicated": false,
+          "isShaky": false,
+          "createdAt": "2025-05-04T12:12:12"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 앨범의 상세 정보를 조회합니다.
+- 앨범 제목과 함께, **해당 앨범에 포함된 모든 사진의 메타데이터**를 포함하여 반환합니다.
+- 사진은 위도/경도, 태그, 흔들림 여부, 중복 여부, 생성 시간 등의 정보를 담고 있습니다.
+
+---
+
+## ✅ 앨범 생성
+
+- **Endpoint**: `/api/album`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Body**
+
+```json
+{
+  "albumName": "제주도 여행",
+  "imageUrls": [
+    "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+    "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
+  ]
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 생성 성공 (`ALBUM_CREATE_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_CREATE_SUCCESS",
+  "message": "앨범이 생성되었습니다.",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 **새로운 앨범을 생성**할 때 사용됩니다.
+- 앨범 이름과 대표 이미지 URL들을 전달하며, 서버는 이를 기반으로 앨범을 생성하고 내부적으로 사진 메타데이터를 저장합니다.
+- 성공 시 별도의 데이터 반환 없이 성공 메시지를 응답합니다.
+
+---
+
+## ✅ 앨범에 사진 추가
+
+- **Endpoint**: `/api/album/{albumId}/image`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수): 사진을 추가할 대상 앨범 ID
+- **Request Body**
+
+```json
+{
+  "imageUrls": [
+    "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+    "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
+  ]
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 사진 추가 성공 (`PICTURE_ADD_SUCCESS`)
+
+```json
+{
+  "code": "PICTURE_ADD_SUCCESS",
+  "message": "앨범에 사진을 추가했습니다.",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 앨범에 **이미지 URL들을 추가**하는 기능을 제공합니다.
+- 사용자는 업로드된 이미지들의 URL을 배열로 전달하며, 서버는 이를 기존 앨범에 연결된 사진 목록에 추가합니다.
+
+---
+
+## ✅ 앨범 이름 수정
+
+- **Endpoint**: `/api/album/{albumId}`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수): 이름을 수정할 앨범의 ID
+- **Request Body**
+
+```json
+{
+  "albumName": "제주도 여행"
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 이름 수정 성공 (`ALBUMNAME_UPDATE_SUCCESS`)
+
+```json
+{
+  "code": "ALBUMNAME_UPDATE_SUCCESS",
+  "message": "앨범 이름을 수정했습니다.",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 **기존 앨범의 이름을 수정**할 수 있도록 제공됩니다.
+- 수정 대상 앨범은 `albumId`를 통해 식별하며, 요청 본문에 새 앨범명을 전달합니다.
+- 성공 시 변경 완료 메시지만 반환됩니다.
+
+---
+
+## ✅ 앨범 사진 삭제
+
+- **Endpoint**: `/api/album/{albumId}/image/delete`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수): 사진을 삭제할 대상 앨범 ID
+- **Request Body**
+
+```json
+{
+  "imageIds": [501, 502, 503]
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 내 사진 삭제 성공 (`PICTURE_DELETE_SUCCESS`)
+
+```json
+{
+  "code": "PICTURE_DELETE_SUCCESS",
+  "message": "앨범 내 사진을 삭제했습니다.",
+  "data": null
+}
+```
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 앨범 또는 사진을 찾을 수 없음
+
+```json
+{
+  "code": "ALBUM_NOT_FOUND",
+  "message": "사진을 찾을 수 없습니다",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 앨범 내에서 **선택된 사진들을 삭제**하는 기능을 합니다.
+- 삭제할 사진들의 ID는 배열로 전달되며, `albumId`를 통해 앨범을 식별합니다.
+- 유효하지 않은 앨범이거나, 요청한 사진이 존재하지 않는 경우 404 오류가 발생합니다.
+
+---
+
+## ✅ 앨범 삭제
+
+- **Endpoint**: `/api/album/{albumId}`
+- **HTTP Method**: `DELETE`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수): 삭제할 앨범의 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 앨범 삭제 성공 (`ALBUM_DELETE_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_DELETE_SUCCESS",
+  "message": "앨범이 삭제되었습니다.",
+  "data": null
+}
+```
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 앨범을 찾을 수 없음
+
+```json
+{
+  "code": "ALBUM_NOT_FOUND",
+  "message": "앨범을 찾을 수 없습니다",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 특정 앨범을 **완전히 삭제**할 때 호출됩니다.
+- 앨범 ID를 통해 삭제할 앨범을 지정하며, 인증된 사용자만 삭제를 요청할 수 있습니다.
+- 요청한 앨범이 존재하지 않는 경우에는 404 응답을 반환합니다.
+
+---
+
+## ✅ 공동작업자 목록 조회
+
+- **Endpoint**: `/api/album/{albumId}/members`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수): 대상 앨범 ID
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 공동작업자 목록 조회 성공 (`ALBUM_MEMBER_LIST_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_MEMBER_LIST_SUCCESS",
+  "message": "공동작업자 목록 조회 성공",
+  "data": [
+    {
+      "userId": 1,
+      "nickname": "gray (Owner)",
+      "profileImage": "https://ongi.s3.amazonaws.com/profiles/gray.jpg"
+    },
+    {
+      "userId": 2,
+      "nickname": "noah",
+      "profileImage": "https://ongi.s3.amazonaws.com/profiles/noah.jpg"
+    }
+  ]
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 앨범에 초대된 모든 유저(본인 포함)를 조회합니다.
+
+---
+
+## ✅ 초대 링크 생성
+
+- **Endpoint**: `/api/album/{albumId}/invite`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수)
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 초대 링크 생성 성공 (`INVITE_LINK_CREATED`)
+
+```json
+{
+  "code": "INVITE_LINK_CREATED",
+  "message": "초대 링크가 생성되었습니다.",
+  "data": {
+    "inviteLink": "https://ongi.com/invite?token=eyJhbGciOiJIUzI1NiIsInR5..."
+  }
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 앨범 공동작업자 초대를 위한 **JWT 기반 링크**를 생성합니다.
+- 생성된 링크는 클립보드 복사 등으로 사용자가 다른 사람에게 전달할 수 있습니다.
+- 토큰은 유효기간과 앨범 ID를 포함하며 DB 저장 없이도 검증 가능하도록 설계됩니다.
+
+---
+
+## ✅ 초대 수락
+
+- **Endpoint**: `/api/album/{albumId}/invite/join`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수)
+- **Request Body**
+
+```json
+{
+  "inviteToken": "eyJhbGciOiJIUzI1NiIsInR5..."
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 초대 수락 성공 (`ALBUM_INVITE_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_INVITE_SUCCESS",
+  "message": "앨범에 초대되었습니다.",
+  "data": {
+    "albumId": 5,
+    "albumName": "제주 여행"
+  }
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 초대 링크를 받은 사용자가 **앨범에 참여**할 수 있도록 합니다.
+- 토큰 내 `albumId`와 URI 내 `albumId`의 일치 여부를 검증하여 보안을 강화합니다.
+- 초대 수락 시 `UserAlbum` 테이블에 새로운 데이터가 생성되고 Normal로 권한이 기본 설정됩니다.
+
+---
+
+## ✅ 앨범 접근 권한 확인
+
+- **Endpoint**: `/api/album/{albumId}/auth`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수)
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 접근 권한 있음 (`ALBUM_AUTHORIZED`)
+
+```json
+{
+  "code": "ALBUM_AUTHORIZED",
+  "message": "앨범 접근 권한 있음",
+  "data": {
+    "role": "OWNER"  
+  }
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 앨범 페이지 접근 전에 **권한이 있는지 사전 확인**하는 용도로 사용됩니다.
+- `UserAlbum` 테이블에서 매핑 여부를 조회하며, OWNER/MEMBER 여부도 함께 응답합니다.
+
+---
+
+## ✅ 공동작업자 삭제
+
+- **Endpoint**: `/api/album/{albumId}/members/{userId}`
+- **HTTP Method**: `DELETE`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `albumId` (Long, 필수)
+    - `userId` (Long, 필수)
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 공동작업자 삭제 성공 (`ALBUM_MEMBER_DELETE_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_MEMBER_DELETE_SUCCESS",
+  "message": "공동작업자를 삭제했습니다.",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 앨범의 **OWNER가 공동작업자를 강제 제거**할 수 있도록 제공합니다.
+- `UserAlbum`에서 해당 유저-앨범 매핑을 삭제하며, 본인 자신은 제거할수 없습니다.
+
+---
+
+## ✅ 공동작업자 소유권 위임
+
+- **Endpoint**: `/api/album/{albumId}/owner`
+- **HTTP Method**: `PUT`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수, 반드시 현재 OWNER의 토큰이어야 함)
+- **Path Variable**
+    - `albumId` (Long, 필수): 소유권을 위임할 앨범 ID
+- **Request Body**
+
+```json
+{
+  "newOwnerId": 42
+}
+```
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 소유권 위임 성공 (`ALBUM_OWNERSHIP_TRANSFER_SUCCESS`)
+
+```json
+{
+  "code": "ALBUM_OWNERSHIP_TRANSFER_SUCCESS",
+  "message": "앨범 소유권이 정상적으로 이전되었습니다.",
+  "data": {
+    "oldOwnerId": 1,
+    "newOwnerId": 42
+  }
+}
+```
+
+---
+
+### ⚠️ Error Response 예시
+
+- 403 Forbidden – 요청자가 OWNER가 아님
+
+```json
+{
+  "code": "FORBIDDEN",
+  "message": "앨범 소유자가 아닙니다.",
+  "data": null
+}
+```
+
+- 404 Not Found – 대상 유저가 해당 앨범의 구성원이 아님
+
+```json
+{
+  "code": "MEMBER_NOT_FOUND",
+  "message": "해당 앨범의 공동작업자가 아닙니다.",
+  "data": null
+}
+```
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 **앨범의 소유권을 다른 유저에게 이전**할 수 있는 기능을 제공합니다.
+- 기존 OWNER가 요청을 보내면, `UserAlbum` 테이블에서:
+    - 본인의 `role`을 `NORMAL`로 변경하고
+    - `newOwnerId`의 `role`을 `OWNER`로 변경합니다.
+- 이를 통해 OWNER는 유연하게 권한을 넘기고, 새로운 관리자가 생길 수 있습니다.
+
+---
+
+---
+
+# 피드 관련
+
+## ✅ 피드 등록
+
+- **Endpoint**: `/api/feed`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Body**
+    
+    ```json
+    {
+      "albumId": 1,
+      "content": "판교 산책",
+      "pictureIds": [101, 102, 103]
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 등록 성공 (`FEED_CREATE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_CREATE_SUCCESS",
+      "message": "피드가 성공적으로 생성되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 사진이 존재하지 않음
+    
+    ```json
+    {
+      "code": "PICTURE_NOT_FOUND",
+      "message": "해당 사진을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 **앨범 내 사진을 선택해 피드를 생성**하는 기능을 제공합니다.
+- 본문에는 피드 내용과 함께 어떤 앨범을 기준으로 생성할 것인지(`albumId`), 어떤 사진들이 포함될 것인지(`pictureIds`)를 명시합니다.
+- 피드 등록 시 선택한 사진이 실제 앨범에 포함되어 있어야 하며, 없는 사진이 포함될 경우 404 응답을 반환합니다.
+
+---
+
+## ✅ 피드 상세 조회
+
+- **Endpoint**: `/api/feed/{feedId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 조회할 피드의 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 상세 조회 성공 (`FEED_DETAIL_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_DETAIL_SUCCESS",
+      "message": "피드 상세 조회 성공",
+      "data": {
+        "feedId": 55,
+        "content": "제주도 여행하고 싶다.",
+        "createdAt": "2025-04-17T15:30:00",
+        "updatedAt": "2025-04-17T15:30:00",
+        "writer": {
+          "userId": 1,
+          "nickname": "aaron",
+          "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/user1.jpg"
+        },
+        "pictures": [
+          {
+            "pictureId": 501,
+            "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
+            "tag": "바다",
+            "latitude": 33.4567,
+            "longitude": 126.5678,
+            "place": {
+              "city": "제주특별자치도",
+              "district": "서귀포시",
+              "town": "성산읍"
+            }
+          },
+          {
+            "pictureId": 502,
+            "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+            "tag": "쇼핑",
+            "latitude": null,
+            "longitude": null,
+            "place": null}
+        ],
+        "likeCount": 12,
+        "commentCount": 4,
+        "isLiked": true}
+    }
+    
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 피드가 존재하지 않음
+    
+    ```json
+    {
+      "code": "FEED_NOT_FOUND",
+      "message": "존재하지 않는 피드입니다.",
+      "data": null
+    }
+    
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 클라이언트가 특정 피드의 **전체 상세 내용을 조회**할 수 있도록 제공됩니다.
+- 작성자 정보, 포함된 사진, 위치 정보, 좋아요 수, 댓글 수, 로그인 사용자의 좋아요 여부(`isLiked`) 등이 포함되어 있습니다.
+- 사진마다 장소 정보가 있을 수도 있고 없을 수도 있으며, 위치 기반 콘텐츠 기능 구현에 활용됩니다.
+
+---
+
+## ✅ 피드 전체 조회
+
+- **Endpoint**: `/api/feed?lastFeedId={lastFeedId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Query Parameter**
+    - `lastFeedId` (Long): 마지막으로 받아온 피드 ID (0이면 최신 피드부터)
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 목록 조회 성공 (`FEED_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_LIST_SUCCESS",
+      "message": "피드 목록 조회 성공",
+      "data": {
+        "feeds": [
+          {
+            "feedId": 101,
+            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
+            "createdAt": "2025-04-17T14:00:00",
+            "likeCount": 12,
+            "isLiked": true,
+            "writer": {
+              "nickname": "gray",
+              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
+            }
+          },
+          {
+            "feedId": 100,
+            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
+            "createdAt": "2025-04-17T13:20:00",
+            "likeCount": 5,
+            "isLiked": false,
+            "writer": {
+              "nickname": "noah",
+              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
+            }
+          }
+        ],
+        "hasNext": true,
+        "lastFeedId": 100
+      }
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 피드 목록 없음
+    
+    ```json
+    {
+      "code": "FEED_NOT_FOUND",
+      "message": "피드 목록을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+이 API는 무한 스크롤 방식으로 피드 목록을 조회하기 위한 기능을 제공합니다.
+
+클라이언트는 `lastFeedId`를 기준으로 더 이전 피드를 요청하며, 응답에는 다음 페이지 여부(`hasNext`)와 함께 마지막 피드 ID가 함께 제공됩니다.
+
+각 피드는 썸네일, 작성자 정보, 좋아요 수 및 로그인 사용자의 좋아요 여부(`isLiked`) 정보를 포함합니다.
+
+---
+
+## ✅ 팔로우한 유저의 피드 조회
+
+- **Endpoint**: `/api/feed?lastFeedId={lastFeedId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Query Parameter**
+    - `lastFeedId` (Long): 마지막으로 받은 피드 ID
+        - `0`이면 가장 최신 피드부터 조회 시작
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 목록 조회 성공 (`FEED_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_LIST_SUCCESS",
+      "message": "피드 목록 조회 성공",
+      "data": {
+        "feeds": [
+          {
+            "feedId": 101,
+            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
+            "createdAt": "2025-04-17T14:00:00",
+            "likeCount": 12,
+            "isLiked": true,
+            "writer": {
+              "nickname": "gray",
+              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
+            }
+          },
+          {
+            "feedId": 100,
+            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
+            "createdAt": "2025-04-17T13:20:00",
+            "likeCount": 5,
+            "isLiked": false,
+            "writer": {
+              "nickname": "noah",
+              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
+            }
+          }
+        ],
+        "hasNext": true,
+        "lastFeedId": 100
+      }
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 피드를 찾을 수 없음
+    
+    ```json
+    {
+      "code": "FEED_NOT_FOUND",
+      "message": "피드 목록을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 팔로우한 유저들이 작성한 피드만을 **최신순으로 페이징 조회**하기 위해 사용됩니다.
+- 기본적인 무한스크롤 구조를 따르며, `lastFeedId`를 기준으로 다음 피드 목록을 요청할 수 있습니다.
+- `hasNext`가 true일 경우 다음 요청이 가능하며, 클라이언트는 마지막 `feedId`를 기준으로 추가 로딩을 이어갑니다.
+- 전체 피드 조회와 구분되어 필터링된 피드만 노출됩니다.
+
+---
+
+## ✅ 피드 수정
+
+- **Endpoint**: `/api/feed/{feedId}`
+- **HTTP Method**: `PUT`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 수정할 피드의 ID
+- **Request Body**
+    
+    ```json
+    {
+      "albumId": 1,
+      "content": "판교 산책 수정",
+      "pictureIds": [101, 102, 103]
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 수정 성공 (`FEED_UPDATE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_UPDATE_SUCCESS",
+      "message": "피드를 수정했습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 앨범을 찾을 수 없음
+    
+    ```json
+    {
+      "code": "ALBUM_NOT_FOUND",
+      "message": "앨범을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+- **404 Not Found** – 사진을 찾을 수 없음
+    
+    ```json
+    {
+      "code": "PICTURE_NOT_FOUND",
+      "message": "사진을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 이미 등록한 피드의 **앨범, 내용, 사진 목록을 수정**할 수 있도록 제공됩니다.
+- 피드 ID로 기존 피드를 지정하고, 수정할 내용과 연결할 사진 목록을 함께 전송합니다.
+- 앨범이나 사진이 존재하지 않을 경우 404 응답이 반환됩니다.
+
+---
+
+## ✅ 피드 삭제
+
+- **Endpoint**: `/api/feed/{feedId}`
+- **HTTP Method**: `DELETE`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 삭제할 피드의 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 피드 삭제 성공 (`FEED_DELETE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FEED_DELETE_SUCCESS",
+      "message": "피드를 삭제했습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 피드가 존재하지 않음
+    
+    ```json
+    {
+      "code": "FEED_NOT_FOUND",
+      "message": "피드를 찾을 수 없습니다",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 작성한 피드를 **완전히 삭제**하는 기능을 합니다.
+- `feedId`를 기준으로 피드를 찾아 삭제하며, 인증된 사용자만 요청할 수 있습니다.
+
+---
+
+---
+
+# 댓글 관련
+
+## ✅ 전체 댓글 조회
+
+- **Endpoint**: `/api/feed/{feedId}/comment`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 댓글을 조회할 피드 ID
+- **Query Parameter**
+    - `page` (Integer, optional): 기본값 0
+    - `size` (Integer, optional): 기본값 10
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 댓글 목록 조회 성공 (`COMMENT_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "COMMENT_LIST_SUCCESS",
+      "message": "피드의 댓글 목록조회 성공했습니다.",
+      "data": {
+        "content": [
+          {
+            "commentId": 1001,
+            "userId": 501,
+            "nickname": "gray",
+            "profileImageUrl": "https://.../gray.jpg",
+            "content": "진짜 멋져요!",
+            "createdAt": "2025-04-19T15:50:00",
+            "isAuthor": true}
+        ],
+        "page": 0,
+        "size": 10,
+        "totalElements": 23,
+        "totalPages": 3,
+        "last": false}
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 댓글 목록 없음
+    
+    ```json
+    {
+      "code": "COMMENT_LIST_NOT_FOUND",
+      "message": "댓글 목록을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 피드에 작성된 댓글들을 **페이지네이션 방식으로 조회**하는 기능을 합니다.
+- 응답에는 총 댓글 수, 전체 페이지 수, 현재 페이지 여부를 포함하여 무한 스크롤 또는 페이지 UI 구성에 활용할 수 있습니다.
+- 각 댓글 항목은 작성자 정보, 댓글 내용, 작성 시각 및 로그인 유저가 작성자인지 여부(`isAuthor`)까지 포함합니다.
+
+---
+
+## ✅ 특정 댓글 조회
+
+- **Endpoint**: `/api/feed/{feedId}/comment/{commentId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variables**
+    - `feedId` (Long, 필수): 피드 ID
+    - `commentId` (Long, 필수): 조회할 댓글 ID
+- **Request Body**: 없음
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 댓글 단건 조회 성공 (`COMMENT_DETAIL_SUCCESS`)
+    
+    ```json
+    {
+      "code": "COMMENT_DETAIL_SUCCESS",
+      "message": "댓글 상세 조회에 성공했습니다.",
+      "data": {
+        "comment": {
+          "commentId": 1001,
+          "userId": 501,
+          "nickname": "gray",
+          "profileImageUrl": "https://.../gray.jpg",
+          "content": "진짜 멋져요!",
+          "createdAt": "2025-04-19T15:50:00",
+          "isAuthor": true}
+      }
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- **404 Not Found** – 댓글이 존재하지 않음
+    
+    ```json
+    {
+      "code": "COMMENT_LIST_NOT_FOUND",
+      "message": "댓글 목록을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 특정 피드에 작성된 댓글 중 하나를 **ID 기준으로 단건 조회**하는 기능을 제공합니다.
+- 단일 댓글에는 작성자 정보, 댓글 내용, 작성 시간, 본인 여부(`isAuthor`)가 포함되어 있습니다.
+
+---
+
+## ✅ 댓글 작성
+
+- **Endpoint**: `/api/feed/{feedId}/comment`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 댓글을 작성할 피드 ID
+- **Request Body**
+    
+    ```json
+    {
+      "content": "진짜 멋져요!"
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 댓글 작성 성공 (`COMMENT_CREATE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "COMMENT_CREATE_SUCCESS",
+      "message": "댓글이 생성되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 특정 피드에 **댓글을 작성**할 때 사용됩니다.
+- 요청 본문에는 댓글의 내용만 전달하면 되고, 성공 시 서버는 댓글을 저장한 뒤 성공 메시지를 응답합니다.
+
+---
+
+## ✅ 댓글 수정
+
+- **Endpoint**: `/api/feed/{feedId}/comment/{commentId}`
+- **HTTP Method**: `PUT`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 피드 ID
+    - `commentId` (Long, 필수): 수정할 댓글 ID
+- **Request Body**
+    
+    ```json
+    {
+      "content": "진짜 안멋져요!"
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 댓글 수정 성공 (`COMMENT_UPDATE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "COMMENT_UPDATE_SUCCESS",
+      "message": "댓글이 수정되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 작성한 댓글의 내용을 **수정**할 수 있도록 합니다.
+- 댓글 ID와 피드 ID를 통해 대상을 특정하고, **작성자 본인인지 검증 후 수정**이 수행됩니다.
+- 수정 내용은 본문으로 전달되며, 성공 시 확인 메시지를 응답합니다.
+
+---
+
+## ✅ 댓글 삭제
+
+- **Endpoint**: `/api/feed/{feedId}/comment/{commentId}`
+- **HTTP Method**: `DELETE`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `feedId` (Long, 필수): 피드 ID
+    - `commentId` (Long, 필수): 삭제할 댓글 ID
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 댓글 삭제 성공 (`COMMENT_DELETE_SUCCESS`)
+    
+    ```json
+    {
+      "code": "COMMENT_DELETE_SUCCESS",
+      "message": "댓글이 삭제되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 작성한 댓글을 **삭제**할 때 사용됩니다.
+- 요청자는 해당 댓글의 작성자여야 하며, 피드 ID와 댓글 ID를 통해 삭제할 댓글을 정확히 식별합니다.
+- 삭제가 정상적으로 완료되면 성공 메시지를 반환하며, 이후 해당 댓글은 더 이상 조회되지 않습니다.
+
+---
+
+---
+
+# 알림 관련
+
+## ✅ 알림 목록 조회
+
+- **Endpoint**: `/api/notification?lastNotificationId={lastNotificationId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Query Parameter**
+    - `lastNotificationId` (Long, optional): 마지막으로 조회한 알림 ID. 무한스크롤 형태로 다음 알림 페이지를 요청할 때 사용
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 알림 목록 조회 성공 (`NOTIFICATION_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "NOTIFICATION_LIST_SUCCESS",
+      "message": "알림 목록을 불러왔습니다.",
+      "data": {
+        "content": [
+          {
+            "notificationId": 101,
+            "type": "FEED_COMMENT",
+            "resourceId": 555,
+            "message": "gray님이 댓글을 남겼습니다.",
+            "createdAt": "2025-04-19T15:56:00"
+          }
+        ],
+        "page": 0,
+        "size": 10,
+        "totalElements": 25,
+        "totalPages": 3,
+        "last": false}
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자의 **알림 목록을 최신순으로 조회**하는 기능을 제공합니다.
+- `lastNotificationId`를 기준으로 이전 알림들을 불러오는 **무한스크롤 방식**에 적합하게 설계되어 있습니다.
+- 각 알림에는 알림 유형(`type`), 관련 리소스 ID(`resourceId`), 메시지, 생성 일시 등이 포함되어 있습니다.
+
+---
+
+## ✅ 알림 읽음 처리
+
+- **Endpoint**: `/api/notification/{notification}/read`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `notification` (Long, 필수): 읽음 처리할 알림 ID
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 알림 읽음 처리 성공 (`NOTIFICATION_READ_SUCCESS`)
+    
+    ```json
+    {
+      "code": "NOTIFICATION_READ_SUCCESS",
+      "message": "알림을 읽었습니다",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 사용자가 받은 특정 알림을 **읽음 처리**하기 위한 기능입니다.
+- 읽음 처리된 알림은 UI 상에서 읽은 표시(예: bold 제거, 뱃지 감소 등)로 반영할 수 있으며, 서버에서도 상태 관리가 가능합니다.
