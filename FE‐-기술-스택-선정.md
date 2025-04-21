@@ -411,6 +411,7 @@ options : styled-components, Tailwind CSS, Emotion
 | styled-components | ✓ (설정 필요)   | ✓ (good)    | ✓          | 중간    |
 | Tailwind CSS      | ✓ (perfect) | ✓ (perfect) | 추가 설정 필요   | 매우 작음 |
 | Emotion           | ✓ (perfect) | ✓ (perfect) | ✓          | 작음    |
+
 스타일링 도구들은 다른 라이브러리와는 대부분 호환이 되는 모습이다.
 Next.js 와 React 호환이 우수한 Tailwind 와 Emotion을 비교해보자.
 
