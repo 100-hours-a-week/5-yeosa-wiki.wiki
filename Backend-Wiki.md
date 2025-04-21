@@ -126,9 +126,7 @@ deploy |
 <br />
 
 ## API
-1. [API 인증 흐름](API 인증 흐름 링크)
-2. [API 응답 규격](응답 규격 링크)
-3. [에러 메세지 목록](에러 목록 링크)
+[API 명세서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
 
 <br />
 
