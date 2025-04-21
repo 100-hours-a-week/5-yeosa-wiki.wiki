@@ -4,7 +4,7 @@
 
 ### ERD 클라우드 : [바로가기](https://www.erdcloud.com/d/fxJadrpQybQtygLgt)
 
-![image](https://github.com/user-attachments/assets/2d78218d-ddd4-4c1b-95b9-85cb4df0992b)
+![온기 (8)](https://github.com/user-attachments/assets/5ed754e8-a1b8-426d-83ea-7d65a9f12803)
 
 ---
 
@@ -106,14 +106,14 @@
 | thumbnail_id| bigint      | FK → Picture.id| 썸네일 사진 ID|
 | album_name  | varchar(12)| NOT NULL     | 앨범 이름 |
 | created_at  | timestamp   | NOT NULL     | 생성일 |
-| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
-* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+| deleted_at  | timestamp   | NULL         | 삭제일 |
+* soft delete 전략을 위해 deleted_at 도입, deleted_at에 timestamp가 있으면 논리적으로 데이터를 숨김
 * 앨범을 삭제하면 연관관계의 사진들도 삭제된다.
 
 ### index
 * `INDEX idx_album_thumbnail_id ON Album (thumbnail_id)`
   * 앨범 썸네일 빠르게 조회
-* `INDEX idx_album_is_deleted ON Album (is_deleted)`
+* `INDEX idx_album_is_deleted ON Album (deleted_at)`
   * 삭제되지 않은 앨범 빠르게 조회
 
 ---
@@ -134,8 +134,8 @@
 | created_at    | timestamp    | NOT NULL         | 사진 생성일 |
 | latitude      | double       | NULL             | 위도 |
 | longitude     | double       | NULL             | 경도 |
-| is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
-* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+| deleted_at   | timestamp     | NULL             | 삭제일 |
+* soft delete 전략을 위해 deleted_at 도입, deleted_at에 timestamp가 있으면 논리적으로 데이터를 숨김
 * 사진 생성일과 위도, 경도는 사진 메타데이터에서 추출, 메타데이터가 없을 수도 있으니 null 허용
 * 사진 메타데이터랑 장소를 분리하여 다대일 매핑을 한 이유 : Place를 별도로 추출해서 유저 대시보드에서 통계성 태그 제공 가능, 향후 장소 검색 시 유사한 피드 추천 가능
 * image_url은 프론트에서 백으로 반환하는 값, S3에 저장하는 url을 반환하므로 varchar(512)
@@ -149,7 +149,7 @@
   * 유저가 업로드한 사진 빠르게 조회
 * `INDEX idx_picture_place_id ON Picture (place_id)`
   * 장소별로 사진 조회
-* `INDEX idx_picture_is_deleted ON Picture (is_deleted)`
+* `INDEX idx_picture_deleted_at ON Picture (deleted_at)`
   * 삭제 안된 사진들 빠르게 조회
 
 ---
@@ -185,8 +185,8 @@ town | varchar(15) | NULL | 동/읍/면 명
 | content    | text       | NOT NULL         | 피드 내용 |
 | created_at | timestamp  | NOT NULL         | 작성일 |
 | updated_at | timestamp  | NOT NULL         | 수정일 |
-| is_deleted  | bool        | NOT NULL, 기본값: false | 삭제 여부 |
-* soft delete 전략을 위해 is_deleted 도입, is_deleted가 true이면 논리적으로 데이터를 숨김
+| deleted_at  | timestamp   | NULL         | 삭제일 |
+* soft delete 전략을 위해 deleted_at 도입, deleted_at에 timestamp가 있으면 논리적으로 데이터를 숨김
 * 피드는 삭제되면 피드-사진 관계는 자동 삭제되지만 사진은 삭제되지 않는다.
 
 ### index
@@ -194,7 +194,7 @@ town | varchar(15) | NULL | 동/읍/면 명
   * 유저가 작성한 피드 빠르게 조회
 *`INDEX idx_feed_thumbnail_id ON Feed (thumbnail_id)`
   * 썸네일 빠르게 조회
-*`INDEX idx_feed_is_deleted ON Feed (is_deleted)`
+*`INDEX idx_feed_deleted_at ON Feed (deleted_at)`
   * 삭제되지 않은 피드만 빠르게 조회
 
 ---
@@ -247,7 +247,9 @@ user_id | bigint | FK → User.id, NOT NULL | 작성자 유저 ID
 content | text | NOT NULL | 댓글 내용
 created_at | timestamp | NOT NULL | 작성 시각
 updated_at | timestamp | NOT NULL | 수정 시각
-is_deleted  | bool        | NOT NULL, 기본값: false         | 삭제 여부 |
+deleted_at  | timestamp   | NULL         | 삭제일 
+
+* soft delete 전략을 위해 deleted_at 도입, deleted_at에 timestamp가 있으면 논리적으로 데이터를 숨김
 
 ### index
 * `INDEX idx_comment_feed_id ON Comment (feed_id)`
@@ -283,6 +285,9 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
 1. soft delete 전략 채택 이유
   * 유저의 데이터 복구 요청 시 복구 가능
   * 데이터 삭제 시 연관관계 데이터를 건드리지 않음으로서 연관성 유지 가능
+  * is_deleted(bool)과 deleted_at(timestamp) 중 택일
+    * 처음에는 둘 다 도입, 그런데 둘 다 soft delete를 위해 도입한 컬럼이어서 중복성 발생
+    * 둘 다 테이블에 가져가는 것은 불필요하다고 판단, is_deleted 제거
 2. Notification 테이블을 Feed, Follow, Album과 연관관계를 설정하지 않은 이유
   * 향후 추가기능이 생겨 새로운 연관관계를 설정해야 할 경우 DDL을 재설정 불필요(enum class만 수정하면 됨)
   * 알림 종류가 많아질 경우 수정 용이
