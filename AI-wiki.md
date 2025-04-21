@@ -33,6 +33,6 @@
 
 ## 🧐 06. 적용 여부 검토
 - [LangChain 기반 멀티스텝 AI 구현 검토 - 4단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EA%B5%AC%ED%98%84-%EA%B2%80%ED%86%A0(4%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
-- [RAG 적용 여부 검토 - 5단계 과제]()
+- [RAG 적용 여부 검토 - 5단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/RAG-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84(5%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
 - [MCP 활용 여부 검토 - 6단계 과제]()
 
