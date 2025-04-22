@@ -1,7 +1,3 @@
-# CPU server
-
-진행 상태: 완료
-상위 작업: VM 인스턴스 선택 (https://www.notion.so/VM-1db54217ba3f80d5adc4fcbb66ce42b0?pvs=21)
 
 # 테스크별 리소스 제한 (cgroups 기준)
 
