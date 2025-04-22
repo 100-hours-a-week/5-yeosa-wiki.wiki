@@ -78,7 +78,7 @@
     - 로그 수집, 장애 감지 알람 설정 (Discord Webhook)
 - **도입 기술:** Docker, GitHub Actions, ACM, Route53, S3, IAM
 
-➡️ [[2차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/2.md)]
+➡️ [[2차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-2%EC%B0%A8-%EB%A6%B4%EB%A6%AC%EC%A6%88-%E2%80%90-Docker-%EA%B8%B0%EB%B0%98-3%E2%80%90Tier)]
 
 ---
 
