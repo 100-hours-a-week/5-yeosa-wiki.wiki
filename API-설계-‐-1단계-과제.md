@@ -257,7 +257,7 @@
     
     ```json
     {
-        "message" : "invalid_image_url",
+        "message" : "embedding_required",
         "data" : [
             "http://server:8000/img4.jpg",
             "http://server:8000/img6.jpg"
