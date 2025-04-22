@@ -39,5 +39,5 @@
 ## 😰 07. 태스크별 리소스 분배 방안
 - [태스크별 리소스 사용량 제한 방안 탐색](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%A0%9C%ED%95%9C-%EB%B0%A9%EC%95%88)
 - [CPU SERVER 인스턴스 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-CPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
-- [GPU SERVER 인스턴스 검토]()
+- [GPU SERVER 인스턴스 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-GPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
 
