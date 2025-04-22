@@ -37,7 +37,7 @@
 - [MCP 활용 여부 검토 - 6단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/MCP-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
 
 ## 😰 07. 태스크별 리소스 분배 방안
-- [태스크별 리소스 사용량 제한 방안 탐색]()
+- [태스크별 리소스 사용량 제한 방안 탐색](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%A0%9C%ED%95%9C-%EB%B0%A9%EC%95%88)
 - [CPU SERVER 인스턴스 검토]()
 - [GPU SERVER 인스턴스 검토]()
 
