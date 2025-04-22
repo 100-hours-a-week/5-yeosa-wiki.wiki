@@ -8,7 +8,7 @@
 
 | 기능 | Method | Endpoint | 설명 |
 | --- | --- | --- | --- |
-| 앨범 생성 (임베딩) | `POST` | `/api/v1/albums/embeddings` | 입력 이미지들을 받아 CLIP 기반 임베딩을 생성하고 캐싱 |
+| 앨범 생성 (임베딩) | `POST` | `/api/albums/embeddings` | 입력 이미지들을 받아 CLIP 기반 임베딩을 생성하고 캐싱 |
 | 앨범 생성 (중복 판별) | `POST` | `/api/albums/duplicates` | 입력 이미지들의 임베딩을 바탕으로 유사도를 계산하고 중복 이미지 그룹화 |
 | 앨범 생성 (품질 측정) | `POST` | `/api/albums/quality` | 이미지 품질(흐림 등)을 평가하고 낮은 품질 이미지를 필터링 |
 | 앨범 생성 (카테고리 분류) | `POST` | `/api/albums/categories` | 입력 이미지들을 사전에 정의된 카테고리로 분류 |
