@@ -383,8 +383,7 @@ class EmbeddingRequiredResponse(BaseModel):
 
 | API Endpoint | Request Model | Success Response | Error Response |
 | --- | --- | --- | --- |
-| `/api/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `UnauthorizedServerResponse`, 
-`InvalidImageUrlResponse`, `ErrorResponse` |
+| `/api/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `UnauthorizedServerResponse`, `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `ErrorResponse` |
 | `/api/albums/duplicates` | `ImageListRequest` | `ClusteredImageResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
 | `/api/albums/quality` | `ImageListRequest` | `QualityResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
 | `/api/albums/categories` | `ImageListRequest` | `CategoryResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
