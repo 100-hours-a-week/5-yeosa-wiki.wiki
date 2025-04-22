@@ -426,8 +426,8 @@ class EmbeddingRequiredResponse(BaseModel):
     
     ```html
     embedding ──> category  ──> score
-    			    ├─> duplicate
-    			    └─> quality
+                            ├─> duplicate
+                            └─> quality
     ────────────> people
     ────────────> style
     ```
