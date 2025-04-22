@@ -426,8 +426,8 @@ class EmbeddingRequiredResponse(BaseModel):
     
     ```html
     embedding ──> category  ──> score
-    					├─> duplicate
-    					└─> quality
+    			    ├─> duplicate
+    			    └─> quality
     ────────────> people
     ────────────> style
     ```
@@ -439,8 +439,8 @@ class EmbeddingRequiredResponse(BaseModel):
     | --- | --- | --- |
     | 400 | "invalid_request" | null |
     | 403 | “unauthorized_server” | null |
-    | 422 | "invalid_image_url" | `{ "images": ["invalid_url1", "url2"] }` |
-    | 428 | "embedding_required" | `{ "missing": ["url1", "url2", ...] }` |
+    | 422 | "invalid_image_url" | `["url1", "url2", ...]` |
+    | 428 | "embedding_required" | `["url1", "url2", ...]` |
     | 500 | "internal_server_error" | null |
 
 ---
