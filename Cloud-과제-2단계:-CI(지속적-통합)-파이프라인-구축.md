@@ -145,7 +145,9 @@ jobs:
 ---
 
 ## CI 파이프라인 다이어그램
-![final_1차_ci](https://github.com/user-attachments/assets/77ea11e7-94e6-4de7-97ba-19df28943fe4)
+![final_1차_ci drawio](https://github.com/user-attachments/assets/096a6a81-8c1e-4789-95b3-4e10d651f148)
+
+
 ```
 [개발자]
    ↓ Push / PR
