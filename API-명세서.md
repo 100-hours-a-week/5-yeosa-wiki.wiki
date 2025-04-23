@@ -2350,6 +2350,122 @@
 
 ---
 
+## ✅ 내 팔로잉 리스트 조회
+
+- **Endpoint**: `/api/follow/following?cursor={followerId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Query Parameter**
+    - `cursor` (Long, optional): 마지막으로 받은 `userId`.
+        
+        페이징 처리를 위한 커서 값. `null` 또는 생략 시 최신부터 조회
+        
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 팔로잉 목록 조회 성공 (`FOLLOWING_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FOLLOWING_LIST_SUCCESS",
+      "message": "팔로잉 목록 조회에 성공했습니다.",
+      "data": {
+        "followings": [
+          {
+            "userId": 2002,
+            "nickname": "친구1",
+            "profileImageUrl": "https://s3.amazonaws.com/.../profile1.png",
+            "createdAt": "2025-04-20T01:10:00"
+          },
+          {
+            "userId": 2003,
+            "nickname": "친구2",
+            "profileImageUrl": "https://s3.amazonaws.com/.../profile2.png",
+            "createdAt": "2025-04-18T14:22:11"
+          }
+        ],
+        "hasNext": true,
+        "nextCursor": 2003
+      }
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 로그인한 사용자가 현재 팔로우하고 있는 **팔로잉 리스트를 무한스크롤 방식으로 조회**하는 기능입니다.
+- `cursor`를 기준으로 다음 목록을 요청할 수 있으며, 응답에는 `hasNext`와 `nextCursor`가 함께 제공됩니다. 로딩 기본사이즈는 20입니다.
+- 닉네임, 프로필 이미지, 팔로우한 시간(`createdAt`) 등 기본 사용자 정보가 포함됩니다.
+
+---
+
+## ✅ 내 팔로워 리스트 조회
+
+- **Endpoint**: `/api/follow/follower?cursor={followerId}`
+- **HTTP Method**: `GET`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Query Parameter**
+    - `cursor` (Long, optional): 마지막으로 받은 `userId`.
+        
+        페이징 처리를 위한 커서 값. 생략 또는 null이면 첫 페이지 조회
+        
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 팔로워 목록 조회 성공 (`FOLLOWERS_LIST_SUCCESS`)
+    
+    ```json
+    {
+      "code": "FOLLOWERS_LIST_SUCCESS",
+      "message": "팔로워 목록 조회에 성공했습니다.",
+      "data": {
+        "followers": [
+          {
+            "userId": 2002,
+            "nickname": "친구1",
+            "profileImageUrl": "https://s3.amazonaws.com/.../profile1.png",
+            "createdAt": "2025-04-20T01:10:00"
+          },
+          {
+            "userId": 2003,
+            "nickname": "친구2",
+            "profileImageUrl": "https://s3.amazonaws.com/.../profile2.png",
+            "createdAt": "2025-04-18T14:22:11"
+          }
+        ],
+        "hasNext": true,
+        "nextCursor": 2003
+      }
+    }
+    ```
+    
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 로그인한 사용자를 팔로우한 **팔로워 목록을 커서 기반 무한스크롤로 조회**합니다.
+- `cursor`는 마지막으로 조회된 `userId` 기준이며, `hasNext`와 `nextCursor`로 프론트가 다음 페이지 요청 가능 여부를 판단할 수 있습니다. 기본 로딩 사이즈는 20입니다.
+- 팔로워의 기본 정보(닉네임, 프로필, 팔로우 시점 등)가 함께 제공됩니다.
+
+---
+
 # *알림 관련*
 
 ## ✅ 알림 목록 조회
@@ -2434,10 +2550,9 @@
     }
     ```
     
-
 ---
 
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 사용자가 받은 특정 알림을 **읽음 처리**하기 위한 기능입니다.
-- 읽음 처리된 알림은 UI 상에서 읽은 표시로 반영할 수 있으며, 서버에서도 상태 관리가 가능합니다.
+- 읽음 처리된 알림은 UI 상에서 읽은 표시(예: bold 제거, 뱃지 감소 등)로 반영할 수 있으며, 서버에서도 상태 관리가 가능합니다.
