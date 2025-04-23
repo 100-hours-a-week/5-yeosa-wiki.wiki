@@ -30,6 +30,89 @@
 }
 ```
 
+---
+
+# *공용 API*
+
+## ✅ Presigned URL 발급
+
+- **Endpoint**: `/api/presigned-url`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Body**
+    
+    ```json
+    {
+      "pictures": [
+        { "pictureName": "photo1.png", "pictureType": "image/png" },
+        { "pictureName": "photo2.jpeg", "pictureType": "image/jpeg" },
+        { "pictureName": "photo3.webp", "pictureType": "image/webp" }
+      ]
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – Presigned URL 발급 성공 (`PRESIGNED_URL_ISSUED`)
+    
+    ```json
+    {
+      "presignedFiles": [
+        {
+          "pictureName": "photo1.png",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo1.png?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo1.png"
+        },
+        {
+          "pictureName": "photo2.jpeg",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo2.jpeg?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo2.jpeg"
+        },
+        {
+          "pictureName": "photo3.webp",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo3.webp?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo3.webp"
+        }
+      ]
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 프론트엔드에서 S3에 직접 이미지를 업로드할 수 있도록 **Presigned URL을 발급**합니다.
+    - 클라이언트는 해당 URL로 이미지를 업로드하고, 응답으로 받은 `pictureURL`을 앨범 생성, 앨범에 사진 추가, 프로필 이미지 업로드 등의 API에 활용합니다.
+    - 이 API는 앨범 생성 전, 또는 앨범에 사진을 추가하기 전에 실행되는 API입니다.
+- 요청자는 해당 앨범의 멤버여야 하며, 그렇지 않으면 403 응답이 반환됩니다.
+- 이 구조는 대용량 이미지 처리 시 백엔드 서버의 부담을 줄이고, 업로드 속도를 최적화하는 데 유리합니다.
+- Presigned URL은 이미지 업로드만을 위해 사용되어야 하므로 짧은 수명을 가집니다.(5분 / 개발 중 실험을 통해 수명 확정 예정)
+
 # *유저 관련*
 
 ## ✅ 로그인 요청
@@ -153,7 +236,7 @@
 
 ## ✅ 토큰 재발급
 
-- **Endpoint**: `/api/auth/reissue`
+- **Endpoint**: `/api/auth/refresh`
 - **HTTP Method**: `POST`
 
 ---
@@ -246,7 +329,7 @@
 
 ## ✅ 유저 정보 확인
 
-- **Endpoint**: `/api/user/me`
+- **Endpoint**: `/api/user/{userId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -287,9 +370,9 @@
 
 ---
 
-## ✅ 유저 닉네임 수정
+## ✅ 유저정보 수정
 
-- **Endpoint**: `/api/user/nickname`
+- **Endpoint**: `/api/user/{userId}`
 - **HTTP Method**: `PUT`
 
 ---
@@ -298,14 +381,17 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Request Params:** 없음
+- **Request Params**
+    - `userId` (Long, 필수): 수정할 유저의 ID
 - **Request Body**
-
-```json
-{
-  "nickname": "gray_321!"
-}
-```
+    
+    ```json
+    {
+      "nickname": "gray_321!",
+      "profileImageURL" : "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg"
+    }
+    ```
+    
 
 ---
 
@@ -341,14 +427,24 @@
     }
     ```
     
+- **403 Frobidden** – 타 유저정보 수정 시도
+    
+    ```json
+    {
+      "code": "USER_UPDATE_DENIED",
+      "message": "타인의 유저정보는 수정할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
 
 ---
 
 ### 🧩 설계 근거 및 시나리오
 
-- 이 API는 인증된 사용자가 **닉네임을 수정하는 기능**을 제공합니다.
+- 이 API는 인증된 사용자가 **닉네임과 프로필 이미지를 수정하는 기능**을 제공합니다.
 - 닉네임은 유효성 검사를 거쳐야 하며, 기존 닉네임과 중복되거나 규칙에 어긋날 경우 400 오류가 반환됩니다.
-- 요청이 성공하면 변경된 닉네임을 포함한 유저 정보를 반환합니다.
+- 요청이 성공하면 변경된 닉네임과 프로필 사진의 URL을 포함한 유저 정보를 반환합니다.
     - 프론트는 기존 캐싱하고 있던 유저정보를 새 정보로 교체합니다.
 
 ---
@@ -676,87 +772,6 @@
 - 이 API는 특정 앨범의 상세 정보를 조회합니다.
 - 앨범 제목과 함께, **해당 앨범에 포함된 모든 사진의 메타데이터**를 포함하여 반환합니다.
 - 사진은 위도/경도, 태그, 흔들림 여부, 중복 여부, 생성 시간 등의 정보를 담고 있습니다.
-
----
-
-## ✅ Presigned URL 발급
-
-- **Endpoint**: `/api/album/presigned-url`
-- **HTTP Method**: `POST`
-
----
-
-### 📥 Request
-
-- **Request Header**
-    - `Authorization: Bearer <access_token>` (필수)
-- **Request Body**
-    
-    ```json
-    {
-      "pictures": [
-        { "pictureName": "photo1.png", "pictureType": "image/png" },
-        { "pictureName": "photo2.jpeg", "pictureType": "image/jpeg" },
-        { "pictureName": "photo3.webp", "pictureType": "image/webp" }
-      ]
-    }
-    ```
-    
-
----
-
-### ✅ Success Response
-
-- 200 OK – Presigned URL 발급 성공 (`PRESIGNED_URL_ISSUED`)
-    
-    ```json
-    {
-      "presignedFiles": [
-        {
-          "pictureName": "photo1.png",
-          "presignedUrl": "https://bucket.s3.amazonaws.com/photo1.png?...",
-          "pictureURL": "https://bucket.s3.amazonaws.com/photo1.png"
-        },
-        {
-          "pictureName": "photo2.jpeg",
-          "presignedUrl": "https://bucket.s3.amazonaws.com/photo2.jpeg?...",
-          "pictureURL": "https://bucket.s3.amazonaws.com/photo2.jpeg"
-        },
-        {
-          "pictureName": "photo3.webp",
-          "presignedUrl": "https://bucket.s3.amazonaws.com/photo3.webp?...",
-          "pictureURL": "https://bucket.s3.amazonaws.com/photo3.webp"
-        }
-      ]
-    }
-    ```
-    
-
----
-
-### ⚠️ Error Response
-
-- 403 Forbidden – 앨범 멤버 아님
-    
-    ```json
-    {
-      "code": "NOT_ALBUM_MEMBER",
-      "message": "앨범 멤버가 아닙니다.",
-      "data": null
-    }
-    ```
-    
-
----
-
-### 🧩 설계 근거 및 시나리오
-
-- 이 API는 프론트엔드에서 S3에 직접 이미지를 업로드할 수 있도록 **Presigned URL을 발급**합니다.
-    - 클라이언트는 해당 URL로 이미지를 업로드하고, 응답으로 받은 `pictureURL`을 앨범 생성, 앨범에 사진 추가 등의 API에 활용합니다.
-    - 이 API는 앨범 생성 전, 또는 앨범에 사진을 추가하기 전에 실행되는 API입니다.
-- 요청자는 해당 앨범의 멤버여야 하며, 그렇지 않으면 403 응답이 반환됩니다.
-- 이 구조는 대용량 이미지 처리 시 백엔드 서버의 부담을 줄이고, 업로드 속도를 최적화하는 데 유리합니다.
-- Presigned URL은 이미지 업로드만을 위해 사용되어야 하므로 짧은 수명을 가집니다.(5분 / 개발 중 실험을 통해 수명 확정 예정)
 
 ---
 
@@ -1128,7 +1143,7 @@
 
 ## ✅ 초대 링크 생성
 
-- **Endpoint**: `/api/album/{albumId}/invite`
+- **Endpoint**: `/api/album/{albumId}/invite/link`
 - **HTTP Method**: `POST`
 
 ---
@@ -1182,7 +1197,7 @@
 
 ## ✅ 초대 수락
 
-- **Endpoint**: `/api/album/{albumId}/invite/join`
+- **Endpoint**: `/api/album/{albumId}/invite`
 - **HTTP Method**: `POST`
 
 ---
@@ -1252,7 +1267,7 @@
 
 ## ✅ 유저의 앨범 접근 권한 확인
 
-- **Endpoint**: `/api/album/{albumId}/auth`
+- **Endpoint**: `/api/album/{albumId}/role`
 - **HTTP Method**: `GET`
 
 ---
@@ -1580,7 +1595,7 @@
 
 ## ✅ 피드 전체 조회
 
-- **Endpoint**: `/api/feed?lastFeedId={lastFeedId}`
+- **Endpoint**: `/api/feed?cursor={lastFeedId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -1664,7 +1679,7 @@
 
 ## ✅ 팔로우한 유저의 피드 조회
 
-- **Endpoint**: `/api/feed/follow?lastFeedId={lastFeedId}`
+- **Endpoint**: `/api/feed/follow?cursor={lastFeedId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -1890,7 +1905,7 @@
 
 ## ✅ 전체 댓글 조회
 
-- **Endpoint**: `/api/feed/{feedId}/comment?lastCommentId={commentId}`
+- **Endpoint**: `/api/feed/{feedId}/comment?cursor={commentId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -2203,7 +2218,7 @@
 
 ## ✅ 알림 목록 조회
 
-- **Endpoint**: `/api/notification?lastNotificationId={lastNotificationId}`
+- **Endpoint**: `/api/notification?cursor={lastNotificationId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -2257,7 +2272,7 @@
 
 ## ✅ 알림 읽음 처리
 
-- **Endpoint**: `/api/notification/{notificationId}/read`
+- **Endpoint**: `/api/notification/{notificationId}/status`
 - **HTTP Method**: `POST`
 
 ---
