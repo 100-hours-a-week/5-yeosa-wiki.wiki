@@ -52,7 +52,7 @@
     
     사용자를 카카오 로그인 페이지로 리디렉션
     
-    ```
+    ```json
     Location: https://kauth.kakao.com/oauth/authorize?response_type=code&client_id={REST_API_KEY}&redirect_uri={REDIRECT_URI}
     ```
     
@@ -65,7 +65,7 @@
 
 - 이 API는 **온기 서비스에서 카카오 로그인 페이지로 이동시키기 위한 리디렉션용 API**입니다.
 - 클라이언트는 이 URL에 접근하면 카카오의 인증 페이지로 이동하고, 사용자는 카카오 로그인을 수행한 후 `authorization code`를 포함한 응답을 받게 됩니다.
-- 그 후 클라이언트는 `/api/auth/callback`으로 해당 코드를 넘겨 **토큰 발급 절차를 진행**합니다.
+- 그 후 클라이언트는 `/api/auth/callback`으로 백엔드 서버에 해당 코드를 넘겨 **토큰 발급 절차를 진행**합니다.
 
 ---
 
@@ -79,7 +79,7 @@
 ### 📥 Request
 
 - **Request Params**
-    - `code` (String): 카카오에서 발급한 authorization code
+    - `authorization_code` (String): 카카오에서 발급한 authorization code
 - **Request Body**
     - 없음
     
@@ -101,7 +101,7 @@
       "user": {
         "userId": 1,
         "nickname": "gray_123!",
-        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
         "cacheTtl": 300
       }
     }
@@ -119,7 +119,7 @@
       "user": {
         "userId": 1,
         "nickname": "gray_123!",
-        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
         "cacheTtl": 300
       }
     }
@@ -141,8 +141,12 @@
 
 ### 🧩 설계 근거 및 시나리오
 
-- 이 API는 카카오 로그인 후 받은 `authorization code`를 바탕으로 **온기 서비스 전용 access token과 refresh token을 발급**합니다.
-- 사용자가 이미 가입된 경우와 처음 로그인하는 경우를 구분해 `code` 필드에 상태를 명시합니다.
+- 이 API는 카카오 로그인 후 프론트로 전달한 `authorization code`를 바탕으로 **온기 서비스 전용 access token과 refresh token을 발급**합니다.
+- 전달된 인가 코드를 기반으로 `POST https://kauth.kakao.com/oauth/token` 로 kakao api 사용 목적의 access token과 refresh token을 발급받습니다.
+    - 전달받은 access token을 사용하여 `GET https://kapi.kakao.com/v2/user/me` 로 유저 정보를 요청합니다.
+    - 제공받은 id를 user 테이블의 provider_id와 비교하여 가입 여부를 확인하여 로그인 처리하고, 미가입 유저 시 회원가입 처리시킵니다.
+    - 온기 서비스를 위한 별도의 access_token과 refresh_token을 생성하여 응답 body에 포함합니다.
+- 사용자가 이미 가입된 경우와 처음 로그인하는 경우를 구분해 응답의 `code` 필드에 상태를 명시합니다.
 - 응답에는 인증 토큰과 함께 유저 정보가 포함되며, 이후 서비스 이용 시 이 토큰이 인증 수단으로 사용됩니다.
 
 ---
@@ -236,13 +240,13 @@
 - 이 API는 사용자가 서비스에서 로그아웃할 때 호출됩니다.
 - **Access Token**은 헤더로 전달되며, **Refresh Token**은 본문에 포함되어야 합니다.
 - 로그아웃 시 서버는 해당 Refresh Token을 무효화하고, 클라이언트는 보유 중인 인증 정보를 삭제하게 됩니다.
-- 토큰이 누락되었거나 유효하지 않은 경우 적절한 에러 응답이 반환됩니다.
+- 토큰이 누락되었거나 유효하지 않은 경우 해당 상황에 따른 공통 에러 응답이 반환됩니다.
 
 ---
 
 ## ✅ 유저 정보 확인
 
-- **Endpoint**: `/api/auth/me`
+- **Endpoint**: `/api/user/me`
 - **HTTP Method**: `GET`
 
 ---
@@ -267,11 +271,10 @@
       "user": {
         "userId": 1,
         "nickname": "gray_123!",
-        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
         "cacheTtl": 300
       }
     }
-    
     ```
     
 
@@ -287,7 +290,7 @@
 ## ✅ 유저 닉네임 수정
 
 - **Endpoint**: `/api/user/nickname`
-- **HTTP Method**: `POST`
+- **HTTP Method**: `PUT`
 
 ---
 
@@ -317,7 +320,7 @@
       "user": {
         "userId": 1,
         "nickname": "gray_321!",
-        "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
         "cacheTtl": 300
       }
     }
@@ -328,7 +331,7 @@
 
 ### ⚠️ Error Response
 
-- **404 Not Found** – 유효하지 않은 닉네임
+- **400 Bad Request** – 유효하지 않은 닉네임
     
     ```json
     {
@@ -344,14 +347,15 @@
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 인증된 사용자가 **닉네임을 수정하는 기능**을 제공합니다.
-- 닉네임은 유효성 검사를 거쳐야 하며, 기존 닉네임과 중복되거나 규칙에 어긋날 경우 404 오류가 반환됩니다.
+- 닉네임은 유효성 검사를 거쳐야 하며, 기존 닉네임과 중복되거나 규칙에 어긋날 경우 400 오류가 반환됩니다.
 - 요청이 성공하면 변경된 닉네임을 포함한 유저 정보를 반환합니다.
+    - 프론트는 기존 캐싱하고 있던 유저정보를 새 정보로 교체합니다.
 
 ---
 
 ## ✅ 유저 사진 일간 개수 월별 조회
 
-- **Endpoint**: `/api/user/statistics/image/{yearMonth}`
+- **Endpoint**: `/api/user/statistics/picture/?yearmonth={yearMonth}`
 - **HTTP Method**: `GET`
 
 ---
@@ -360,20 +364,34 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Path Variable**
-    - `yearMonth` (String, 필수): 조회할 연월 (예: `"2025-04"`)
+- **Request Params**
+    - `yearMonth` (optional, `yyyy-MM` 형식): 조회할 연월
+        - 미전달 시 전체 등록 사진 수만 반환
+        - 전달 시 해당 월의 사진 통계 기록 반환
 - **Request Body**: 없음
 
 ---
 
 ### ✅ Success Response
 
-- 200 OK – 유저 사진 일간 통계 조회 성공 (`USER_IMAGE_STATISTICS_SUCCESS`)
+- 200 OK – 유저 사진 총 개수 조회 성공 (`USER_PICTURE_TOTAL_STATISTICS_SUCCESS`)
     
     ```json
     {
-      "code": "USER_IMAGE_STATISTICS_SUCCESS",
-      "message": "2025년 4월 일별 업로드 수 조회 성공",
+      "code": "USER_PICTURE_TOTAL_STATISTICS_SUCCESS",
+      "message": "유저 등록 사진 수 조회 성공",
+      "data": {
+        "count": 10
+      }
+    }
+    ```
+    
+- 200 OK – 유저 사진 일간 통계 조회 성공 (`USER_PICTURE_MONTHLY_STATISTICS_SUCCESS`)
+    
+    ```json
+    {
+      "code": "USER_PICTURE_MONTHLY_STATISTICS_SUCCESS",
+      "message": "월단위 일간 사진 등록 수 조회 성공",
       "data": {
         "yearMonth": "2025-04",
         "dailyImageCount": {
@@ -394,13 +412,17 @@
 
 - 이 API는 사용자가 해당 월(`yearMonth`)에 **각 날짜별로 업로드한 사진 수를 조회**할 수 있도록 합니다.
 - 이를 통해 클라이언트는 월별 업로드 추이를 시각화하거나 캘린더 형태의 통계 UI를 제공할 수 있습니다.
-- 반환되는 데이터는 `"dailyImageCount"` 필드에 일별 사진 수가 `yyyy-MM-dd` 키 형식으로 구성됩니다.
+- `yearMonth`를 Query Parameter로 입력하며, 양식은 `yyyy-mm`입니다. 전체 등록 사진 개수를 조회하고 싶으면 입력하지 않을 수 있습니다.
+    - `yyyy-mm`의 경우
+        - `yyyy-MM-dd`와 일별 사진 수가 key-value 형식으로 구성됩니다.
+    - 입력하지 않을 경우
+        - 유저가 등록한 사진의 총 개수를 `count`를 통해 나타냅니다.
 
 ---
 
-## ✅ 유저가 올린 모든 사진 개수 조회
+## ✅ 유저가 방문한 장소 조회
 
-- **Endpoint**: `/api/user/statistics/image`
+- **Endpoint**: `/api/user/statistics/place?yearMonth={yearMonth}`
 - **HTTP Method**: `GET`
 
 ---
@@ -409,55 +431,28 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Request Params**: 없음
+- **Request Params**
+    - `yearMonth` (optional, `yyyy-MM` 형식): 조회할 연월
+        - 미전달 시 전체 방문 장소 수만 반환
+        - 전달 시 해당 월의 상세 방문 기록 반환
 - **Request Body**: 없음
 
 ---
 
 ### ✅ Success Response
 
-- 200 OK – 유저 사진 개수 조회 성공 (`USER_PICTURE_COUNT_SUCCESS`)
+- 200 OK – 유저 방문 모든 장소 숫자 성공 (`USER_ALL_PLACE_SUCCESS`)
     
     ```json
     {
-      "code": "USER_PICTURE_COUNT_SUCCESS",
-      "message": "유저 등록 사진 수 조회 성공",
+      "code": "USER_ALL_PLACE_SUCCESS",
+      "message": "유저 방문 장소 조회 성공",
       "data": {
-        "count": 10
+    	  "count": 23
       }
     }
-    
     ```
     
-
----
-
-### 🧩 설계 근거 및 시나리오
-
-- 이 API는 현재 로그인된 사용자가 지금까지 **업로드한 전체 사진 수**를 조회하기 위한 기능입니다.
-- 사진 개수는 `"data.count"` 필드에 정수로 제공되며, 클라이언트에서는 사용자 활동량, 성취도 UI 등에 활용할 수 있습니다.
-
----
-
-## ✅ 유저가 방문한 장소 조회 (월별)
-
-- **Endpoint**: `/api/user/statistics/place/{yearMonth}`
-- **HTTP Method**: `GET`
-
----
-
-### 📥 Request
-
-- **Request Header**
-    - `Authorization: Bearer <access_token>` (필수)
-- **Path Variable**
-    - `yearMonth` (String, 필수): 조회할 연월 (예: `"2025-04"`)
-- **Request Body**: 없음
-
----
-
-### ✅ Success Response
-
 - 200 OK – 유저 방문 장소 조회 성공 (`USER_PLACE_SUCCESS`)
     
     ```json
@@ -481,9 +476,11 @@
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 사용자가 특정 월에 방문했던 **행정구역 단위 장소 목록**을 조회하기 위한 기능입니다.
-- 각 장소는 시(city), 군/구(district), 읍/면/동(town) 단위로 제공되며, 사진이 업로드된 횟수(`count`)를 기반으로 사용자의 방문량을 나타냅니다.
-
----
+- `yearMonth`를 Query Parameter로 입력하며, 양식은 `yyyy-mm`입니다. 전체 방문 장소 개수를 조회하고 싶으면 입력하지 않을 수 있습니다.
+    - `yyyy-mm`의 경우
+        - 각 장소는 시(city), 군/구(district), 읍/면/동(town) 단위로 제공되며, 한달 기준으로 해당 지역에서 사진이 업로드된 횟수(`count`)를 기반으로 사용자의 방문량을 나타냅니다.
+    - 입력하지 않을 경우
+        - 유저가 방문한 도시의 총 개수를 `count`를 통해 나타냅니다.
 
 ---
 
@@ -501,7 +498,7 @@
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
 - **Request Params**
-    - `yearMonth` (String, 필수): 조회하고 싶은 연월 (예: `"2025-04"`)
+    - `yearMonth` (String): 조회하고 싶은 연월 (예: `"2025-04"`)
     - 최초 요청 시 `null`로 요청
     - 이후 요청 시 응답으로 받은 `nextYearMonth` 사용
 - **Request Body**: 없음
@@ -521,9 +518,9 @@
           {
             "albumId": 1,
             "albumName": "봄 소풍",
-            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0001.jpg",
+            "thumbnailURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0001.jpg",
             "createdAt": "2025-04-18T12:00:00",
-            "memberProfileImage": [
+            "memberProfileImageURL": [
               "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0314.jpg",
               "https://ongi.s3.ap-northeast-2.amazonaws.com/IMG-0978.jpg"
             ]
@@ -577,19 +574,31 @@
       "data": [
         {
           "pictureId": 501,
-          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
+          "pictureURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
           "latitude": 37.5441,
           "longitude": 127.0372
         },
         {
           "pictureId": 502,
-          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+          "pictureURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
           "latitude": 35.1586,
           "longitude": 129.1604
         }
       ]
     }
+    ```
     
+
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
     ```
     
 
@@ -633,7 +642,7 @@
       "picture": [
         {
           "pictureId": 501,
-          "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+          "pictureURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-2.jpg",
           "latitude": 35.1586,
           "longitude": 129.1604,
           "tag": "여행",
@@ -647,6 +656,19 @@
 }
 ```
 
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
@@ -654,6 +676,87 @@
 - 이 API는 특정 앨범의 상세 정보를 조회합니다.
 - 앨범 제목과 함께, **해당 앨범에 포함된 모든 사진의 메타데이터**를 포함하여 반환합니다.
 - 사진은 위도/경도, 태그, 흔들림 여부, 중복 여부, 생성 시간 등의 정보를 담고 있습니다.
+
+---
+
+## ✅ Presigned URL 발급
+
+- **Endpoint**: `/api/album/presigned-url`
+- **HTTP Method**: `POST`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Body**
+    
+    ```json
+    {
+      "pictures": [
+        { "pictureName": "photo1.png", "pictureType": "image/png" },
+        { "pictureName": "photo2.jpeg", "pictureType": "image/jpeg" },
+        { "pictureName": "photo3.webp", "pictureType": "image/webp" }
+      ]
+    }
+    ```
+    
+
+---
+
+### ✅ Success Response
+
+- 200 OK – Presigned URL 발급 성공 (`PRESIGNED_URL_ISSUED`)
+    
+    ```json
+    {
+      "presignedFiles": [
+        {
+          "pictureName": "photo1.png",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo1.png?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo1.png"
+        },
+        {
+          "pictureName": "photo2.jpeg",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo2.jpeg?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo2.jpeg"
+        },
+        {
+          "pictureName": "photo3.webp",
+          "presignedUrl": "https://bucket.s3.amazonaws.com/photo3.webp?...",
+          "pictureURL": "https://bucket.s3.amazonaws.com/photo3.webp"
+        }
+      ]
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 프론트엔드에서 S3에 직접 이미지를 업로드할 수 있도록 **Presigned URL을 발급**합니다.
+    - 클라이언트는 해당 URL로 이미지를 업로드하고, 응답으로 받은 `pictureURL`을 앨범 생성, 앨범에 사진 추가 등의 API에 활용합니다.
+    - 이 API는 앨범 생성 전, 또는 앨범에 사진을 추가하기 전에 실행되는 API입니다.
+- 요청자는 해당 앨범의 멤버여야 하며, 그렇지 않으면 403 응답이 반환됩니다.
+- 이 구조는 대용량 이미지 처리 시 백엔드 서버의 부담을 줄이고, 업로드 속도를 최적화하는 데 유리합니다.
+- Presigned URL은 이미지 업로드만을 위해 사용되어야 하므로 짧은 수명을 가집니다.(5분 / 개발 중 실험을 통해 수명 확정 예정)
 
 ---
 
@@ -669,30 +772,32 @@
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
 - **Request Body**
-
-```json
-{
-  "albumName": "제주도 여행",
-  "imageUrls": [
-    "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
-    "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
-  ]
-}
-```
+    
+    ```json
+    {
+      "albumName": "제주도 여행",
+      "pictureURLs": [
+        "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
+        "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
+      ]
+    }
+    ```
+    
 
 ---
 
 ### ✅ Success Response
 
 - 200 OK – 앨범 생성 성공 (`ALBUM_CREATE_SUCCESS`)
-
-```json
-{
-  "code": "ALBUM_CREATE_SUCCESS",
-  "message": "앨범이 생성되었습니다.",
-  "data": null
-}
-```
+    
+    ```json
+    {
+      "code": "ALBUM_CREATE_SUCCESS",
+      "message": "앨범이 생성되었습니다.",
+      "data": null
+    }
+    ```
+    
 
 ---
 
@@ -706,7 +811,7 @@
 
 ## ✅ 앨범에 사진 추가
 
-- **Endpoint**: `/api/album/{albumId}/image`
+- **Endpoint**: `/api/album/{albumId}/picture`
 - **HTTP Method**: `POST`
 
 ---
@@ -721,7 +826,7 @@
 
 ```json
 {
-  "imageUrls": [
+  "pictureURLs": [
     "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
     "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
   ]
@@ -742,19 +847,33 @@
 }
 ```
 
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 특정 앨범에 **이미지 URL들을 추가**하는 기능을 제공합니다.
 - 사용자는 업로드된 이미지들의 URL을 배열로 전달하며, 서버는 이를 기존 앨범에 연결된 사진 목록에 추가합니다.
+- 앨범 멤버가 아닌 사람이 사진을 추가하려고 할 때 403에러를 리턴합니다.
 
 ---
 
 ## ✅ 앨범 이름 수정
 
 - **Endpoint**: `/api/album/{albumId}`
-- **HTTP Method**: `POST`
+- **HTTP Method**: `PUT`
 
 ---
 
@@ -786,6 +905,19 @@
 }
 ```
 
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 소유자 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_OWNER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
@@ -793,13 +925,14 @@
 - 이 API는 사용자가 **기존 앨범의 이름을 수정**할 수 있도록 제공됩니다.
 - 수정 대상 앨범은 `albumId`를 통해 식별하며, 요청 본문에 새 앨범명을 전달합니다.
 - 성공 시 변경 완료 메시지만 반환됩니다.
+- 앨범 소유자가 아닌 경우 403 에러를 반환합니다.
 
 ---
 
 ## ✅ 앨범 사진 삭제
 
-- **Endpoint**: `/api/album/{albumId}/image/delete`
-- **HTTP Method**: `POST`
+- **Endpoint**: `/api/album/{albumId}/image`
+- **HTTP Method**: `DELETE`
 
 ---
 
@@ -813,7 +946,7 @@
 
 ```json
 {
-  "imageIds": [501, 502, 503]
+  "pictureIds": [501, 502, 503]
 }
 ```
 
@@ -835,15 +968,26 @@
 
 ### ⚠️ Error Response
 
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
 - **404 Not Found** – 앨범 또는 사진을 찾을 수 없음
-
-```json
-{
-  "code": "ALBUM_NOT_FOUND",
-  "message": "사진을 찾을 수 없습니다",
-  "data": null
-}
-```
+    
+    ```json
+    {
+      "code": "ALBUM_NOT_FOUND",
+      "message": "사진을 찾을 수 없습니다",
+      "data": null
+    }
+    ```
+    
 
 ---
 
@@ -851,7 +995,8 @@
 
 - 이 API는 특정 앨범 내에서 **선택된 사진들을 삭제**하는 기능을 합니다.
 - 삭제할 사진들의 ID는 배열로 전달되며, `albumId`를 통해 앨범을 식별합니다.
-- 유효하지 않은 앨범이거나, 요청한 사진이 존재하지 않는 경우 404 오류가 발생합니다.
+- 유효하지 않은 앨범이거나, 요청한 사진이 존재하지 않는 경우 404 에러를 반환합니다.
+- 앨범 구성원이 아닐 경우 403 에러를 반환합니다.
 
 ---
 
@@ -888,15 +1033,26 @@
 
 ### ⚠️ Error Response
 
+- 403 Forbidden – 앨범 소유자 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_OWNER",
+      "message": "앨범 소유자가 아닙니다.",
+      "data": null
+    }
+    ```
+    
 - **404 Not Found** – 앨범을 찾을 수 없음
-
-```json
-{
-  "code": "ALBUM_NOT_FOUND",
-  "message": "앨범을 찾을 수 없습니다",
-  "data": null
-}
-```
+    
+    ```json
+    {
+      "code": "ALBUM_NOT_FOUND",
+      "message": "앨범을 찾을 수 없습니다",
+      "data": null
+    }
+    ```
+    
 
 ---
 
@@ -904,7 +1060,8 @@
 
 - 이 API는 사용자가 특정 앨범을 **완전히 삭제**할 때 호출됩니다.
 - 앨범 ID를 통해 삭제할 앨범을 지정하며, 인증된 사용자만 삭제를 요청할 수 있습니다.
-- 요청한 앨범이 존재하지 않는 경우에는 404 응답을 반환합니다.
+- 앨범 소유자가 아닌 경우 403 에러를 반환합니다.
+- 요청한 앨범이 존재하지 않는 경우에는 404 에러를 반환합니다.
 
 ---
 
@@ -919,7 +1076,7 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Path Variable**
+- **Request Params**
     - `albumId` (Long, 필수): 대상 앨범 ID
 
 ---
@@ -936,22 +1093,36 @@
     {
       "userId": 1,
       "nickname": "gray (Owner)",
-      "profileImage": "https://ongi.s3.amazonaws.com/profiles/gray.jpg"
+      "profileImageURL": "https://ongi.s3.amazonaws.com/profiles/gray.jpg"
     },
     {
       "userId": 2,
       "nickname": "noah",
-      "profileImage": "https://ongi.s3.amazonaws.com/profiles/noah.jpg"
+      "profileImageURL": "https://ongi.s3.amazonaws.com/profiles/noah.jpg"
     }
   ]
 }
 ```
+
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
 
 ---
 
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 앨범에 초대된 모든 유저(본인 포함)를 조회합니다.
+- 앨범 유저가 아닌데 조회하려 할 경우 403에러를 반환합니다.
 
 ---
 
@@ -985,6 +1156,19 @@
 }
 ```
 
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 멤버 아님
+    
+    ```json
+    {
+      "code": "NOT_ALBUM_MEMBER",
+      "message": "앨범 멤버가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
@@ -992,6 +1176,7 @@
 - 이 API는 앨범 공동작업자 초대를 위한 **JWT 기반 링크**를 생성합니다.
 - 생성된 링크는 클립보드 복사 등으로 사용자가 다른 사람에게 전달할 수 있습니다.
 - 토큰은 유효기간과 앨범 ID를 포함하며 DB 저장 없이도 검증 가능하도록 설계됩니다.
+- 앨범 멤버만 초대 링크를 만들 수 있으며, 앨범 멤버가 아닐 경우 403에러를 반환합니다.
 
 ---
 
@@ -1033,17 +1218,39 @@
 }
 ```
 
----
+### ⚠️ Error Response
+
+- 403 Forbidden – 초대 링크 만료
+    
+    ```json
+    {
+      "code": "INVITE_LINK_EXPIRED",
+      "message": "초대 링크가 만료되었습니다.",
+      "data": null
+    }
+    ```
+    
+- 403 Forbidden – 초대 링크 인증 불가
+    
+    ```json
+    {
+      "code": "INVALID_INVITE_LINK",
+      "message": "초대 링크가 유효하지 않습니다.",
+      "data": null
+    }
+    ```
+    
 
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 초대 링크를 받은 사용자가 **앨범에 참여**할 수 있도록 합니다.
 - 토큰 내 `albumId`와 URI 내 `albumId`의 일치 여부를 검증하여 보안을 강화합니다.
 - 초대 수락 시 `UserAlbum` 테이블에 새로운 데이터가 생성되고 Normal로 권한이 기본 설정됩니다.
+- 초대 링크가 만료되거나 유효하지 않을 경우 403에러를 반환합니다.
 
 ---
 
-## ✅ 앨범 접근 권한 확인
+## ✅ 유저의 앨범 접근 권한 확인
 
 - **Endpoint**: `/api/album/{albumId}/auth`
 - **HTTP Method**: `GET`
@@ -1062,16 +1269,30 @@
 ### ✅ Success Response
 
 - 200 OK – 접근 권한 있음 (`ALBUM_AUTHORIZED`)
+    
+    ```json
+    {
+      "code": "ALBUM_AUTHORIZED",
+      "message": "앨범 접근 권한 있음",
+      "data": {
+        "role": "OWNER"  // 또는 MEMBER
+      }
+    }
+    ```
+    
 
-```json
-{
-  "code": "ALBUM_AUTHORIZED",
-  "message": "앨범 접근 권한 있음",
-  "data": {
-    "role": "OWNER"  
-  }
-}
-```
+### ⚠️ Error Response
+
+- 403 Forbidden – 앨범 접근 권한 없음
+    
+    ```json
+    {
+      "code": "INVALID_ALBUM_ACCESS",
+      "message": "앨범 접근 권한이 없습니다.",
+      "data": null
+    }
+    ```
+    
 
 ---
 
@@ -1194,8 +1415,6 @@
 
 ---
 
----
-
 # 피드 관련
 
 ## ✅ 피드 등록
@@ -1239,6 +1458,16 @@
 
 ### ⚠️ Error Response
 
+- **400 Bad Request** – 사진이 존재하나 같은 앨범에 존재하지 않음
+    
+    ```json
+    {
+      "code": "PICTURE_NOT_IN_SAME_ALBUM",
+      "message": "요청한 사진이 같은 앨범에 존재하지 않습니다.",
+      "data": null
+    }
+    ```
+    
 - **404 Not Found** – 사진이 존재하지 않음
     
     ```json
@@ -1256,7 +1485,7 @@
 
 - 이 API는 사용자가 **앨범 내 사진을 선택해 피드를 생성**하는 기능을 제공합니다.
 - 본문에는 피드 내용과 함께 어떤 앨범을 기준으로 생성할 것인지(`albumId`), 어떤 사진들이 포함될 것인지(`pictureIds`)를 명시합니다.
-- 피드 등록 시 선택한 사진이 실제 앨범에 포함되어 있어야 하며, 없는 사진이 포함될 경우 404 응답을 반환합니다.
+- 피드 등록 시 선택한 사진이 실제 앨범에 포함되어 있어야 하며, 없는 사진이 포함될 경우 404 응답을 반환하고, 사진 리소스가 존재하나 같은 앨범에 포함되어있지 않으면 400 응답을 반환합니다.
 
 ---
 
@@ -1293,12 +1522,12 @@
         "writer": {
           "userId": 1,
           "nickname": "aaron",
-          "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/user1.jpg"
+          "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/user1.jpg"
         },
         "pictures": [
           {
             "pictureId": 501,
-            "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
+            "pictureURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-501.jpg",
             "tag": "바다",
             "latitude": 33.4567,
             "longitude": 126.5678,
@@ -1310,7 +1539,7 @@
           },
           {
             "pictureId": 502,
-            "imageUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
+            "pictureURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/pic-502.jpg",
             "tag": "쇼핑",
             "latitude": null,
             "longitude": null,
@@ -1336,7 +1565,6 @@
       "message": "존재하지 않는 피드입니다.",
       "data": null
     }
-    
     ```
     
 
@@ -1361,8 +1589,9 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Query Parameter**
-    - `lastFeedId` (Long): 마지막으로 받아온 피드 ID (0이면 최신 피드부터)
+- **Requset Params**
+    - `lastFeedId` (Long): 마지막으로 받은 피드 ID
+        - null이라면 최신 피드부터 조회 시작
 - **Request Body**: 없음
 
 ---
@@ -1379,24 +1608,24 @@
         "feeds": [
           {
             "feedId": 101,
-            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
+            "thumbnailURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
             "createdAt": "2025-04-17T14:00:00",
             "likeCount": 12,
             "isLiked": true,
             "writer": {
               "nickname": "gray",
-              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
+              "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
             }
           },
           {
             "feedId": 100,
-            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
+            "thumbnailURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
             "createdAt": "2025-04-17T13:20:00",
             "likeCount": 5,
             "isLiked": false,
             "writer": {
               "nickname": "noah",
-              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
+              "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
             }
           }
         ],
@@ -1426,17 +1655,16 @@
 
 ### 🧩 설계 근거 및 시나리오
 
-이 API는 무한 스크롤 방식으로 피드 목록을 조회하기 위한 기능을 제공합니다.
-
-클라이언트는 `lastFeedId`를 기준으로 더 이전 피드를 요청하며, 응답에는 다음 페이지 여부(`hasNext`)와 함께 마지막 피드 ID가 함께 제공됩니다.
-
-각 피드는 썸네일, 작성자 정보, 좋아요 수 및 로그인 사용자의 좋아요 여부(`isLiked`) 정보를 포함합니다.
+- 이 API는 무한 스크롤 방식으로 피드 목록을 조회하기 위한 기능을 제공합니다.
+- 클라이언트는 `lastFeedId`를 기준으로 더 이전 피드를 요청하며, 응답에는 다음 페이지 여부(`hasNext`)와 함께 마지막 피드 ID가 함께 제공됩니다.
+- 각 피드는 썸네일, 작성자 정보, 좋아요 수 및 로그인 사용자의 좋아요 여부(`isLiked`) 정보를 포함합니다.
+- 피드 로딩 사이즈 단위는 10입니다.
 
 ---
 
 ## ✅ 팔로우한 유저의 피드 조회
 
-- **Endpoint**: `/api/feed?lastFeedId={lastFeedId}`
+- **Endpoint**: `/api/feed/follow?lastFeedId={lastFeedId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -1445,9 +1673,9 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Query Parameter**
+- **Requset Params**
     - `lastFeedId` (Long): 마지막으로 받은 피드 ID
-        - `0`이면 가장 최신 피드부터 조회 시작
+        - null이라면 최신 피드부터 조회 시작
 - **Request Body**: 없음
 
 ---
@@ -1464,24 +1692,24 @@
         "feeds": [
           {
             "feedId": 101,
-            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
+            "thumbnailURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-101.jpg",
             "createdAt": "2025-04-17T14:00:00",
             "likeCount": 12,
             "isLiked": true,
             "writer": {
               "nickname": "gray",
-              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
+              "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/gray.jpg"
             }
           },
           {
             "feedId": 100,
-            "thumbnailUrl": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
+            "thumbnailURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/thumbnail-100.jpg",
             "createdAt": "2025-04-17T13:20:00",
             "likeCount": 5,
             "isLiked": false,
             "writer": {
               "nickname": "noah",
-              "profileImage": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
+              "profileImageURL": "https://ongi.s3.ap-northeast-2.amazonaws.com/profiles/yeon.jpg"
             }
           }
         ],
@@ -1581,6 +1809,16 @@
     }
     ```
     
+- **400 Bad Request** – 사진이 존재하나 같은 앨범에 존재하지 않음
+    
+    ```json
+    {
+      "code": "PICTURE_NOT_IN_SAME_ALBUM",
+      "message": "요청한 사진이 같은 앨범에 존재하지 않습니다.",
+      "data": null
+    }
+    ```
+    
 
 ---
 
@@ -1652,7 +1890,7 @@
 
 ## ✅ 전체 댓글 조회
 
-- **Endpoint**: `/api/feed/{feedId}/comment`
+- **Endpoint**: `/api/feed/{feedId}/comment?lastCommentId={commentId}`
 - **HTTP Method**: `GET`
 
 ---
@@ -1661,11 +1899,10 @@
 
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
-- **Path Variable**
+- **Request Params**
     - `feedId` (Long, 필수): 댓글을 조회할 피드 ID
-- **Query Parameter**
-    - `page` (Integer, optional): 기본값 0
-    - `size` (Integer, optional): 기본값 10
+    - `commentId` (Long): 마지막으로 받은 댓글 ID
+        - `null`이면 가장 최신 댓글부터 조회 시작
 - **Request Body**: 없음
 
 ---
@@ -1684,16 +1921,18 @@
             "commentId": 1001,
             "userId": 501,
             "nickname": "gray",
-            "profileImageUrl": "https://.../gray.jpg",
+            "profileImageURL": "https://.../gray.jpg",
             "content": "진짜 멋져요!",
             "createdAt": "2025-04-19T15:50:00",
-            "isAuthor": true}
+            "isAuthor": true},
+          {
+            "commentId": 1000,
+            ...
+          }
         ],
-        "page": 0,
-        "size": 10,
-        "totalElements": 23,
-        "totalPages": 3,
-        "last": false}
+        "hasNext": true,
+        "lastFeedId": 100
+        }
     }
     ```
     
@@ -1743,7 +1982,7 @@
 
 ### ✅ Success Response
 
-- 200 OK – 댓글 단건 조회 성공 (`COMMENT_DETAIL_SUCCESS`)
+- 200 OK – 특정 댓글 조회 성공 (`COMMENT_DETAIL_SUCCESS`)
     
     ```json
     {
@@ -1754,10 +1993,11 @@
           "commentId": 1001,
           "userId": 501,
           "nickname": "gray",
-          "profileImageUrl": "https://.../gray.jpg",
+          "profileImageURL": "https://.../gray.jpg",
           "content": "진짜 멋져요!",
           "createdAt": "2025-04-19T15:50:00",
-          "isAuthor": true}
+          "isAuthor": true
+          }
       }
     }
     ```
@@ -1871,6 +2111,29 @@
     ```
     
 
+### ⚠️ Error Response
+
+- **403 Forbidden** – 댓글 작성자가 아님
+    
+    ```json
+    {
+      "code": "NOT_COMMENT_AUTHOR",
+      "message": "댓글 작성자가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+- **404 Not Found** – 댓글이 존재하지 않음
+    
+    ```json
+    {
+      "code": "COMMENT_LIST_NOT_FOUND",
+      "message": "댓글 목록을 조회할 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
@@ -1911,6 +2174,19 @@
     ```
     
 
+### ⚠️ Error Response
+
+- **403 Forbidden** – 댓글 작성자가 아님
+    
+    ```json
+    {
+      "code": "NOT_COMMENT_AUTHOR",
+      "message": "댓글 작성자가 아닙니다.",
+      "data": null
+    }
+    ```
+    
+
 ---
 
 ### 🧩 설계 근거 및 시나리오
@@ -1937,7 +2213,8 @@
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
 - **Query Parameter**
-    - `lastNotificationId` (Long, optional): 마지막으로 조회한 알림 ID. 무한스크롤 형태로 다음 알림 페이지를 요청할 때 사용
+    - `lastNotificationId` (Long): 마지막으로 받은 알림 ID
+        - `null`이면 가장 최신 알림부터 조회 시작
 
 ---
 
@@ -1980,7 +2257,7 @@
 
 ## ✅ 알림 읽음 처리
 
-- **Endpoint**: `/api/notification/{notification}/read`
+- **Endpoint**: `/api/notification/{notificationId}/read`
 - **HTTP Method**: `POST`
 
 ---
@@ -1990,7 +2267,7 @@
 - **Request Header**
     - `Authorization: Bearer <access_token>` (필수)
 - **Path Variable**
-    - `notification` (Long, 필수): 읽음 처리할 알림 ID
+    - `notificationId` (Long, 필수): 읽음 처리할 알림 ID
 
 ---
 
