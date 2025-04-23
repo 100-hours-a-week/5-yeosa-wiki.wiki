@@ -374,7 +374,6 @@ Zustand v5.0.3은 React 19과의 호환성을 지원하지만, 의존성 충돌�
 **In TanStackQuery v5.74.5**
 
 타 마이너 업데이트 버전보다 최소 10배 이상 다운로드 수가 많음
-![[스크린샷 2025-04-22 오후 2.06.18.png|500]]
 출처 : [npm](https://www.npmjs.com/package/@tanstack/react-query/v/5.56.2)
 
 - 객체 기반 Query Key
