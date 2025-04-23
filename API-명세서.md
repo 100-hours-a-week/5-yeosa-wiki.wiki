@@ -2212,9 +2212,145 @@
 
 ---
 
+# *팔로우 관련*
+
+## ✅ 팔로우
+
+- **Endpoint**: `/api/follow/{userId}`
+- **HTTP Method**: `POST`
+
 ---
 
-# 알림 관련
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Request Params**
+    - `userId` (Long, 필수): 팔로우할 대상 유저 ID
+
+---
+
+### ✅ Success Response
+
+- 201 Created – 팔로우 성공 (`FOLLOW_SUCCESS`)
+    
+    ```json
+    json
+    복사편집
+    {
+      "code": "FOLLOW_SUCCESS",
+      "message": "팔로우가 완료되었습니다.",
+      "data": {
+        "followerId": 1001,
+        "followingId": 2002,
+        "createdAt": "2025-04-24T02:30:12"
+      }
+    }
+    
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- 400 Bad Request – 이미 팔로우한 경우
+    
+    ```json
+    {
+      "code": "FOLLOW_ALREADY_EXISTS",
+      "message": "이미 팔로우한 유저입니다.",
+      "data": null
+    }
+    ```
+    
+- 404 Not Found – 대상 유저 없음
+    
+    ```json
+    {
+      "code": "FOLLOW_TARGET_NOT_FOUND",
+      "message": "해당 유저를 찾을 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 로그인한 사용자가 **다른 유저를 팔로우**할 때 사용됩니다.
+- 요청자는 `access token`을 통해 인증되며, 대상 유저 ID는 `Path Variable`로 전달됩니다.
+- 중복 팔로우는 허용하지 않으며, 이미 팔로우한 유저에게 요청하면 `400` 오류를 반환합니다.
+- 팔로우 요청이 성공하면 팔로우 관계가 저장되고, 생성 시각을 함께 응답합니다.
+
+---
+
+## ✅ 언팔로우
+
+- **Endpoint**: `/api/follow/{userId}`
+- **HTTP Method**: `DELETE`
+
+---
+
+### 📥 Request
+
+- **Request Header**
+    - `Authorization: Bearer <access_token>` (필수)
+- **Path Variable**
+    - `userId` (Long, 필수): 언팔로우할 대상 유저 ID
+
+---
+
+### ✅ Success Response
+
+- 200 OK – 언팔로우 성공 (`UNFOLLOW_SUCCESS`)
+    
+    ```json
+    {
+      "code": "UNFOLLOW_SUCCESS",
+      "message": "팔로우가 완료되었습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### ⚠️ Error Response
+
+- 400 Bad Request – 이미 언팔로우 상태
+    
+    ```json
+    {
+      "code": "ALREADY_UNFOLLOW",
+      "message": "이미 언팔로우 되어있습니다",
+      "data": null
+    }
+    ```
+    
+- 404 Not Found – 대상 유저 없음
+    
+    ```json
+    {
+      "code": "FOLLOW_TARGET_NOT_FOUND",
+      "message": "해당 유저를 찾을 수 없습니다.",
+      "data": null
+    }
+    ```
+    
+
+---
+
+### 🧩 설계 근거 및 시나리오
+
+- 이 API는 로그인한 사용자가 기존에 팔로우하고 있던 유저를 **언팔로우**할 때 사용됩니다.
+- 이미 언팔로우 상태인 경우 400 에러를 반환하여 중복 제거를 방지합니다.
+- 삭제 성공 시 클라이언트는 팔로우 버튼을 다시 활성화할 수 있도록 처리합니다.
+
+---
+
+# *알림 관련*
 
 ## ✅ 알림 목록 조회
 
@@ -2304,4 +2440,4 @@
 ### 🧩 설계 근거 및 시나리오
 
 - 이 API는 사용자가 받은 특정 알림을 **읽음 처리**하기 위한 기능입니다.
-- 읽음 처리된 알림은 UI 상에서 읽은 표시(예: bold 제거, 뱃지 감소 등)로 반영할 수 있으며, 서버에서도 상태 관리가 가능합니다.
+- 읽음 처리된 알림은 UI 상에서 읽은 표시로 반영할 수 있으며, 서버에서도 상태 관리가 가능합니다.
