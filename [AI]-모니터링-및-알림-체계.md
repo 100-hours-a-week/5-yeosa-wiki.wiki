@@ -4,8 +4,8 @@
 | --- | --- |
 | **Prometheus** | FastAPI, Redis, GPU 서버의 exporter로부터 메트릭 수집 |
 | **Grafana** | 성능 대시보드 |
-| **Alertmanager** | 알림 조건 기반 Slack 전송 |
-| **Slack** | 장애 발생 시 실시간 경보 수신 채널 |
+| **Alertmanager** | 알림 조건 기반 Discord 전송 |
+| **Discord** | 장애 발생 시 실시간 경보 수신 채널 |
 
 ## 모니터링 대상 구성요소
 
@@ -73,7 +73,7 @@
 ### 대시보드 #3: 장애/이상 탐지
 
 - 5xx 오류 급증 알림
-- Redis 대기 큐 100건 이상 → Slack 경고
+- Redis 대기 큐 100건 이상 → Discord 경고
 - GPU 메모리 사용률 > 80% 시 경고
 - FastAPI 평균 응답 시간 > 1.5초
 
