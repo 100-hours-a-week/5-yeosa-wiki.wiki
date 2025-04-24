@@ -91,5 +91,9 @@ resource "google_compute_autoscaler" "fastapi_autoscaler" {
 ## 주요 검토 사안
 
 [로드밸런서 도입 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EB%8F%84%EC%9E%85-%EA%B2%80%ED%86%A0)
-[NAT 병목과 메시지큐, Connection Pool]()
-[Redis 구성 방안]()
+
+[여러 인스턴스에서 Gemini API 요청이 동시에 나가면, NAT 게이트웨이에서 병목이 발생하지 않을까?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%97%AC%EB%9F%AC-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4%EC%97%90%EC%84%9C-Gemini-API-%EC%9A%94%EC%B2%AD%EC%9D%B4-%EB%8F%99%EC%8B%9C%EC%97%90-%EB%82%98%EA%B0%80%EB%A9%B4,-NAT-%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%EC%97%90%EC%84%9C-%EB%B3%91%EB%AA%A9%EC%9D%B4-%EB%B0%9C%EC%83%9D%ED%95%98%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C%3F)
+
+[여러 인스턴스에서 동시에 GPU 스타일 변환 요청이 발생하면, GPU 서버에 과도한 부하가 집중되어 병목이 생기지 않을까?]()
+
+[FastAPI 서버가 사용하는 임베딩 캐시와 GPU 요청 메시지 큐를 Backend Redis에 함께 올려도 될까?]()
