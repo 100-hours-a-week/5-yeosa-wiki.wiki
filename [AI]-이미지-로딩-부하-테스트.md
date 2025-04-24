@@ -270,9 +270,6 @@ export default function () {
 ---
 # 네번째 테스트 - 요청 병렬 처리
 
-진행 상태: 완료
-상위 작업: 간이 부하 테스트 또는 시뮬레이션 결과 (https://www.notion.so/1dd54217ba3f80c4ba2dc9169857f4c9?pvs=21)
-
 ## 테스트 세팅 변경 사항
 
 - def → async def : 요청 병렬 처리
