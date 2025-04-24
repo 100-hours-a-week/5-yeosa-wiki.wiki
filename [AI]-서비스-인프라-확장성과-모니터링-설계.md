@@ -48,7 +48,7 @@
 
 - [간이 부하테스트 결과]()
 
-- [이 설계가 팀 서비스의 향후 성장과 안정적 운영에 어떻게 기여하는가?]()
+- [이 설계가 팀 서비스의 향후 성장과 안정적 운영에 어떻게 기여하는가?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%9D%B4-%EC%84%A4%EA%B3%84%EA%B0%80-%ED%8C%80-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%ED%96%A5%ED%9B%84-%EC%84%B1%EC%9E%A5%EA%B3%BC-%EC%95%88%EC%A0%95%EC%A0%81-%EC%9A%B4%EC%98%81%EC%97%90-%EC%96%B4%EB%96%BB%EA%B2%8C-%EA%B8%B0%EC%97%AC%ED%95%98%EB%8A%94%EA%B0%80%3F)
 
 
 ## 주요 검토 사안
