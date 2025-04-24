@@ -220,8 +220,7 @@ docker-compose logs -f ai-server
 
 <온기>는 비용절감을 위해 GCP 크레딧을 최대한 활용하는 방안으로 GCP내에서 서비스 설계를 진행하였습니다.
 
-![5-ys-Architecture-3티어GCP drawio (1)](https://github.com/user-attachments/assets/16d7341c-2cec-4acc-8234-a0dd0692eff3)
-
+![5-ys-Architecture-내보내기 drawio](https://github.com/user-attachments/assets/c3325a7a-233f-44d0-9bae-f8b613659497)
 
 | **구성 요소** | **설명** |
 | --- | --- |
