@@ -32,15 +32,6 @@
     - `node_exporter`, `redis_exporter`
     - `prometheus`, `grafana`, `alertmanager`
 
-
-## 주요 내용
-
-- [오토스케일링 구성 및 정책](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81-%EA%B5%AC%EC%84%B1)
-
-- [모니터링 및 알림 체계]()
-
-
-
 ## 네트워크 구조 및 라우팅
 
 | 구성 요소 | 설명 |
@@ -48,6 +39,13 @@
 | **Nginx** | L7 reverse proxy, 클라이언트 요청을 FastAPI로 포워딩 |
 | **GCS** | 이미지 업로드/조회 사용 |
 | **Internal IP 통신** | GCP VPC 내부 통신으로 보안 + 비용 최적화 |
+
+## 추가 내용
+
+- [오토스케일링 구성 및 정책](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81-%EA%B5%AC%EC%84%B1)
+
+- [모니터링 및 알림 체계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%B0%8F-%EC%95%8C%EB%A6%BC-%EC%B2%B4%EA%B3%84)
+
 
 ## 주요 검토 사안
 
