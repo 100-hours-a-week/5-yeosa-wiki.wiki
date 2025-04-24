@@ -33,7 +33,7 @@ resource "google_compute_autoscaler" "fastapi_autoscaler" {
 
 기본 인스턴스는 1대이지만 트래픽이 증가할 경우, AutoScale을 통해 최대 3대로 늘릴 것이기 때문에 확장을 대비해 설계
 
-### Nginx를 고려한 사항
+### Nginx를 도입 검토
 
 Nginx는 L7 계층의 비동기 이벤트 기반 로드밸서로 사용하여 다수의 연결을 효율적으로 관리할 수 있다.
 
