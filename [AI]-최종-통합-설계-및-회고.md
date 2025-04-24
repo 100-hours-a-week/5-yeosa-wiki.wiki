@@ -26,5 +26,5 @@
 - [개선 아이디어 및 확장 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EA%B0%9C%EC%84%A0-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EB%B0%8F-%ED%99%95%EC%9E%A5-%EA%B3%84%ED%9A%8D)
 
 # 회고
-- [설계 단계별 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%8B%A8%EA%B3%84%EB%B3%84-%EC%84%A4%EA%B3%84-%ED%9A%8C%EA%B3%A0)
+- [설계 단계별 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84%EB%B3%84-%ED%9A%8C%EA%B3%A0)
 - [전체 프로젝트 설계 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%A0%84%EC%B2%B4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EA%B3%84-%ED%9A%8C%EA%B3%A0)
