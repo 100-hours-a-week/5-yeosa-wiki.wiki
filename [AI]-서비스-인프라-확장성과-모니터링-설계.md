@@ -46,6 +46,10 @@
 
 - [모니터링 및 알림 체계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%B0%8F-%EC%95%8C%EB%A6%BC-%EC%B2%B4%EA%B3%84)
 
+- [간이 부하테스트 결과]()
+
+- [이 설계가 팀 서비스의 향후 성장과 안정적 운영에 어떻게 기여하는가?]()
+
 
 ## 주요 검토 사안
 
