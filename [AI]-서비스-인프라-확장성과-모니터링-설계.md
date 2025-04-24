@@ -77,7 +77,8 @@ resource "google_compute_autoscaler" "fastapi_autoscaler" {
 | **Grafana** | 성능 대시보드 |
 | **Alertmanager** | 알림 조건 기반 Slack 전송 |
 | **Slack** | 장애 발생 시 실시간 경보 수신 채널 |
-###[모니터링 대상 지표 목록과 수집/시각화 방법]()
+
+[모니터링 대상 지표 목록과 수집/시각화 방법]()
 
 ## 네트워크 구조 및 라우팅
 
@@ -89,6 +90,6 @@ resource "google_compute_autoscaler" "fastapi_autoscaler" {
 
 ## 주요 검토 사안
 
-[로드밸런서 도입 검토]()
+[로드밸런서 도입 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C-%EB%8F%84%EC%9E%85-%EA%B2%80%ED%86%A0)
 [NAT 병목과 메시지큐, Connection Pool]()
 [Redis 구성 방안]()
