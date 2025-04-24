@@ -1,6 +1,46 @@
 ## 아키텍처
 ![ai_clowd_architecture](https://github.com/user-attachments/assets/8b7a4ac1-7125-440a-bd34-da58fcd0a84f)
 
+## 사용한 인프라 기술 및 컴퓨팅 자원
+
+### ☁️ 클라우드 플랫폼: Google Cloud Platform (GCP)
+
+| 항목 | 설명 |
+| --- | --- |
+| **VPC** | GCP 내부 프라이빗 네트워크, 모든 인스턴스는 내부 IP로 통신 |
+| **Managed Instance Group** | FastAPI 서버 자동 확장을 위한 VM 그룹 |
+| **Compute Engine** | 각 서비스(FastAPI, Redis, Nginx, Monitoring 등) 실행 |
+| **GPU Compute Engine** | Stable Diffusion 전용 T4 인스턴스 구성 |
+| **Cloud Storage (GCS)** | 이미지 저장소 |
+
+### VM 사양 및 컨테이너 구성
+
+| 컴포넌트 | 사양 | 설명 |
+| --- | --- | --- |
+| **FastAPI 서버 (MIG)** | `n2d-standard-4` (4 vCPU, 16 GB RAM) | 메인 서버, Redis 포함 |
+| **Stable Diffusion 서버** | `2 vCPU, 4 GB RAM, 1 x T4 GPU (≥ 4GB VRAM), 50GB SSD` | 이미지 스타일 변환 전용 |
+| **Nginx 서버** | `e2-standard-2` (2 vCPU, 8 GB RAM) | 클라이언트 요청을 FastAPI로 리버스 프록시 |
+| **Monitoring 서버** | `e2-micro` (1 vCPU, 1 GB) | Prometheus + Grafana + AlertManager 실행 |
+
+### 컨테이너 환경: Docker 기반
+
+- 모든 서비스는 Docker 컨테이너로 배포
+- 주요 구성:
+    - `fastapi`
+    - `redis`
+    - `stable-diffusion-webui`
+    - `node_exporter`, `redis_exporter`
+    - `prometheus`, `grafana`, `alertmanager`
+
+## 오토스케일링 구성
+
+| 항목 | 값 |
+| --- | --- |
+| 구성 | Managed Instance Group (MIG) |
+| 기준 | CPU 사용률 > 65% (5분 이상) |
+| 인스턴스 수 | 최소 1, 최대 3 |
+| 배포 | Terraform을 통해 정의된 Instance Template을 기반으로 배포 |
+
 ## 오토스케일링 정책
 
 다음 조건을 만족하면 인스턴스 3대까지 자동 확장(기본 1대):
@@ -29,33 +69,26 @@ resource "google_compute_autoscaler" "fastapi_autoscaler" {
 }
 ```
 
-## 로드밸런서를 도입한 이유
+## 모니터링 및 알림 체계
 
-기본 인스턴스는 1대이지만 트래픽이 증가할 경우, AutoScale을 통해 최대 3대로 늘릴 것이기 때문에 확장을 대비해 설계
+| 구성 요소 | 설명 |
+| --- | --- |
+| **Prometheus** | FastAPI, Redis, GPU 서버의 exporter로부터 메트릭 수집 |
+| **Grafana** | 성능 대시보드 |
+| **Alertmanager** | 알림 조건 기반 Slack 전송 |
+| **Slack** | 장애 발생 시 실시간 경보 수신 채널 |
+###[모니터링 대상 지표 목록과 수집/시각화 방법]()
 
-### Nginx를 도입 검토
+## 네트워크 구조 및 라우팅
 
-Nginx는 L7 계층의 비동기 이벤트 기반 로드밸서로 사용하여 다수의 연결을 효율적으로 관리할 수 있다.
+| 구성 요소 | 설명 |
+| --- | --- |
+| **Nginx** | L7 reverse proxy, 클라이언트 요청을 FastAPI로 포워딩 |
+| **GCS** | 이미지 업로드/조회 사용 |
+| **Internal IP 통신** | GCP VPC 내부 통신으로 보안 + 비용 최적화 |
 
-Nginx는 `epoll` 기반의 비동기 처리 구조로 FastAPI와 잘 맞고, 경량화된 운영이 가능하며, 컨테이너/클라우드 환경에 적합하다는 장점이 있다.
+## 주요 검토 사안
 
-하지만 Nginx는 **직접 VM 또는 컨테이너에 배포해야 하며**, 이로 인해 다음과 같은 단점이 존재한다:
-
-- 별도 인스턴스나 컨테이너로 **자체 운영/모니터링 필요**
-- **확장성 확보가 제한적** (특히 AI 서버 오토스케일링 환경에서는 스케일된 대상과 분리된 상태 유지 필요)
-- 인프라 구성의 **복잡도 증가**
-
-### 클라우드 Load Balancer를 사용한 이유
-
-이에 따라 GCP의 **HTTP(S) Load Balancer**를 도입했다. 이 서비스는 다음과 같은 이유로 더 적합하다:
-
-- **Fully-managed**: 별도의 VM이나 애플리케이션 없이 Google Cloud가 로드밸런싱, 헬스체크, 트래픽 분산을 자동으로 관리
-- **Cloud-native 통합**: GCE, GKE, Cloud Run 등과 연동이 원활하고 IAM, VPC, 로그, 모니터링과도 쉽게 통합
-- **오토스케일링 그룹과의 연동**: AI 서버와 같은 오토스케일 인스턴스 그룹을 backend service로 바로 연결 가능
-- **고정 IP, SSL 종료, URL 매핑 지원**: 운영 편의성과 보안 측면에서도 장점
-
-> 즉, Nginx는 효율적인 소프트웨어 로드밸런서였지만,
-> 
-> 
-> GCP Load Balancer는 클라우드 인프라 전반과 통합되는 “서비스형 로드밸런서”로서, **AI 오토스케일링 환경에 더 최적화된 선택이**다.
->
+[로드밸런서 도입 검토]()
+[NAT 병목과 메시지큐, Connection Pool]()
+[Redis 구성 방안]()
