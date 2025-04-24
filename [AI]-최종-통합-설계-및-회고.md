@@ -37,11 +37,11 @@
 
 ```python
 사용자 → Backend → GCS 저장
-				↓
+     ↓
 이미지 URL 목록 전달
-				↓
+     ↓
 Load Balancer → 트래픽 분산 라우팅
-				↓
+     ↓
 FastAPI → 처리 시작
 ```
 
@@ -65,13 +65,13 @@ FastAPI → 처리 시작
 
 ```python
 [각 이미지 URL] 
-				↓
+     ↓
 Redis → 캐시에서 임베딩 존재 여부 확인
-				↓ (존재할 경우)
+     ↓ (존재할 경우)
 FastAPI → 캐시된 임베딩 재사용
-		    ↓ (존재하지 않을 경우)
+     ↓ (존재하지 않을 경우)
 FastAPI → 이미지 로드 → CLIP 모델로 임베딩 생성
-		    ↓
+     ↓
 FastAPI → Redis에 임베딩 캐싱
 ```
 
@@ -153,15 +153,15 @@ FastAPI → Backend에결과 전달
 
 ```
 Backend → 선택된 이미지 url + 스타일 요청
-				↓
+     ↓
 FastAPI → Gemini API 호출 (via Cloud NAT)
-				↓
+     ↓
 Gemini → 스타일용 프롬프트 응답
-				↓
+     ↓
 FastAPI → Redis GPU 스타일 큐 등록
-				↓
+     ↓
 GPU 서버 → 스타일 변환 수행
-				↓
+     ↓
 FastAPI → 결과 GCS 저장 → 결과 URL 반환
 ```
 
