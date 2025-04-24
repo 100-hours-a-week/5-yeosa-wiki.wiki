@@ -32,53 +32,14 @@
     - `node_exporter`, `redis_exporter`
     - `prometheus`, `grafana`, `alertmanager`
 
-## 오토스케일링 구성
 
-| 항목 | 값 |
-| --- | --- |
-| 구성 | Managed Instance Group (MIG) |
-| 기준 | CPU 사용률 > 65% (5분 이상) |
-| 인스턴스 수 | 최소 1, 최대 3 |
-| 배포 | Terraform을 통해 정의된 Instance Template을 기반으로 배포 |
+## 주요 내용
 
-## 오토스케일링 정책
+- [오토스케일링 구성 및 정책](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81-%EA%B5%AC%EC%84%B1)
 
-다음 조건을 만족하면 인스턴스 3대까지 자동 확장(기본 1대):
+- [모니터링 및 알림 체계]()
 
-| 조건 | 기준값 | 설명 |
-| --- | --- | --- |
-|  CPU 사용률 | 평균 65% 이상 (5분 지속) | API 요청 처리량 증가 시 CPU 사용량 증가 대응 |
 
-### Terraform 오토스케일링 예시
-
-```hcl
-resource "google_compute_autoscaler" "fastapi_autoscaler" {
-  name   = "fastapi-autoscaler"
-  region = "asia-northeast3"
-  target = google_compute_region_instance_group_manager.fastapi_mig.id
-
-  autoscaling_policy {
-    min_replicas    = 1
-    max_replicas    = 3
-    cooldown_period = 60
-
-    # CPU 사용률 65% 초과
-    cpu_utilization {
-      target = 0.65
-    }
-}
-```
-
-## 모니터링 및 알림 체계
-
-| 구성 요소 | 설명 |
-| --- | --- |
-| **Prometheus** | FastAPI, Redis, GPU 서버의 exporter로부터 메트릭 수집 |
-| **Grafana** | 성능 대시보드 |
-| **Alertmanager** | 알림 조건 기반 Slack 전송 |
-| **Slack** | 장애 발생 시 실시간 경보 수신 채널 |
-
-[모니터링 대상 지표 목록과 수집/시각화 방법](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8C%80%EC%83%81-%EC%A7%80%ED%91%9C-%EB%AA%A9%EB%A1%9D%EA%B3%BC-%EC%88%98%EC%A7%91-%EC%8B%9C%EA%B0%81%ED%99%94-%EB%B0%A9%EB%B2%95)
 
 ## 네트워크 구조 및 라우팅
 
