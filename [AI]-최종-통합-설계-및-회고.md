@@ -14,7 +14,7 @@
 - Redis 기반 메시지 큐 및 중앙 캐시
 - Prometheus-Grafana 기반 모니터링
 
-- [컴포넌트별 도입 이유와 효과](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EB%B3%84-%EB%8F%84%EC%9E%85-%EC%9D%B4%EC%9C%A0%EC%99%80-%ED%9A%A8%EA%B3%BC)
+#### [컴포넌트별 도입 이유와 효과](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EB%B3%84-%EB%8F%84%EC%9E%85-%EC%9D%B4%EC%9C%A0%EC%99%80-%ED%9A%A8%EA%B3%BC)
 ---
 
 # 서비스 구성요소 간 연동 흐름
