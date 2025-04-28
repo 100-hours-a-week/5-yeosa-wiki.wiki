@@ -34,6 +34,13 @@
 
 ## 1. Docker 도입 결정 및 범위
 
+- **서비스의 안정성 및 신속한 대응력**
+    - 서비스가 안정화되어 유저가 늘어나게 될 경우, 기존의 단일 인스턴스에서는 새 인스턴스를 추가하게 되고, 추가할 때마다 환경 설정을 처음부터 다시 수작업으로 진행해야한다.
+    
+    → Docker 도입 시, 표준화된 이미지를 기반으로 빠르게 새로운 서버를 준비할 수 있어 트래픽이 몰리는 시점에 즉각적으로 서버 증설이 가능
+    
+    → 장애 발생 시에도 동일 이미지를 이용해 다른 컨테이너로 빠르게 복구할 수 있어 **장애 복구 시간(MTTR: Mean To Recovery)** 을 최소화할 수 있다. 
+    
 - **환경 일관성**: 개발/운영 환경 차이로 인한 오류 제거
     - AI 서버는 `torch`, `opencv`, `transformers`, `pillow`등 다양한 Python 라이브러리와 그 버전 종속성이 복잡하게 얽혀 있어, 배포 환경에서 Python 버전 차이, CUDA 드라이버 미설치, 패키지 설치 누락 등으로 AI 모델이 로드되지 않거나 추론 오류 발생
     
@@ -42,7 +49,7 @@
 - **배포 자동화 기반 마련**: GitHub Actions와 연동해 CI/CD 구성 가능
     - 기존에는 단일 인스턴스에 접속해 수동으로 `git pull`, `npm run build`, `java -jar`, `uvicorn main:app` 등 각각의 실행 명령어를 수작업으로 수행해야 했고, 종종 빌드 누락이나 실행 순서 문제로 서비스가 정상 동작하지 않음.
     
-    → `docker-compose up -d` 한번에 전체 서비스 실행이 가능하다. 향후 Github Acrions와 연동하면 git puch 만으로 배포 자동화가 가능하다.
+    → Docker 기반으로 각 서비스를 컨테이너화하면서, 컨테이너 이미지를 빌드/배포하는 과정을 자동화할 수 있다. GitHub Actions와 연동하여 push시 자동으로 도커 이미지를 생성하고 서버에 배포해, 배포오류를 최소화한다.
     
 - **확장성 확보**: 향후 Kubernetes 기반 확장 준비
     - 단일 인스턴스에 모든 기능이 얹혀 있어서, 한 컴포넌트의 부하(예: AI 분류 작업 시 CPU 점유율 상승)가 전체 서비스의 성능에 영향을 줌. 수평 확장이나 자원 분리도 어렵고, 장애 발생 시 단일 장애점(SPOF) 발생.
@@ -53,7 +60,7 @@
     - 모든 프로세스가 단일 서버의 같은 OS 환경에서 실행되다 보니, 구성요소 간 충돌이나 리소스 경합(CPU, 포트 등) 발생 가능. 서비스 단위로 격리 실행/모니터링/관리가 어려움.
     
     → 각 구성요소를 **독립된 컨테이너로 분리**하면서, 네트워크, 포트, 환경변수도 각자 명확하게 관리가 가능하다.
-    
+
 
 ## 2. **컨테이너 배포 전략 설계**
 
@@ -128,90 +135,6 @@ GCP 환경에서의 VM 통신 기본 방식
 | **Cloud SQL (MySQL)** | 메타데이터 저장, 내부 API 통신 | - | 4~8GB | 자동 (GCP 관리형) | `db-n1-standard-2` 이상 |
 | **Redis** | 태그 캐시, 추론 결과 캐싱 등 | - | 1~2GB | - | Memorystore Basic Tier |
 | **OpenVPN 서버** | 개발자 접근 전용 | 1 vCPU | 1GB | 10GB | `e2-micro`  |
-
-### 6. 로컬 개발 환경 테스트 방법
-
- 개발 환경에서는 **Docker Compose**를 활용하여 프론트, 백엔드, AI 서버, Redis 등을 하나의 로컬 환경에서 빠르게 실행하고 테스트할 수 있도록 구성한다. 반면 운영 환경에서는 CI/CD 파이프라인에서 빌드된 컨테이너 이미지를 활용하여 관리형 DB, 프라이빗 네트워크, GCP 로깅 시스템 등을 연동한 안정적인 배포 환경을 구성한다.
-
-- <온기> 폴더 구조
-
-```bash
-/ongi
-├── docker-compose.dev.yml
-├── frontend/
-│   └── Dockerfile
-├── backend/
-│   └── Dockerfile
-├── ai/
-│   └── Dockerfile
-└── .env.dev
-```
-
-- docker compose.dev.yml
-
-```yaml
-services:
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API=http://backend:8080
-    depends_on:
-      - backend
-
-  backend:
-    build: ./backend
-    ports:
-      - "8080:8080"
-    environment:
-      - DB_HOST=mysql
-      - REDIS_HOST=redis
-    depends_on:
-      - mysql
-      - redis
-
-  ai-server:
-    build: ./ai
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./ai:/app
-
-  mysql:
-    image: mysql:8
-    ports:
-      - "3306:3306"
-    environment:
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-    volumes:
-      - db_data:/var/lib/mysql
-
-  redis:
-    image: redis:7
-    ports:
-      - "6379:6379"
-
-volumes:
-  db_data:
-```
-
-```yaml
-# 최초 실행 (이미지 빌드 포함)
-docker-compose -f docker-compose.dev.yml up --build
-
-# 이후 재시작
-docker-compose -f docker-compose.dev.yml up
-
-# 컨테이너 상태 보기
-docker ps
-
-# 각 서비스 로그 보기
-docker-compose logs -f frontend
-docker-compose logs -f backend
-docker-compose logs -f ai-server
-```
 
 
 ## 3. 컨테이너 구성도
