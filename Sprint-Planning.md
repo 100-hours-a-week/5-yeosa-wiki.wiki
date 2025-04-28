@@ -7,7 +7,7 @@
 | 스프린트 2 플래닝       | 2025년 4월 14일                        | 0.5일      |       |[플래닝 링크](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint2-Planning)|
 | 스프린트 2             | 2025년 4월 14일 → 2025년 4월 27일      | 9일       |  🍕4.25(네트워킹)                                     ||
 | 스프린트 2 리뷰&회고    | 2025년 4월 24일                        | 0.5일      |  4.25(네트워킹) 전 리뷰&회고 진행 |[회고 링크](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-2-Review-and-Retrospect)|
-| 스프린트 3 플래닝       | 2025년 4월 28일                        | 0.5일      |[플래닝 링크](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-3-Planning)                                       ||
+| 스프린트 3 플래닝       | 2025년 4월 28일                        | 0.5일      ||[플래닝 링크](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Sprint-3-Planning)|
 | 스프린트 3             | 2025년 4월 28일 → 2025년 5월 11일      | 9일       | 🍀5.5(휴강), 5.6(휴강)<br>🎤5.9(특강)        ||
 | 스프린트 3 리뷰&회고    | 2025년 5월 8일                        | 0.5일      | 5.9(특강) 전 리뷰&회고 진행                                      ||
 | 스프린트 4 플래닝       | 2025년 5월 12일                        | 0.5일      |                                       ||
