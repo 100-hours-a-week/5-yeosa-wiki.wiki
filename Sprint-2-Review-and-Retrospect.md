@@ -5,6 +5,9 @@
 | [BE] ERD 설계 | [시연 결과 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/ERD-%EC%84%A4%EA%B3%84)| Gray |기획의 부족함으로 설계 중 ERD로 복귀하는 사건 있었음..| 애자일을 적용하지만 한 과정에 대해서는 워터폴처럼 완벽하게 돌아보는 습관 가지기 |
 | [BE] API 설계 | [시연 결과 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) | Gray |  |  |
 | [BE] 기술선정 | [시연 결과 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95) | Gray | | |
+| [AI] API 설계 | [API 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)| Noah, Simon | AI 서버가 어디까지 처리하고, 백엔드로부터 어떤 데이터를 받아야 하는지 경계가 모호 | 백엔드와 협의하여 이미지 데이터는 Cloud Storage에 저장 → AI 서버는 URL만 전달받는 구조로 정리 |
+| [AI] 모델 검토 및 추론 성능 최적화 | [모델 검토 및 추론 성능 최적화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)| Noah, Simon | 사용하고자 하는 모델들의 리소스 사용량이 많다는 것을 체감 | 캐시와 병렬 처리, 스레드 제한 등을 도입하여 최적화 진행 |
+| [AI] 모델 검토 및 추론 성능 최적화 | [모델 검토 및 추론 성능 최적화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)| Noah, Simon | 사용하고자 하는 모델들의 리소스 사용량이 많다는 것을 체감 | 캐시와 병렬 처리, 스레드 제한 등을 도입하여 최적화 진행 |
 
 ## Sprint 2 Retrospect
 ---
