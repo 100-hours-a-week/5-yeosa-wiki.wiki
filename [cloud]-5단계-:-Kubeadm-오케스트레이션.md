@@ -1,4 +1,6 @@
 # Kubeadm을 활용한 k8s cluster 구축
+[Kubeadm을 활용한 k8s cluster 구축](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Kubeadm%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-k8s-cluster-%EA%B5%AC%EC%B6%95)
+
 
 ## 1. 단계 개요
 
