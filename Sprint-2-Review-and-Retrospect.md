@@ -7,8 +7,7 @@
 | [BE] 기술선정 | [시연 결과 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95) | Gray | | |
 | [AI] API 설계 | [API 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)| Noah, Simon | AI 서버가 어디까지 처리하고, 백엔드로부터 어떤 데이터를 받아야 하는지 경계가 모호 | 백엔드와 협의하여 이미지 데이터는 Cloud Storage에 저장 → AI 서버는 URL만 전달받는 구조로 정리 |
 | [AI] 모델 검토 및 추론 성능 최적화 | [모델 검토 및 추론 성능 최적화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)| Noah, Simon | 사용하고자 하는 모델들의 리소스 사용량이 많다는 것을 체감 | 캐시와 병렬 처리, 스레드 제한 등을 도입하여 최적화 진행 |
-| [AI] 아키텍처 설계 | [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94), [서비스 인프라 확장성을 고려한 아키텍처 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84)
-| Noah, Simon | 사용하고자 하는 모델들의 리소스 사용량이 많다는 것을 체감 | 캐시와 병렬 처리, 스레드 제한 등을 도입하여 최적화 진행 |
+| [AI] 아키텍처 설계 | [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94), [서비스 인프라 확장성을 고려한 아키텍처 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84) | Noah, Simon | 아키텍처를 버전별(v1~v3)로 나눠서 계획하면서, "언제까지 무엇을 구현할지", "어떤 기능은 MVP에 포함/제외되는가"를 구조적으로 정리 | 실제 경험을 해보면서 필요에 따라 단계적으로 발전해 나갈 예정 |
 
 ## Sprint 2 Retrospect
 ---
