@@ -200,6 +200,7 @@ Batch 16  : 1510.26MB → 1454.32MB  🔽 -3.7%
         → 다수의 사용자 요청이 들어오는 API 환경, 리소스 격리가 필요한 컨테이너 환경에서
         
         → **스레드 제한이 매우 유효한 전략**이 될 수 있음
+- [단일 스레드 환경인 Python에서 왜 스레드 수 제한이 유효했을까?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%8B%A8%EC%9D%BC-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%99%98%EA%B2%BD%EC%9D%B8-%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%97%90%EC%84%9C,-%EC%99%9C-%EC%8A%A4%EB%A0%88%EB%93%9C-%EC%88%98-%EC%A0%9C%ED%95%9C%EC%9D%B4-%EC%9C%A0%ED%9A%A8%ED%96%88%EC%9D%84%EA%B9%8C%3F)
         
 
 ## 🗓️ 적용 계획
