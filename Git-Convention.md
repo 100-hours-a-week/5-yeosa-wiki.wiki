@@ -7,7 +7,8 @@
 | `fix`            | 버그 수정 |
 | `design`         | CSS 등 사용자 UI 디자인 변경 |
 | `!BREAKING CHANGE` | 커다란 API 변경의 경우 |
-| `!HOTFIX`        | 코드 포맷 변경, 세미콜론 누락 등 (코드 수정은 없는 경우) |
+| `!HOTFIX`        | 치명적인 버그로 인한 긴급한 수정 |
+| `style`          | 코드 포맷 변경, 세미콜론 누락 등 (코드 수정은 없는 경우) |
 | `refactor`       | 프로덕션 코드 리팩토링 |
 | `comment`        | 필요한 주석 추가 및 변경 |
 | `docs`           | 문서 수정 |
@@ -31,5 +32,5 @@
 * dev
 * hotfix
 * feature (issue 생성 후 브랜치 만들 때)
-  ex) feat/#{이슈 번호}, fix/#{이슈 번호} etc...
+  ex) feature/#5-로그인
 * fix
