@@ -11,8 +11,8 @@
 |[Cloud] 단일인스턴스 설계|[1차 릴리즈 - 단일 인스턴스 기반 MVP](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-1%EC%B0%A8-%EB%A6%B4%EB%A6%AC%EC%A6%88-%E2%80%90-%EB%8B%A8%EC%9D%BC-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B8%B0%EB%B0%98-MVP)|aaron, zero|로그, 모니터링, 비용 계산 내용을 추가|재해 복구 및 롤백 전략을 확실하게 수립하여 안정적인 운영을 할 예정|
 |[Cloud] Docker 컨테이너화 설계|[Docker 컨테이너화 배포](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-4%EB%8B%A8%EA%B3%84:-Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)|zero|환경별로 DockerFile 작성하여 배포 자동화 적용, Docker 컨테이너를 통해 배포환경 통일|단순 수동배포에서 서비스에 맞게 Docker 컨테이너를 이용한 CI/CD체계를 설계할 예정|
 |[Cloud] Kubernetes 배포자동화 설계|[EKS 기반 배포 자동화 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-6%EB%8B%A8%EA%B3%84-:-Kubernetes(AWS-ECS-or-EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)|arron|kubeadm으로 온프레미스 상에서 구축한 경험을 토대로 조금 더 자동화 기능이 많은 EKS로 마이그레이션|소수의 인원으로도 안정적인 운영을 할 수 있게 자동화 및 재해 복구 전략 등을 잘 수립할 예정||
-|[FE] 기술 선정 문서 작성|[기획 선정 문서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FE%E2%80%90-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95) |zwen|||
-|[FE] 테크 스펙|[테크 스펙](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BFE%5D-%ED%85%8C%ED%81%AC-%EC%8A%A4%ED%8E%99) |zwen||초안 작성 후 빠른 피드백으로 리팩토링하는 방향 추구할 것|
+|[FE] 기획 선정 문서 작성|[기획 선정 문서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FE%E2%80%90-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95) |zwen|10일 정도 소모, 탑다운 방식으로 접근하여 난항을 겪음.||
+|[FE] 테크 스펙|[테크 스펙](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BFE%5D-%ED%85%8C%ED%81%AC-%EC%8A%A4%ED%8E%99) |zwen|주요 도메인, MVP로 범위를 좁힘 |초안 작성 후 빠른 피드백으로 리팩토링하는 방향 추구할 것|
 
 ## Sprint 2 Retrospect
 ---
