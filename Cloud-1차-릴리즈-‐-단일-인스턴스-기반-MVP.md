@@ -24,7 +24,7 @@
 </ul>
 <p>
 
-![433805989-31ce0e81-769f-4674-aced-e5ae8c8c1e57](https://github.com/user-attachments/assets/61385f72-3edd-44f5-9eed-983da2630589)
+![5-ys-Architecture-단일 인스턴스 설계 drawio (5)](https://github.com/user-attachments/assets/5d557077-675a-4bb9-9fac-2088d4daede3)
 
 </p>
 <p><strong>네트워크 구성</strong></p>
@@ -69,11 +69,46 @@ Prod | 실제 서비스 | 실제 운영
 
 ## **🔒 03. 보안 설계**
 
-**IAM 정책**
+### 보안그룹
+**inbound**
 
+| 대상 | 포트 | 소스 IP | 설명 |
+| --- | --- | --- | --- |
+| Nginx (Public Subnet) | `80`, `443` | `0.0.0.0/0` | 외부에서 접근 허용 (HTTP/HTTPS) |
+| SpringBoot | `8080` | `10.10.10.0/24` | 내부 IP에서만 허용 (ex. `10.10.10.0/24`) |
+| FastAPI (Private Subnet) | `8000` | `10.10.10.0/24`, `10.10.20.0/24` | SpringBoot에서 AI 서버로 통신 |
+| MySQL | `3306` | `10.10.10.0/24`, `10.10.20.0/24` | 내부 접근만 허용 |
+| SSH (관리자만) | `22` | 관리자 고정 IP만 | 관리자 IP로만 제한 |
+
+**outbound**
+
+| 대상 | 포트 | 소스 IP | 설명 |
+| --- | --- | --- | --- |
+| 전체 | `443,80,53` | `0.0.0.0/0` | 외부 통신 허용 (S3, API 호출 등) |
+
+**IAM 정책**
 - 최소 권한 원칙 (Least Privilege)
 - Role 기반 접근 제어 (RBAC)
 - 외부 요청의 진입점인 Nginx에 대해 접근 제어
+
+| 구성원 | 필요한 권한(한글 이름) | 역할 ID | 설명 |
+| --- | --- | --- | --- |
+| **AI**  | - 저장소 개체 관리자 <br> - 저장소 관리자 | - `roles/storage.admin` <br> - `roles/storage.objectAdmin`| 학습/추론을 위한 이미지 파일 읽기, 분류 결과 전송 |
+| **BE** | - 저장소 개체 관리자<br> - 저장소 객체 서명자<br> - Secret Manager 비밀 읽기 접근자<br> - 로깅 뷰어 | - `roles/storage.objectAdmin`(객체에 접근 업로드)<br> - `roles/storage.objectSigner` (Signed URL 생성전용)<br> - `roles/logging.viewer`<br> - `roles/secretmanager.secretAccessor` | API 서버가 객체를 업로드하고 로그/비밀키 접근 |
+| **FE** | - 스토리지 객체 뷰어 | - `roles/storage.objectViewer`<br> - `roles/firebasehosting.admin` | 정적 자산을 보기 위한 GCS 접근, Firebase 배포 |
+
+**보안 플로우**
+```
+[인터넷]
+    ↓
+[Security Group] (1차 포트 필터)
+    ↓
+[서버: UFW 방화벽] (2차 포트/프로토콜 필터)
+    ↓
+[Fail2ban] (비정상 시도 감지 후 IP 차단)
+    ↓
+[애플리케이션]
+```
 
 ## **💥 04. 재해 복구 및 백업**
 
