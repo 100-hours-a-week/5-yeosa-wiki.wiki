@@ -98,10 +98,3 @@
 
 ### 🗓️ 스프린트
 - [스프린트 10단계 로드맵](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-10%EB%8B%A8%EA%B3%84-%EB%A1%9C%EB%93%9C%EB%A7%B5)
-
-### 🧩 관련 링크
-
-- [전체 인프라 아키텍처 위키](./infra-overview.md)
-- [CI/CD 파이프라인 구성](./cicd.md)
-- [보안 및 인증 체계](./security.md)
-- [기술 스택 및 서비스 목록](./tech-stack.md)
