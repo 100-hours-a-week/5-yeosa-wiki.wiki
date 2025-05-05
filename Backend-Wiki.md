@@ -3,7 +3,7 @@
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
 [Backend Repository](https://github.com/100-hours-a-week/5-yeosa-ongi-be)
 
-<br />
+<br/>
 
 ## 목차
 > - [개발 일정](#개발-일정)
@@ -11,9 +11,8 @@
 > - [트러블 슈팅](#트러블-슈팅)
 > - [ERD](#ERD)
 > - [API](#API)
-> - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
-> - [코드 품질 관리 도구](#코드-품질-관리-도구)
-
+> - [기술 검토 및 선정](#기술-검토-및-선정)
+> - [테크스펙](#테크스펙)
 <br />
 
 ## 개발 일정
@@ -76,18 +75,12 @@ import 순서 |
 
 <br />
 
-## 배포 환경 및 CI/CD 파이프라인
-> 관련 구성 및 파이프라인 설명 작성
+## 기술 검토 및 선정
+[기술 검토 및 선정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
 
 <br />
 
-## 코드 품질 관리 도구
-> 예시 <br>
-
-| 도구 | 역할 | 목적 |
-|------|-------------|-------------|
-| .editorconfig |  |  |
-| Checkstyle |  |  |
-| JaCoCo |  |  |
-| Java Test Fixtures |  |  |
-| SonarQube |  |  |
+## 테크스펙
+[테크스펙(User)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(User))
+[테크스펙(Album)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(Album))
+[테크스펙(Feed)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(Feed))
