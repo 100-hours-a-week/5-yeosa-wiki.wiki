@@ -81,6 +81,6 @@ import 순서 |
 <br />
 
 ## 테크스펙
-[테크스펙(User)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(User))
-[테크스펙(Album)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(Album))
+[테크스펙(User)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(User))<br>
+[테크스펙(Album)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/BE-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(Album))<br>
 [테크스펙(Feed)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99(Feed))
