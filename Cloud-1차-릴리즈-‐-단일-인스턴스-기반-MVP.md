@@ -25,6 +25,7 @@
 | React (FE) | 사용자에게 웹 UI 제공 |
 | Spring Boot (BE) | Pre-signed URL 생성, 메타데이터 DB 저장 |
 | MySQL | 이미지와 태그 정보, URL 매핑 데이터 저장 |
+| Redis | 로그인 세션 저장 |
 
 **GCP Private Subnet VM2**
 
@@ -42,8 +43,7 @@
 
 | 서브넷 | 설명 |
 | --- | --- |
-| **Public Subnet (10.10.10.0/24)** | 사용자 요청을 처리하는 React, SpringBoot, Nginx가 위치 |
-| **Private Subnet (10.10.20.0/24)** | AI 서버(FastAPI 및 모델들)는 외부 노출 없이 내부 통신 전용 |
+| **Public Subnet (10.10.10.0/24)** | 사용자 요청을 처리하는 React, SpringBoot, Nginx서버와 AI 서버(FastAPI 및 모델들)가 위치 |
 | **VPC (10.10.0.0/16)** | GCP 내부 네트워크로 구성된 가상 네트워크 |
 | **AWS Cloud (S3)** | 객체 스토리지 역할, GCP 외부에서 접근 가능 |
 
