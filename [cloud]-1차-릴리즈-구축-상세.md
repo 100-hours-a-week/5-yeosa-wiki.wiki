@@ -346,6 +346,5 @@ sudo certbot --nginx -d <도메인 주소>
 ```
 
 ## Backend, Frontend, DB
-[Backend 스크립트]() <br>
+[Backend 스크립트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-1%EC%B0%A8-%EB%A6%B4%EB%A6%AC%EC%A6%88-BE-Script) <br>
 [Frontend 스크립트]() <br>
-[DB, Redis 스크립트]() <br>
