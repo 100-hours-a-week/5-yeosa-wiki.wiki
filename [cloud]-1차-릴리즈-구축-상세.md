@@ -346,3 +346,6 @@ sudo certbot --nginx -d <도메인 주소>
 ```
 
 ## Backend, Frontend, DB
+[Backend 스크립트]() <br>
+[Frontend 스크립트]() <br>
+[DB, Redis 스크립트]() <br>
