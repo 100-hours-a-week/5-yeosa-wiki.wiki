@@ -1,5 +1,6 @@
 이 페이지는 프로젝트의 1차 릴리즈(단일 인스턴스 기반 MVP)에 관한 전반적인 내용을 문서화한 페이지입니다.<br>
 
+## [상세 구축 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-1%EC%B0%A8-%EB%A6%B4%EB%A6%AC%EC%A6%88-%EA%B5%AC%EC%B6%95-%EC%83%81%EC%84%B8)
 ---
 
 ## 과제 (설계)
