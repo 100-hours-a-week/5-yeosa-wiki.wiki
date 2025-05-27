@@ -24,9 +24,9 @@
 <br />
 
 ## 기술 검토 및 선정 
-[기술 검토 및 선정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
+ * [기술 검토 및 선정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
 ### 기술 도입 전 부하테스트
-[기술 도입 전 부하테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EB%8F%84%EC%9E%85-%EC%A0%84-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-VT-,-WebClient-%EB%8F%84%EC%9E%85-%EB%B9%84%EA%B5%90)
+ * [기술 도입 전 부하테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EB%8F%84%EC%9E%85-%EC%A0%84-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-VT-,-WebClient-%EB%8F%84%EC%9E%85-%EB%B9%84%EA%B5%90)
 
 ### 인덱싱
  * [인덱싱 도입 결과 및 DB 마이그레이션 적용기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%8D%B1%EC%8B%B1-%EB%8F%84%EC%9E%85-%EA%B2%B0%EA%B3%BC-%EB%B0%8F-DB-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EC%A0%81%EC%9A%A9%EA%B8%B0)
