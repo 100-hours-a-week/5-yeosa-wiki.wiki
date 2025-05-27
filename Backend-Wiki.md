@@ -25,7 +25,11 @@
 
 ## 기술 검토 및 선정 
 [기술 검토 및 선정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
-[캐싱 도입 관련 Redis 선정 근거 및 시나리오]()
+### 기술 도입 전 부하테스트
+
+### 캐싱
+ * [캐싱 도입 관련 Redis 선정 근거 및 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Redis-%EB%8F%84%EC%9E%85-%EA%B7%BC%EA%B1%B0-%EB%B0%8F-%EC%98%88%EC%83%81-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
+ * [캐싱 도입 결과(작성예정)]()
 
 
 <br />
