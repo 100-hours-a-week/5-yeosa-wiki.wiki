@@ -23,8 +23,10 @@
 
 <br />
 
-## 기술 검토 및 선정
+## 기술 검토 및 선정 
 [기술 검토 및 선정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
+[캐싱 도입 관련 Redis 선정 근거 및 시나리오]()
+
 
 <br />
 
