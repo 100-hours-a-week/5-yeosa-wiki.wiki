@@ -4,7 +4,12 @@
 
 ### ERD 클라우드 : [바로가기](https://www.erdcloud.com/d/fxJadrpQybQtygLgt)
 
-![온기 (8)](https://github.com/user-attachments/assets/5ed754e8-a1b8-426d-83ea-7d65a9f12803)
+![온기 (9)](https://github.com/user-attachments/assets/9a10a802-c37e-4c38-a752-8b6f0e55846e)
+
+---
+주요 변경사항
+> 
+> 25.05.28. ERD 수정(테이블 추가) : 테이블 13~15
 
 ---
 
@@ -280,8 +285,53 @@ updated_at | TIMESTAMP | DEFAULT now() ON UPDATE now() | 업데이트 시각
 * `INDEX idx_oauth_user_id ON UserOAuthToken (user_id)`
   * 유저별로 발급된 oauth 토큰 빠르게 조회
 
+---
+
+## 13. FaceCluster(얼굴 클러스터)
+
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | BIGINT | PK, AUTO_INCREMENT | 클러스터 고유 아이디
+representitive_picture | BIGINT | FK → Picture.id | 대표 사진 아이디
+cluster_name | VARCHAR(20) | NOT NULL | 클러스터 이름 (수정 가능)
+bboxX1 | INT | NOT NULL | 얼굴 bbox 좌상단 X좌표
+bboxY1 | INT | NOT NULL | 얼굴 bbox 좌상단 Y좌표
+bboxX2 | INT | NOT NULL | 얼굴 bbox 우하단 X좌표
+bboxY2 | INT | NOT NULL | 얼굴 bbox 우하단 Y좌표
+created_at | TIMESTAMP | DEFAULT now() | 클러스터 생성 시각
+
+* bbox : 대표사진의 경우 프론트가 확대해서 보여줘야 하므로 확대할 수 있는 좌표를 bbox로 반환
 --- 
-### 중점사항
+
+## 14. PictureFaceCluster(사진-클러스터 매핑)
+
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | BIGINT | PK, AUTO_INCREMENT | 사진-클러스터 고유 아이디
+picture_id | BIGINT | FK → Picture.id | 연결된 사진 고유 아이디
+face_cluster_id | BIGINT | FK → FaceCluster.id | 연결된 얼굴 클러스터 고유 아이디
+
+* 사진과 클러스터 정보를 N:M으로 매핑하기 위한 중간 테이블
+
+### index
+* `INDEX idx_picture_face_cluster_picture_id ON PictureFaceCluster (picture_id)`
+* `INDEX idx_picture_face_cluster_cluster_id ON PictureFaceCluster (face_cluster_id)`
+
+---
+
+## 15. Concept(앨범 컨셉)
+
+필드명 | 타입 | 제약조건 | 설명
+-- | -- | -- | --
+id | BIGINT | PK, AUTO_INCREMENT | 컨셉 고유 아이디
+album_id | BIGINT | FK → Album.id | 소속된 앨범의 고유 아이디
+concept | VARCHAR(8) | NULL | 앨범에 속한 컨셉 이름 (중복 허용)
+
+### index
+ * `INDEX idx_concept_album_id ON Concept (album_id)`
+
+---
+## 중점사항
 1. soft delete 전략 채택 이유
   * 유저의 데이터 복구 요청 시 복구 가능
   * 데이터 삭제 시 연관관계 데이터를 건드리지 않음으로서 연관성 유지 가능
