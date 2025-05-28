@@ -102,6 +102,10 @@
 
 ```json
 {
+  "categories": [
+          "food",
+	  "beach"
+	],
   "images": [
 	  "http://server:8000/img1.jpg",
 	  "http://server:8000/img2.jpg",
