@@ -746,6 +746,18 @@
           "isShaky": false,
           "createdAt": "2025-05-04T12:12:12"
         }
+      ],
+      "cluster" : [
+          {
+           "clusterId" : 1,
+            "clusterName" : "사람-1",
+            "representativePicture" : "https://cdn.ongi.today/image1.jpg",
+            "bboxX1" : 00, 
+            "bboxY1" : 00, 
+            "bboxX2" : 00,
+            "bboxY2" : 00,
+            "clusterPicture" : ["https://cdn.ongi.today/image1.jpg", "https://cdn.ongi.today/image2.jpg"]
+          }
       ]
     }
   ]
@@ -791,6 +803,7 @@
     ```json
     {
       "albumName": "제주도 여행",
+      "concepts" : ["산","바다"],
       "pictureURLs": [
         "https://ongi.s3.ap-northeast-2.amazonaws.com/1.jpg",
         "https://ongi.s3.ap-northeast-2.amazonaws.com/2.jpg"
