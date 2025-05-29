@@ -1,7 +1,7 @@
 주요 변경사항
 > 25.04.17. 피드백 반영<br>
 > 25.04.19. API 명세서문서화<br>
-> 25.05.28. API 수정 : 
+> 25.05.28. API 수정(`GET /api/album/{albumId}`, `PATCH /api/album/{albumId}/cluster/{clusterId}`, `POST /api/album`)
 
 ---
 
