@@ -1,3 +1,10 @@
+주요 변경사항
+> 25.04.17. 피드백 반영<br>
+> 25.04.19. API 명세서문서화<br>
+> 25.05.28. API 수정 : 
+
+---
+
 ## 📦 공통 Error Response
 
 ### ❗️401 Unauthorized – Access Token 만료
@@ -958,10 +965,49 @@
 
 ---
 
+## ✅ 클러스터 이름 변경
+- **Endpoint**: `/api/album/{albumId}/cluster/{clusterId}`
+- **HTTP Method**: `PATCH`
+
+### 📥 Request
+- **Request Header**
+    - Authorization: Bearer <access_token> (필수)
+
+- **Path Variables**
+    - albumId (Long): 조회하고자 하는 앨범 아이디
+    - clusterId (Long): 변경하고자 하는 클러스터 아이디
+
+- **Request Body**
+```json
+{
+  "clusterName": "사람-수정"
+}
+```
+
+---
+
 ## ✅ 앨범 사진 삭제
 
 - **Endpoint**: `/api/album/{albumId}/image`
 - **HTTP Method**: `DELETE`
+
+### ✅ Success Response
+
+- 200 OK – 클러스터 이름 변경 성공 (`CLUSTER_RENAME_SUCCESS`)
+
+```json
+{
+  "code": "CLUSTER_RENAME_SUCCESS",
+  "message": "클러스터 이름이 변경되었습니다.",
+  "data": null
+}
+```
+
+### 🧩 설계 근거 및 시나리오
+- 이 API는 특정 얼굴 클러스터의 이름을 사용자가 임의로 수정할 수 있도록 지원합니다.
+- 클러스터는 AI 분석 결과로 분류된 사람 그룹을 의미하며, 사용자가 이를 “엄마”, “친구A”처럼 이해하기 쉽게 이름 지정 가능하게 합니다.
+- 접근 권한은 해당 앨범의 멤버인 경우에만 부여됩니다.
+- 변경 시 프론트엔드에서 실시간 반영 가능하도록 200 응답만 반환하며, 별도 데이터는 포함하지 않습니다.
 
 ---
 
