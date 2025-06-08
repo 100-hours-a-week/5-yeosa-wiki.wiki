@@ -118,7 +118,7 @@ labels = clusterer.fit_predict(embeddings)
 
 - HDBSCAN 클러스터링 결과 시각화
     
-    ![image.png](%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AF%20%E1%84%87%E1%85%AE%E1%86%AB%E1%84%85%E1%85%B2%20%E1%84%89%E1%85%A5%E1%86%BC%E1%84%82%E1%85%B3%E1%86%BC%20%E1%84%92%E1%85%A3%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%20(DBSCAN%20vs%20HDBSCAN%20%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%201e554217ba3f80cbab1be1575c90fcae/image.png)
+    ![image](https://github.com/user-attachments/assets/cc4f4a37-2f19-47ca-a484-b711b6280b50)
     
     - 2D로 차원 축소하고 클러스터별로 분류되도록 시각화한 결과,
     이상 클러스터인 -1, 4가 실제로도 거리가 멀리 떨어져 있음을 확인함.
@@ -134,7 +134,8 @@ dbscan = DBSCAN(eps=0.6, min_samples=2, metric="cosine")
 labels = dbscan.fit_predict(embeddings)
 ```
 
-![제목 앞에 HDBSCAN은 오타](%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AF%20%E1%84%87%E1%85%AE%E1%86%AB%E1%84%85%E1%85%B2%20%E1%84%89%E1%85%A5%E1%86%BC%E1%84%82%E1%85%B3%E1%86%BC%20%E1%84%92%E1%85%A3%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%20(DBSCAN%20vs%20HDBSCAN%20%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%201e554217ba3f80cbab1be1575c90fcae/image%201.png)
+![제목 앞에 HDBSCAN은 오타](https://github.com/user-attachments/assets/af617584-44f0-4930-83a2-70a7967f9c90)
+
 
 제목 앞에 HDBSCAN은 오타
 
@@ -265,9 +266,8 @@ labels = dbscan.fit_predict(embeddings)
 
 ### 마. dbscan 필터링 혼합 방식 시각화
 
-![image.png](%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AF%20%E1%84%87%E1%85%AE%E1%86%AB%E1%84%85%E1%85%B2%20%E1%84%89%E1%85%A5%E1%86%BC%E1%84%82%E1%85%B3%E1%86%BC%20%E1%84%92%E1%85%A3%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%20(DBSCAN%20vs%20HDBSCAN%20%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%201e554217ba3f80cbab1be1575c90fcae/image%202.png)
-
-![image.png](%E1%84%8B%E1%85%B5%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AF%20%E1%84%87%E1%85%AE%E1%86%AB%E1%84%85%E1%85%B2%20%E1%84%89%E1%85%A5%E1%86%BC%E1%84%82%E1%85%B3%E1%86%BC%20%E1%84%92%E1%85%A3%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%20(DBSCAN%20vs%20HDBSCAN%20%E1%84%87%E1%85%B5%E1%84%80%E1%85%AD%201e554217ba3f80cbab1be1575c90fcae/image%203.png)
+![image 2](https://github.com/user-attachments/assets/38dc27c0-0477-404f-a648-2738b7c10e23)
+![image 3](https://github.com/user-attachments/assets/6cc73c4d-b760-49f3-b1f5-e8a65f9709e0)
 
 - 대형 클러스터 평균 거리 조건 < 0.5로 완화
 - 기준을 완화시켰을 때, 우측 상단에 이상치로 걸러졌던 클러스터가 제대로 구분되게 됨
