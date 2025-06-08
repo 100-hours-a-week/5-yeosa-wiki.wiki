@@ -88,9 +88,7 @@
     
     | VUs | Embedding (avg/p95/max) | Categories (avg/p95/max) | Duplicates (avg/p95/max) | Quality (avg/p95/max) | Score (avg/p95/max) | Total (avg/p95/max) |
     | --- | --- | --- | --- | --- | --- | --- |
-    | 10 | 🔵 −18.4% / 
-    🔴 +0.2% / 
-    🔴 +1.0% | 🔵 −18.7% / 
+    | 10 | 🔵 −18.4% / 🔴 +0.2% / 🔴 +1.0% | 🔵 −18.7% / 
     🔵 −17.6% / 
     🔵 −19.4% | 🔵 −32.3% / 
     🔵 −26.2% / 
