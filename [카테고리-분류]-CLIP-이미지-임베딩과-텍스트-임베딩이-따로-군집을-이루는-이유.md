@@ -13,7 +13,7 @@
 
 # 2. 이미지 임베딩과 텍스트 임베딩이 완전히 겹치지 않는 이유
 
-![빨간색이 이미지, 파란색이 텍스트. 같은 공간에 매핑되지만, 서로 다른 군집을 이룬다.](/Users/simon.lee/Downloads/e8a2d862-de64-4c54-8acc-2e12bb74868f_Export-9d47be47-622e-4d39-a790-e1e1e8830cd6/🏞️ 온기 AI 1d754217ba3f80a88852ca62770f8aa0/설계 1d754217ba3f805a91aaf2d1849c43da/[카테고리 분류] CLIP 이미지 임베딩과 텍스트 이 1ec54217ba3f80dbaa89e0898a5b1464/클립클립.png)
+/Users/simon.lee/Downloads/e8a2d862-de64-4c54-8acc-2e12bb74868f_Export-9d47be47-622e-4d39-a790-e1e1e8830cd6/🏞️ 온기 AI 1d754217ba3f80a88852ca62770f8aa0/설계 1d754217ba3f805a91aaf2d1849c43da/[카테고리 분류] CLIP 이미지 임베딩과 텍스트 이 1ec54217ba3f80dbaa89e0898a5b1464/클립클립.png
 
 빨간색이 이미지, 파란색이 텍스트. 같은 공간에 매핑되지만, 서로 다른 군집을 이룬다.
 
