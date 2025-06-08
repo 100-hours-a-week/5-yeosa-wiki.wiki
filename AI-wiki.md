@@ -9,6 +9,7 @@
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
 ---
 ## 01. 설계
+<details>
 ### a. API 설계
   - [API 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
     - [인물분류 API 명세 수정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC%EB%B6%84%EB%A5%98-api-%EB%AA%85%EC%84%B8-%EC%88%98%EC%A0%95)
@@ -75,6 +76,7 @@
   - 설계 회고
     - [단계별 설계 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84%EB%B3%84-%ED%9A%8C%EA%B3%A0)
     - [전체 프로젝트 설계 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%A0%84%EC%B2%B4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EA%B3%84-%ED%9A%8C%EA%B3%A0)
+</details>
 ---
 ## 02. 기능 구현 및 개선
 ### a. 카테고리 분류
