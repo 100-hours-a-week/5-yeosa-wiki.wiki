@@ -1,4 +1,4 @@
-## 🧠 CLIP vs RAM++: 이미지 태깅 모델 비교
+# 1. CLIP vs RAM++: 이미지 태깅 모델 비교
 
 | 항목 | **CLIP** | **RAM++** |
 | --- | --- | --- |
@@ -15,15 +15,15 @@
 
 ---
 
-## 📌 CLIP (Contrastive Language–Image Pre-training) 요약
+# 2. CLIP (Contrastive Language–Image Pre-training) 요약
 
-[위키피디아](https://en.wikipedia.org/wiki/Contrastive_Language-Image_Pre-training?utm_source=chatgpt.com)
+## a. 참고 자료
 
-[허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
+- [위키피디아](https://en.wikipedia.org/wiki/Contrastive_Language-Image_Pre-training?utm_source=chatgpt.com)
+- [허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
+- [깃허브](https://github.com/jianjieluo/OpenAI-CLIP-Feature?utm_source=chatgpt.com)
 
-[깃허브](https://github.com/jianjieluo/OpenAI-CLIP-Feature?utm_source=chatgpt.com)
-
-### 🔧 모델 구조 및 동작 원리
+## b. 모델 구조 및 동작 원리
 
 - **Dual Encoder 구조**: 이미지와 텍스트를 각각 인코딩하는 두 개의 별도 인코더를 사용합니다.
     - **이미지 인코더**: ResNet 또는 Vision Transformer (ViT) 기반
@@ -36,7 +36,7 @@
     - 클래스 이름이나 설명을 문장으로 만들어 텍스트 인코더에 넣으면, CLIP은 그 텍스트와 가장 잘 어울리는 이미지를 분류할 수 있습니다.
     - 예: “A photo of a dog”와 같은 프롬프트로 분류 가능
 
-### 🧠 학습 방식
+## c. 학습 방식
 
 - **데이터셋**: 웹에서 수집한 4억 개의 (이미지, 텍스트) 쌍 (WIT: WebImageText)
 - **학습 목적**:
@@ -45,7 +45,7 @@
     - 기존 이미지 캡셔닝 기반 모델보다 학습 효율이 4배 이상 뛰어남
     - 대규모 데이터셋과 단순한 contrastive loss 덕분에 빠른 확장성과 좋은 일반화 성능을 보임
 
-### 📈 성능 요약
+## d. 성능 요약
 
 - **Zero-shot 분류 성능**:
     - ImageNet Top-1 기준 76.2% 정확도 (ResNet-50과 동등 성능, 학습 데이터는 사용하지 않음)
@@ -58,7 +58,7 @@
     - 고도 특화된 분야(예: 의료 영상, 위성 이미지 등)에서는 성능 저하
     - 일부 fine-grained 분류에서 task-specific 학습보다 낮은 성능
 
-### 📦 모델 크기 및 구조
+## e. 모델 크기 및 구조
 
 - **ViT-B/32**:
     - 약 149M 파라미터
@@ -71,13 +71,14 @@
 
 ---
 
-## 📌 RAM++ (Recognize Anything Plus) 요약
+# 3. RAM++ (Recognize Anything Plus) 요약
 
-[허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
+## a. 참고자료
 
-[깃허브](https://github.com/xinyu1205/recognize-anything)
+- [허깅페이스](https://huggingface.co/Bingsu/clip-vit-base-patch32-ko/commit/bf5599be1ad42d3fb201de84ed97ee36d8d7c5cc?utm_source=chatgpt.com)
+- [깃허브](https://github.com/xinyu1205/recognize-anything)
 
-### 🔧 핵심 구조 및 개선된 작동 원리
+## b. 핵심 구조 및 개선된 작동 원리
 
 - **통합 정렬 프레임워크 (ITTA)**:
     - 이미지-텍스트-태그 **3요소(image-tag-text triplets)**를 정렬하는 **alignment decoder** 사용
@@ -89,7 +90,7 @@
 - **자동 리웨이팅 (Automatic Re-weighting)**:
     - LLM이 생성한 50개의 태그 설명을 가중치 조절하여 이미지 특성과 가장 잘 맞는 설명을 우선 반영
 
-### 🧠 학습 및 데이터 구성
+## c. 학습 및 데이터 구성
 
 - 학습 규모:
     - RAM++-4M: 약 400만 이미지
@@ -101,17 +102,16 @@
 - 텍스트 인코더: **CLIP의 텍스트 인코더 (고정)**
 - 이미지 인코더: **Swin Transformer (Base or Large)**
 
-### 📈 성능 요약
+## d. 성능 요약
 
-### 🔍 Zero-shot 태그 인식 (mAP 기준)
-
-| Benchmark | CLIP | RAM | RAM++ |
-| --- | --- | --- | --- |
-| OpenImages-Common | 76.6 | 86.5 | **86.6** |
-| ImageNet-Common | 57.0 | 71.4 | **72.4** |
-| OpenImages-Uncommon | 70.2 | 68.8 | **75.4** |
-| ImageNet-Uncommon | 56.6 | 48.4 | **55.0** |
-| HICO (행동 문구) | 29.8 | 32.9 | **37.7** |
-
-> 💡 RAM++은 모든 벤치마크에서 기존 SOTA 대비 4~10 mAP 이상의 향상을 보임
->
+- Zero-shot 태그 인식 (mAP 기준)
+    
+    
+    | Benchmark | CLIP | RAM | RAM++ |
+    | --- | --- | --- | --- |
+    | OpenImages-Common | 76.6 | 86.5 | **86.6** |
+    | ImageNet-Common | 57.0 | 71.4 | **72.4** |
+    | OpenImages-Uncommon | 70.2 | 68.8 | **75.4** |
+    | ImageNet-Uncommon | 56.6 | 48.4 | **55.0** |
+    | HICO (행동 문구) | 29.8 | 32.9 | **37.7** |
+- RAM++은 모든 벤치마크에서 기존 SOTA 대비 4~10 mAP 이상의 향상을 보임
