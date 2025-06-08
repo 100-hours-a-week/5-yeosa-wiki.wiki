@@ -4,9 +4,15 @@
 
 ---
 ## 00. 컨벤션 및 세팅
+
+<details>
+
 - [컨벤션](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [개발 세팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B0%9C%EB%B0%9C-%EC%84%B8%ED%8C%85)
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
+
+</details>
+
 ---
 ## 01. 설계
 
@@ -83,6 +89,9 @@
 
 ---
 ## 02. 기능 구현 및 개선
+
+<details>
+
 ### a. 카테고리 분류
   - 구현 완료 사항
     - [V1 로직](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V1-%EB%A1%9C%EC%A7%81)
@@ -108,8 +117,15 @@
   - [[카테고리 분류] CLIP 이미지 임베딩과 텍스트 임베딩이 따로 군집을 이루는 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%B6%84%EB%A5%98%5D-CLIP-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%9E%84%EB%B2%A0%EB%94%A9%EC%9D%B4-%EB%94%B0%EB%A1%9C-%EA%B5%B0%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%A3%A8%EB%8A%94-%EC%9D%B4%EC%9C%A0)
   - [[저품질 사진 필터링] Quality Assessment 방식](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%A0%80%ED%92%88%EC%A7%88-%EC%82%AC%EC%A7%84-%ED%95%84%ED%84%B0%EB%A7%81%5D-Quality-Assessment-%EB%B0%A9%EC%8B%9D)
   - [[하이라이트 사진 추천] CLIP knows image aesthetics 논문 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-CLIP-knows-image-aesthetics-%EB%85%BC%EB%AC%B8-%EC%9A%94%EC%95%BD)
+
+</details>
+
 ---
+
 ## 03. 성능 및 아키텍처, 인프라 개선
+
+<details>
+
 ### a. 완료 사항
   - [CORS 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CORS-%EA%B2%80%ED%86%A0)
   - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
@@ -161,8 +177,15 @@
     - [도커 없이 멀티프로세스 + cgroup 사용](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%8F%84%EC%BB%A4-%EC%97%86%EC%9D%B4-%EB%A9%80%ED%8B%B0%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4---cgroup-%EC%82%AC%EC%9A%A9)
     - [도커 기반 실행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-%EC%8B%A4%ED%96%89)
     - [쿠버네티스 환경](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4-%ED%99%98%EA%B2%BD)
+
+</details>
+
 ---
+
 ## 04. 트러블 슈팅 / 리팩토링
+
+<details>
+
 ### a. 기능 구현 관련
   - [[트러블 슈팅] 멀티프로세스 도입 테스트 Value is not an object: null](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-%EB%A9%80%ED%8B%B0%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8-Value-is-not-an-object:-null)
   - [[트러블 슈팅][하이라이트 사진 추천] Linear Probing 학습 과정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-Linear-Probing-%ED%95%99%EC%8A%B5-%EA%B3%BC%EC%A0%95)
@@ -172,9 +195,17 @@
   - [[트러블 슈팅] 도커로 서버 실행 시 문제점 파악을 위해 로깅 추가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EB%8F%84%EC%BB%A4%EB%A1%9C-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89-%EC%8B%9C-%EB%AC%B8%EC%A0%9C%EC%A0%90-%ED%8C%8C%EC%95%85%EC%9D%84-%EC%9C%84%ED%95%B4-%EB%A1%9C%EA%B9%85-%EC%B6%94%EA%B0%80)
 ### c. 관련 지식
   - [FastAPI 로깅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EB%A1%9C%EA%B9%85)
+
+</details>
+
 ---
-## 04. 기술 선정 이유
+## 05. 기술 선정 이유
+
+<details>
+
   - [Fast API 사용 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Fast-API-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
   - [LangChain 기반 멀티스텝 AI 구현 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EA%B5%AC%ED%98%84-%EA%B2%80%ED%86%A0(4%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
   - [RAG 적용 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/RAG-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84(5%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
   - [MCP 활용 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/MCP-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
+
+</details>
