@@ -1,10 +1,16 @@
-### [API 명세 페이지](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
+# 1. API 명세 페이지
 
-## 보안 정책
+https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884
 
-외부 클라이언트(브라우저 등)에서의 직접 접근은 차단되며, 허용된 도메인(예: `https://backend.example.com`)을 통해 프록시된 요청만 처리
+---
 
-# 1. 엔드포인트 목록 및 기능 설명
+# 2. 보안 정책
+
+- 외부 클라이언트(브라우저 등)에서의 직접 접근은 차단되며, 허용된 도메인(예: `https://backend.example.com`)을 통해 프록시된 요청만 처리
+
+---
+
+# 3. 엔드포인트 목록 및 기능 설명
 
 | 기능 | Method | Endpoint | 설명 |
 | --- | --- | --- | --- |
@@ -18,22 +24,22 @@
 
 ---
 
-# 2. API 요청/응답 예시
+# 4. API 요청/응답 예시
 
-### ▸ `/api/albums/embeddings`
+## a. `/api/albums/embeddings`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
   "images": [
-    "http://server:8000/img1.jpg",
-    "http://server:8000/img2.jpg"
+    "img1.jpg",
+    "img2.jpg"
   ]
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
@@ -42,80 +48,80 @@
 }
 ```
 
-### ▸ `/api/albums/duplicates`
+## b. `/api/albums/duplicates`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
   "images": [
-	  "http://server:8000/img1.jpg",
-	  "http://server:8000/img2.jpg",
-	  "http://server:8000/img3.jpg",
-	  "http://server:8000/img4.jpg"
+	  "img1.jpg",
+	  "img2.jpg",
+	  "img3.jpg",
+	  "img4.jpg"
 	]
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
   "message": "success",
   "data": [
-    ["http://server:8000/img1.jpg", "http://server:8000/img3.jpg"],
-    ["http://server:8000/img2.jpg", "http://server:8000/img4.jpg"]
+    ["img1.jpg", "img3.jpg"],
+    ["img2.jpg", "img4.jpg"]
   ]
 }
 ```
 
-### ▸ `/api/albums/quality`
+## c. `/api/albums/quality`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
   "images": [
-	  "http://server:8000/img1.jpg",
-	  "http://server:8000/img2.jpg",
-	  "http://server:8000/img3.jpg",
-	  "http://server:8000/img4.jpg"
+	  "img1.jpg",
+	  "img2.jpg",
+	  "img3.jpg",
+	  "img4.jpg"
 	]
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
   "message": "success",
   "data": [
-    "http://server:8000/img2.jpg",
-    "http://server:8000/img3.jpg"
+    "img2.jpg",
+    "img3.jpg"
   ]
 }
 ```
 
-### ▸ `/api/albums/categories`
+## d. `/api/albums/categories`
 
-- **Request**
+## **가. Request**
 
 ```json
 {
-  "categories": [
-          "food",
-	  "beach"
+	"concepts": [
+		"concept1",
+		"concept2"
 	],
   "images": [
-	  "http://server:8000/img1.jpg",
-	  "http://server:8000/img2.jpg",
-	  "http://server:8000/img3.jpg",
-	  "http://server:8000/img4.jpg"
+	  "img1.jpg",
+	  "img2.jpg",
+	  "img3.jpg",
+	  "img4.jpg"
 	]
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
@@ -123,40 +129,40 @@
   "data": [
     {
       "category": "food",
-      "images": ["http://server:8000/img1.jpg"]
+      "images": ["img1.jpg"]
     },
     {
       "category": "beach",
-      "images": ["http://server:8000/img2.jpg"]
+      "images": ["img2.jpg"]
     },
     {
       "category": "others",
-      "images": ["http://server:8000/img3.jpg", "http://server:8000/img4.jpg"]
+      "images": ["img3.jpg", "img4.jpg"]
     }
   ]
 }
 ```
 
-### ▸ `/api/albums/scores`
+## e. `/api/albums/score`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
   "categories": [
     {
       "category": "food",
-      "images": ["http://server:8000/img1.jpg"]
+      "images": ["img1.jpg"]
     },
     {
       "category": "beach",
-      "images": ["http://server:8000/img2.jpg"]
+      "images": ["img2.jpg"]
     }
   ]
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
@@ -165,134 +171,151 @@
     {
       "category": "food",
       "images": [
-        { "image": "http://server:8000/img1.jpg", "score": 0.91 }
+        { "image": "img1.jpg", "score": 0.91 }
       ]
     },
     {
       "category": "beach",
       "images": [
-        { "image": "http://server:8000/img2.jpg", "score": 0.86 }
+        { "image": "img2.jpg", "score": 0.86 }
       ]
     }
   ]
 }
 ```
 
-### ▸ `/api/albums/people`
+## f. `/api/albums/people`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
   "images": [
-	  "http://server:8000/img1.jpg",
-	  "http://server:8000/img2.jpg",
-	  "http://server:8000/img3.jpg",
-	  "http://server:8000/img4.jpg"
+	  "img1.jpg",
+	  "img2.jpg",
+	  "img3.jpg",
+	  "img4.jpg"
 	]
 }
 ```
 
-- **Response**
+### **나. Response**
 
-```json
+```java
 {
   "message": "success",
   "data": [
-    ["http://server:8000/img1.jpg", "http://server:8000/img3.jpg"],
-    ["http://server:8000/img2.jpg"]
+    {
+      "images": ["img1.jpg", "img3.jpg"],
+      "representative_face": {
+        "image": "img1.jpg",
+        "bbox": [x1, y1, x2, y2]  // 첫 번째 이미지 기준 얼굴 좌표
+      }
+    },
+    {
+      "images": ["img2.jpg", "img4.jpg"],
+      "representative_face": {
+        "image": "img2.jpg",
+        "bbox": [x1, y1, x2, y2]
+      }
+    }
   ]
 }
+
 ```
 
-### ▸ `/api/style`
+## g. `/api/style`
 
-- **Request**
+### **가. Request**
 
 ```json
 {
-  "image": "http://server:8000/img1.jpg",
+  "image": "img1.jpg",
   "style": "ghibli"
 }
 ```
 
-- **Response**
+### **나. Response**
 
 ```json
 {
   "message": "success",
-  "data": "http://server:8000/img1_styled.jpg"
+  "data": "img1_styled.jpg"
 }
 ```
 
-### ▸ 실패 응답 예시
+## h. 실패 응답 예시
 
-- **400 Bad Request** – 필드 누락 등 잘못된 요청 형식
-    
-    ```json
-    {
-      "message": "invalid_request",
-      "data": null
-    }
-    ```
-    
-- **403 Forbidden** – 인가되지 않은 접근
-    
-    ```json
-    {
-      "message": "unauthorized_server",
-      "data": null
-    }
-    ```
-    
-- **422 Unprocessable Entity** – URL 유효성 실패
-    
-    ```json
-    {
-        "message" : "invalid_image_url",
-        "data" : [
-            "http://server:8000/img4.jpg",
-            "http://server:8000/img6.jpg"
-        ]
-    }
-    ```
-    
-- **428 Precondition Required** – 이미지 임베딩이 캐시되어 있지 않음
-    
-    ```json
-    {
-        "message" : "embedding_required",
-        "data" : [
-            "http://server:8000/img4.jpg",
-            "http://server:8000/img6.jpg"
-        ]
-    }
-    ```
-    
-- **500 Internal Server Error** – 서버 처리 중 예기치 못한 오류
-    
-    ```json
-    {
-      "message": "internal_server_error",
-      "data": null
-    }
-    ```
-    
+### **가.400 Bad Request** – 필드 누락 등 잘못된 요청 형식
+
+```json
+{
+  "message": "invalid_request",
+  "data": null
+}
+```
+
+### **나. 403 Forbidden** – 인가되지 않은 접근
+
+```json
+{
+  "message": "unauthorized_server",
+  "data": null
+}
+```
+
+### **다. 422 Unprocessable Entity** – URL 유효성 실패
+
+```json
+{
+    "message" : "invalid_image_url",
+    "data" : [
+        "img4.jpg",
+        "img6.jpg"
+    ]
+}
+```
+
+### **라. 428 Precondition Required** – 이미지 임베딩이 캐시되어 있지 않음
+
+```json
+{
+    "message" : "invalid_image_url",
+    "data" : [
+        "img4.jpg",
+        "img6.jpg"
+    ]
+}
+```
+
+### **마. 500 Internal Server Error** – 서버 처리 중 예기치 못한 오류
+
+```json
+{
+  "message": "internal_server_error",
+  "data": null
+}
+```
 
 ---
 
-# 3. 입력/출력 스키마
+# 5. 입력/출력 스키마
 
-### ▸ 공통 입력 스키마
+## a. 공통 입력 스키마
 
 ```python
-from pydantic import BaseModel, HttpUrl, constr
+from pydantic import BaseModel, HttpUrl, constr, Field
 from typing import List
 
-# /embeddings, /duplicates, /quality, /categories, /people 등에서 공통 사용
-class ImageListRequest(BaseModel):
+# /embeddings, /duplicates, /quality, /people 등에서 공통 사용
+class ImageRequest(BaseModel):
     images: List[HttpUrl]
-
+    
+# /category 요청용
+class ImageConceptRequest(BaseModel):
+    concepts: list[str] = Field(default_factory=list)
+    images: List[HttpUrl]
+    
 # /scores 요청용
 class ImageCategoryGroup(BaseModel):
     category: str
@@ -307,7 +330,7 @@ class StyleRequest(BaseModel):
     style: constr(strip_whitespace=True, min_length=1)
 ```
 
-### ▸ 공통 출력 스키마
+## b. 공통 출력 스키마
 
 ```python
 from typing import Optional, List, Union
@@ -355,7 +378,7 @@ class StyleResponse(BaseMessage):
     data: HttpUrl
 ```
 
-### ▸ 예외 응답 스키마
+## c. 예외 응답 스키마
 
 ```python
 from typing import Optional, List, Dict
@@ -383,23 +406,24 @@ class EmbeddingRequiredResponse(BaseModel):
     data: List[HttpUrl]
 ```
 
-### ▸ 각 API와 연결 예시
+## d. 각 API와 연결 예시
 
 | API Endpoint | Request Model | Success Response | Error Response |
 | --- | --- | --- | --- |
-| `/api/albums/embeddings` | `ImageListRequest` | `EmptySuccessResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `ErrorResponse` |
-| `/api/albums/duplicates` | `ImageListRequest` | `ClusteredImageResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/albums/quality` | `ImageListRequest` | `QualityResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/albums/categories` | `ImageListRequest` | `CategoryResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/albums/scores` | `CategoryScoreRequest` | `ScoreResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
-| `/api/albums/people` | `ImageListRequest` | `ClusteredImageResponse`  | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/embeddings` | `ImageRequest` | `EmptySuccessResponse` | `UnauthorizedServerResponse`, 
+`InvalidImageUrlResponse`, `ErrorResponse` |
+| `/api/albums/duplicates` | `ImageRequest` | `ClusteredImageResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/quality` | `ImageRequest` | `QualityResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/categories` | `ImageConceptRequest` | `CategoryResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/score` | `CategoryScoreRequest` | `ScoreResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
+| `/api/albums/people` | `ImageRequest` | `ClusteredImageResponse`  | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `EmbeddingRequiredResponse`, `ErrorResponse` |
 | `/api/style`  | `StyleRequest` | `StyleResponse` | `UnauthorizedServerResponse`, `InvalidImageUrlResponse`, `ErrorResponse` |
 
 ---
 
-# 4. 서비스 구조에서의 역할 및 연동 관계
+# 6. 서비스 구조에서의 역할 및 연동 관계
 
-### 아키텍처 요약
+## a. 아키텍처 요약
 
 ```
 (Client)
@@ -430,8 +454,8 @@ class EmbeddingRequiredResponse(BaseModel):
     
     ```html
     embedding ──> category  ──> score
-                            ├─> duplicate
-                            └─> quality
+    					├─> duplicate
+    					└─> quality
     ────────────> people
     ────────────> style
     ```
@@ -443,8 +467,6 @@ class EmbeddingRequiredResponse(BaseModel):
     | --- | --- | --- |
     | 400 | "invalid_request" | null |
     | 403 | “unauthorized_server” | null |
-    | 422 | "invalid_image_url" | `["url1", "url2", ...]` |
-    | 428 | "embedding_required" | `["url1", "url2", ...]` |
+    | 422 | "invalid_image_url" | `{ "images": ["invalid_url1", "url2"] }` |
+    | 428 | "embedding_required" | `{ "missing": ["url1", "url2", ...] }` |
     | 500 | "internal_server_error" | null |
-
----
