@@ -77,7 +77,16 @@
     - [우리 서비스에 메시지 큐 도입이 적절한 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85%EC%9D%B4-%EC%A0%81%EC%A0%88%ED%95%9C-%EC%9D%B4%EC%9C%A0)
     - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)  
 ### c. 관련 지식
-  - 
+  - [FastAPI + Uvicorn 동작 원리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI---Uvicorn-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
+  - [FastAPI 요청 처리 흐름](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84)
+  - [Python GIL 해제 연산의 병렬 처리 구조](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-GIL-%ED%95%B4%EC%A0%9C-%EC%97%B0%EC%82%B0%EC%9D%98-%EB%B3%91%EB%A0%AC-%EC%B2%98%EB%A6%AC-%EA%B5%AC%EC%A1%B0)
+  - [[GPU 서버 이전] GPU-Cuda의 이해](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGPU-%EC%84%9C%EB%B2%84-%EC%9D%B4%EC%A0%84%5D-GPU%E2%80%90Cuda%EC%9D%98-%EC%9D%B4%ED%95%B4)
+  - [[GPU 모델 병렬 처리] Single GPU Inference Using GPU to the Max Potential 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGPU-%EB%AA%A8%EB%8D%B8-%EB%B3%91%EB%A0%AC-%EC%B2%98%EB%A6%AC%5D-Single-GPU-Inference-Using-GPU-to-the-Max-Potential-%EC%9A%94%EC%95%BD)
+  - [메시지 큐](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90%3F)
+  - [인프라] 리소스 사용량 제한 및 큐 적용 방안 탐색
+    - [도커 없이 멀티프로세스 + cgroup 사용](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%8F%84%EC%BB%A4-%EC%97%86%EC%9D%B4-%EB%A9%80%ED%8B%B0%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4---cgroup-%EC%82%AC%EC%9A%A9)
+    - [도커 기반 실행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-%EC%8B%A4%ED%96%89)
+    - [쿠버네티스 환경](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4-%ED%99%98%EA%B2%BD)
 ---
 ## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
