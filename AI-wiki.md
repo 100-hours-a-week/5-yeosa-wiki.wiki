@@ -8,6 +8,74 @@
 - [개발 세팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B0%9C%EB%B0%9C-%EC%84%B8%ED%8C%85)
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
 ---
+## 01. 설계
+### a. API 설계
+  - [API 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
+    - [인물분류 API 명세 수정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC%EB%B6%84%EB%A5%98-api-%EB%AA%85%EC%84%B8-%EC%88%98%EC%A0%95)
+### b. 모델 추론 성능 최적화
+#### 가. 사용 모델 검토
+  - 이미지 임베딩
+    - [후보 모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94(CLIP,-RAM))
+    - [CLIP 모델 선정 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9-CLIP-%EB%AA%A8%EB%8D%B8-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
+      - [성능 테스트 결과 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC-%EC%9A%94%EC%95%BD)
+  - 하이라이트 사진 추천
+    - [후보 모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C-%ED%9B%84%EB%B3%B4-%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0)
+    - [CLIP 모델 선정 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%84%A0%EC%A0%95-CLIP-%EB%AA%A8%EB%8D%B8-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
+  - 인물 분류
+    - [후보 모델 개요 및 비교](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC-%EB%B6%84%EB%A5%98-%ED%9B%84%EB%B3%B4-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EB%B9%84%EA%B5%90)
+    - [face-recognition 모델 선정 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/face%E2%80%90recognition-%EB%AA%A8%EB%8D%B8-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
+  - 스타일 변환
+    - [후보 모델 개요 및 비교, Stable diffusion 선정 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8A%A4%ED%83%80%EC%9D%BC-%EB%B3%80%ED%99%98-%ED%9B%84%EB%B3%B4-%EB%AA%A8%EB%8C%88-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EB%B9%84%EA%B5%90,-%EC%84%A0%EC%A0%95-%EC%9D%B4%EC%9C%A0)
+#### 나. 성능 테스트
+  - [설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%84%A4%EA%B3%84)
+  - [CLIP](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CLIP-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+  - [face-recognition](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/face_recognition-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)
+  - [yolo+arcface](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/yolo-arcface)
+  - [stable diffusion](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/stable-diffusion-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)
+#### 다. 모델 활용 플로우
+  - [CLIP](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CLIP-%EB%AA%A8%EB%8D%B8-%ED%99%9C%EC%9A%A9-%ED%94%8C%EB%A1%9C%EC%9A%B0)
+  - [face-recognition](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/face_recognition-%EB%AA%A8%EB%8D%B8-%ED%99%9C%EC%9A%A9-%ED%94%8C%EB%A1%9C%EC%9A%B0)
+  - [stable diffusion](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/stable-diffusion-%EB%AA%A8%EB%8D%B8-%ED%99%9C%EC%9A%A9-%ED%94%8C%EB%A1%9C%EC%9A%B0)
+#### 라. 병목 요소 식별
+  - [병목 요소 식별](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B3%91%EB%AA%A9-%EC%9A%94%EC%86%8C-%EC%8B%9D%EB%B3%84)
+#### 마. 최적화 계획과 기대 성능 지표
+  - [CLIP](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CLIP-%EC%B5%9C%EC%A0%81%ED%99%94-%EA%B3%84%ED%9A%8D%EA%B3%BC-%EA%B8%B0%EB%8C%80-%EC%84%B1%EB%8A%A5-%EC%A7%80%ED%91%9C)
+    - [왜 GIL에도 불구하고, torch.set_num_threads가 유효할까?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%8B%A8%EC%9D%BC-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%99%98%EA%B2%BD%EC%9D%B8-%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%97%90%EC%84%9C,-%EC%99%9C-%EC%8A%A4%EB%A0%88%EB%93%9C-%EC%88%98-%EC%A0%9C%ED%95%9C%EC%9D%B4-%EC%9C%A0%ED%9A%A8%ED%96%88%EC%9D%84%EA%B9%8C%3F)
+  - [face-recognition](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/face-recognition-%EC%B5%9C%EC%A0%81%ED%99%94-%EA%B3%84%ED%9A%8D%EA%B3%BC-%EA%B8%B0%EB%8C%80-%EC%84%B1%EB%8A%A5-%EC%A7%80%ED%91%9C)
+  - [stable diffusion](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/stable-diffusion-%EC%B5%9C%EC%A0%81%ED%99%94-%EA%B3%84%ED%9A%8D%EA%B3%BC-%EA%B8%B0%EB%8C%80-%EC%84%B1%EB%8A%A5-%EC%A7%80%ED%91%9C)
+#### 바. 태스크별 리소스 분배 방안
+  - [스타일 변환 gpu 사용률 체크(코랩 환경)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8A%A4%ED%83%80%EC%9D%BC-%EB%B3%80%ED%99%98-gpu-%EC%82%AC%EC%9A%A9%EB%A5%A0-%EC%B2%B4%ED%81%AC(%EC%BD%94%EB%9E%A9-%ED%99%98%EA%B2%BD))
+  - [테스크별 리소스(cpu, mem) 사용량 제한 방안 탐색](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%A0%9C%ED%95%9C-%EB%B0%A9%EC%95%88)
+  - VM 인스턴스 선택
+    - [CPU server](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-CPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
+    - [GPU server](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-GPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
+### c. 서비스 아키텍처 모듈화
+  - [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
+### d. 서비스 인프라 확장성과 모니터링 설계
+  - [확장성을 고려한 배포 아키텍처 다이어그램](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%99%95%EC%9E%A5%EC%84%B1%EC%9D%84-%EA%B3%A0%EB%A0%A4%ED%95%9C-%EB%B0%B0%ED%8F%AC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
+    - [NAT 병목과 메시지큐, Connection Pool 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%97%AC%EB%9F%AC-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4%EC%97%90%EC%84%9C-Gemini-API-%EC%9A%94%EC%B2%AD%EC%9D%B4-%EB%8F%99%EC%8B%9C%EC%97%90-%EB%82%98%EA%B0%80%EB%A9%B4,-NAT-%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%EC%97%90%EC%84%9C-%EB%B3%91%EB%AA%A9%EC%9D%B4-%EB%B0%9C%EC%83%9D%ED%95%98%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C%3F)
+    - [Redis를 활용한 GPU 요청 메시지 큐 도입 방안](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%97%AC%EB%9F%AC-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4%EC%97%90%EC%84%9C-%EB%8F%99%EC%8B%9C%EC%97%90-GPU-%EC%8A%A4%ED%83%80%EC%9D%BC-%EB%B3%80%ED%99%98-%EC%9A%94%EC%B2%AD%EC%9D%B4-%EB%B0%9C%EC%83%9D%ED%95%98%EB%A9%B4,-GPU-%EC%84%9C%EB%B2%84%EC%97%90-%EA%B3%BC%EB%8F%84%ED%95%9C-%EB%B6%80%ED%95%98%EA%B0%80-%EC%A7%91%EC%A4%91%EB%90%98%EC%96%B4-%EB%B3%91%EB%AA%A9%EC%9D%B4-%EC%83%9D%EA%B8%B0%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C%3F)
+    - [Redis 구성 방안](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-FastAPI-%EC%84%9C%EB%B2%84%EA%B0%80-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%BA%90%EC%8B%9C%EC%99%80-GPU-%EC%9A%94%EC%B2%AD-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90%EB%8F%84-Backend-%EC%84%9C%EB%B2%84%EC%99%80-%EA%B0%99%EC%9D%80-Redis%EC%97%90-%ED%95%A8%EA%BB%98-%EC%98%AC%EB%A0%A4%EB%8F%84-%EB%90%A0%EA%B9%8C%3F)
+  - [사용한 인프라 기술 및 서비스 명세](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%82%AC%EC%9A%A9%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EA%B8%B0%EC%88%A0-%EB%B0%8F-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%AA%85%EC%84%B8)
+  - [모니터링 대상 지표 목록과 수집/시각화 방법](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8C%80%EC%83%81-%EC%A7%80%ED%91%9C-%EB%AA%A9%EB%A1%9D%EA%B3%BC-%EC%88%98%EC%A7%91-%EC%8B%9C%EA%B0%81%ED%99%94-%EB%B0%A9%EB%B2%95)
+  - 간이 부하 테스트 또는 시뮬레이션 결과
+    - [초기 부하 테스트 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B4%88%EA%B8%B0-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+    - [부하 용량 변경 및 인스턴스 유형 변경 후 부하 테스트 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B6%80%ED%95%98-%EC%9A%A9%EB%9F%89-%EB%B3%80%EA%B2%BD-%EB%B0%8F-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EC%9C%A0%ED%98%95-%EB%B3%80%EA%B2%BD-%ED%9B%84-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+    - [병렬로딩 및 버킷 인증&연결 사전 처리 후 부하 테스트 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B3%91%EB%A0%AC%EB%A1%9C%EB%94%A9-%EB%B0%8F-%EB%B2%84%ED%82%B7-%EC%9D%B8%EC%A6%9D&%EC%97%B0%EA%B2%B0-%EC%82%AC%EC%A0%84-%EC%B2%98%EB%A6%AC-%ED%9B%84-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+    - [요청 병렬 처리 후 테스트 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%94%EC%B2%AD-%EB%B3%91%EB%A0%AC-%EC%B2%98%EB%A6%AC-%ED%9B%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A7%84%ED%96%89)
+    - [aiohttp + signedURL 테스트 및 미반영 결론 도출](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/aiohttp---signedURL-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EB%AF%B8%EB%B0%98%EC%98%81-%EA%B2%B0%EB%A1%A0-%EB%8F%84%EC%B6%9C)
+  - [제안한 인프라/모니터링 설계가 팀 서비스의 향후 성장과 안정적 운영에 어떻게 기여하는지에 대한 설명](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%A0%9C%EC%95%88%ED%95%9C-%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84%EA%B0%80-%ED%8C%80-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%ED%96%A5%ED%9B%84-%EC%84%B1%EC%9E%A5%EA%B3%BC-%EC%95%88%EC%A0%95%EC%A0%81-%EC%9A%B4%EC%98%81%EC%97%90-%EC%96%B4%EB%96%BB%EA%B2%8C-%EA%B8%B0%EC%97%AC%ED%95%98%EB%8A%94%EC%A7%80%EC%97%90-%EB%8C%80%ED%95%9C-%EC%84%A4%EB%AA%85)
+### e. 최종 통합 설계 및 회고
+  - [최종 통합된 서비스 아키텍처 다이어그램 및 설명](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9%EB%90%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%B0%8F-%EC%84%A4%EB%AA%85)
+  - [서비스 구성요소 간 연동 흐름](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C-%EA%B0%84-%EC%97%B0%EB%8F%99-%ED%9D%90%EB%A6%84)
+  - [단계별 설계를 통한 아키텍처 진화 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%8B%A8%EA%B3%84%EB%B3%84-%EC%84%A4%EA%B3%84%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%A7%84%ED%99%94-%EC%9A%94%EC%95%BD)
+  - [완성된 시스템의 성능/품질 평가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%99%84%EC%84%B1%EB%90%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98-%EC%84%B1%EB%8A%A5-%ED%92%88%EC%A7%88-%ED%8F%89%EA%B0%80)
+  - [아키텍처 종합 평가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%A2%85%ED%95%A9-%ED%8F%89%EA%B0%80)
+  - [개선 아이디어 및 확장 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EA%B0%9C%EC%84%A0-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EB%B0%8F-%ED%99%95%EC%9E%A5-%EA%B3%84%ED%9A%8D)
+  - 설계 회고
+    - [단계별 설계 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84%EB%B3%84-%ED%9A%8C%EA%B3%A0)
+    - [전체 프로젝트 설계 회고](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%A0%84%EC%B2%B4-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EA%B3%84-%ED%9A%8C%EA%B3%A0)
+---
 ## 02. 기능 구현 및 개선
 ### a. 카테고리 분류
   - 구현 완료 사항
@@ -101,27 +169,5 @@
 ---
 ## 04. 기술 선정 이유
   - [Fast API 사용 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Fast-API-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
-## 📦 03. API 설계
-- [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
-- [모델 API 설계 - 1단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
-
-## 🚀 04. 사용 모델 검토
-- [모델 검토 및 추론 성능 최적화 - 2단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
-
-## ⚙️ 05. 아키텍처
-- [이미지 처리(임베딩, 분류, 중복 필터링) 컨테이너](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%B2%98%EB%A6%AC-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88(%EC%9E%84%EB%B2%A0%EB%94%A9,-%ED%83%9C%EA%B9%85,-%EC%A4%91%EB%B3%B5-%ED%95%84%ED%84%B0%EB%A7%81))
-- [Fast API 아키텍쳐](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Fast-API-Server-Architecture)
-- [서비스 아키텍처 모듈화 - 3단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
-- [서비스 인프라 확장성과 모니터링 설계 - 7단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84)
-- [최종 통합 설계 및 회고 - 8단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
-
-## 🧐 06. 적용 여부 검토
-- [LangChain 기반 멀티스텝 AI 구현 검토 - 4단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/LangChain-%EA%B8%B0%EB%B0%98-%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%EA%B5%AC%ED%98%84-%EA%B2%80%ED%86%A0(4%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
-- [RAG 적용 여부 검토 - 5단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/RAG-%EC%A0%81%EC%9A%A9-%EC%84%A4%EA%B3%84(5%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C))
-- [MCP 활용 여부 검토 - 6단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/MCP-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
-
-## 😰 07. 태스크별 리소스 분배 방안
-- [태스크별 리소스 사용량 제한 방안 탐색](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%A0%9C%ED%95%9C-%EB%B0%A9%EC%95%88)
-- [CPU SERVER 인스턴스 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-CPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
-- [GPU SERVER 인스턴스 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-GPU-SERVER-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B2%80%ED%86%A0)
-
+  - []()
+  - []()
