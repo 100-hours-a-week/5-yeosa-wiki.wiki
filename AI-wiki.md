@@ -37,7 +37,14 @@
 ---
 ## 03. 성능 및 아키텍처, 인프라 개선
 ### a. 완료 사항
-- 
+  - [CORS 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CORS-%EA%B2%80%ED%86%A0)
+  - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
+  - 이미지 로딩 개선
+    - [로딩 방식 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A1%9C%EB%94%A9-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0)
+    - [비동기 구조 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B9%84%EB%8F%99%EA%B8%B0-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
+  - CPU 서버 과부하 대응(MVP)
+    - [def -> async def 변환]()
+  - []()
 ## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 - [모델 API 설계 - 1단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
