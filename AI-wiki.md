@@ -88,6 +88,19 @@
     - [도커 기반 실행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%8F%84%EC%BB%A4-%EA%B8%B0%EB%B0%98-%EC%8B%A4%ED%96%89)
     - [쿠버네티스 환경](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4-%ED%99%98%EA%B2%BD)
 ---
+## 04. 트러블 슈팅 / 리팩토링
+### a. 기능 구현 관련
+  - [[트러블 슈팅] 멀티프로세스 도입 테스트 Value is not an object: null](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-%EB%A9%80%ED%8B%B0%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8-Value-is-not-an-object:-null)
+  - [[트러블 슈팅][하이라이트 사진 추천] Linear Probing 학습 과정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-Linear-Probing-%ED%95%99%EC%8A%B5-%EA%B3%BC%EC%A0%95)
+### b. 환경 관련
+  - [[리팩토링] mypy를 이용한 타입힌트, 서브 클래스 시그니처 불일치, 타입 불일치 리팩토링](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%5D-mypy%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%ED%83%80%EC%9E%85%ED%9E%8C%ED%8A%B8,-%EC%84%9C%EB%B8%8C-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98-%EB%B6%88%EC%9D%BC%EC%B9%98,-%ED%83%80%EC%9E%85-%EB%B6%88%EC%9D%BC%EC%B9%98-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)
+  - [[트러블 슈팅] torch 2.5.1 버전 설치 문제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-torch-2.5.1-%EB%B2%84%EC%A0%84-%EC%84%A4%EC%B9%98-%EB%AC%B8%EC%A0%9C)
+  - [[트러블 슈팅] 도커로 서버 실행 시 문제점 파악을 위해 로깅 추가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EB%8F%84%EC%BB%A4%EB%A1%9C-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89-%EC%8B%9C-%EB%AC%B8%EC%A0%9C%EC%A0%90-%ED%8C%8C%EC%95%85%EC%9D%84-%EC%9C%84%ED%95%B4-%EB%A1%9C%EA%B9%85-%EC%B6%94%EA%B0%80)
+### c. 관련 지식
+  - [FastAPI 로깅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EB%A1%9C%EA%B9%85)
+---
+## 04. 기술 선정 이유
+  - [Fast API 사용 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Fast-API-%EC%82%AC%EC%9A%A9-%EC%9D%B4%EC%9C%A0)
 ## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 - [모델 API 설계 - 1단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
