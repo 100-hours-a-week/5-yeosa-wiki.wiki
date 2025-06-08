@@ -42,16 +42,16 @@
 
 ### 가. 유사도 계산
 
-- 각 이미지 III에 대해 텍스트 쌍 $T_{\text{pos}}, T_{\text{neg}}$와의 cosine similarity 계산:
+- 각 이미지 III에 대해 텍스트 쌍 $$T_{\text{pos}}, T_{\text{neg}}$$와의 cosine similarity 계산:
     
-    $spos=cos(fI,fTpos),sneg=cos(fI,fTneg)$
+    $$spos=cos(fI,fTpos),sneg=cos(fI,fTneg)$$
     
 
 ### 나. 소프트맥스 적용
 
 - 위 두 유사도에 softmax 적용하여 “긍정적인 쪽”에 얼마나 가까운지 확률화:
     
-    $p= \frac{e^{s_{\text{pos}}}}{e^{s_{\text{pos}}} + e^{s_{\text{neg}}}}$
+    $$p= \frac{e^{s_{\text{pos}}}}{e^{s_{\text{pos}}} + e^{s_{\text{neg}}}}$$
     
     → 이 값이 최종 품질 점수로 사용됨 (0~1 범위)
     
@@ -142,9 +142,9 @@
 
 - 이미지 A (score=7.9) vs B (score=8.0) → 유사도는 **비슷해야 함**
 - 이미지 A (score=2.0) vs C (score=8.0) → 유사도는 **크게 달라야 함**
-- 이걸 수식으로 표현하면: $\text{Loss}_{\text{reg}} = \left( \Delta \text{cos}(I_1, T) - \Delta y \right)^2$
-- $\Delta \text{cos}(I_1, T)$: 이미지 간 cosine similarity 차이
-- $\Delta y$: 실제 품질 점수 차이
+- 이걸 수식으로 표현하면: $$\text{Loss}_{\text{reg}} = \left( \Delta \text{cos}(I_1, T) - \Delta y \right)^2$$
+- $$\Delta \text{cos}(I_1, T)$$: 이미지 간 cosine similarity 차이
+- $$\Delta y$$: 실제 품질 점수 차이
     
     → 이 둘이 일치하게끔 정규화 (regularization)
     
@@ -164,17 +164,17 @@
 - GRMP-IQA에서 **soft prompt를 학습시킬 때**, 단순히 회귀 손실(MSE 등)만 쓰는 게 아니라, **Gradient Regularization 손실도 함께 사용해서** "품질 차이에 민감하게 작동하는 soft prompt"를 만들도록 유도.
 - 학습할 때 사용하는 **전체 손실 함수**는 다음과 같이 구성:
     
-    $\mathcal{L}_{\text{total}}$ = $\underbrace{\mathcal{L}_{\text{regression}}}_{\text{예측 점수 vs 실제 점수}}$ + $\lambda \cdot \underbrace{\mathcal{L}_{\text{reg}}}_{\text{cosine 변화량 vs 품질 변화량}}$
+    $$\mathcal{L}_{\text{total}}$$ = $$\underbrace{\mathcal{L}_{\text{regression}}}_{\text{예측 점수 vs 실제 점수}}$$ + $$\lambda \cdot \underbrace{\mathcal{L}_{\text{reg}}}_{\text{cosine 변화량 vs 품질 변화량}}$$
     
-    - `$\mathcal{L}_{\text{regression}}$`
+    - `$$\mathcal{L}_{\text{regression}}$$`
         
         → 예: 이미지 품질 점수를 맞추는 MSE Loss (예측 점수 - 실제 점수)
         
-    - `$\mathcal{L}_{\text{reg}}$`
+    - `$$\mathcal{L}_{\text{reg}}$$`
         
         → 두 이미지 쌍 간 cosine similarity 변화량과 실제 품질 차이의 차이를 최소화
         
-    - `$\lambda$`
+    - `$$\lambda$$`
         
         → 두 손실의 균형을 맞추는 가중치 하이퍼파라미터
         
