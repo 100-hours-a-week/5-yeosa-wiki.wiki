@@ -3,7 +3,7 @@
 이 위키는 ONGI 프로젝트의 AI 파트와 관련된 모든 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
 
 ---
-## 01. 컨벤션 및 세팅
+## 00. 컨벤션 및 세팅
 - [컨벤션](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [개발 세팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B0%9C%EB%B0%9C-%EC%84%B8%ED%8C%85)
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
@@ -57,7 +57,28 @@
       - [Embedding 세마포어 설정 후 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Embedding-%EC%84%B8%EB%A7%88%ED%8F%AC%EC%96%B4-%EC%84%A4%EC%A0%95-%ED%9B%84-%ED%85%8C%EC%8A%A4%ED%8A%B8)
       - [세마포어 대신 Task Queue 도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%B8%EB%A7%88%ED%8F%AC%EC%96%B4-%EB%8C%80%EC%8B%A0-Task-Queue-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
       - [세마포어 위치 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%84%B8%EB%A7%88%ED%8F%AC%EC%96%B4-%EC%9C%84%EC%B9%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)
-  - []()
+  - 추론 모델 GPU 서버 이전
+    - [구조 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B5%AC%EC%A1%B0-%EC%9A%94%EC%95%BD)
+    - [고려 사항](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B3%A0%EB%A0%A4-%EC%82%AC%ED%95%AD)
+    - [GPU 사용 최적화를 위해 개선한 코드](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/GPU-%EC%82%AC%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%B4-%EA%B0%9C%EC%84%A0%ED%95%9C-%EC%BD%94%EB%93%9C)
+### b. 향후 계획
+  - GPU에서 모델 병렬 처리 계획
+    - [Multi Stream 도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Multi-Stream-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [왜 Multi Stream이 효과가 없는가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%99%9C-Multi-Stream%EC%9D%B4-%ED%9A%A8%EA%B3%BC%EA%B0%80-%EC%97%86%EB%8A%94%EA%B0%80)
+    - [병목지점 식별 테스트(Embedding 생략)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B3%91%EB%AA%A9%EC%A7%80%EC%A0%90-%EC%8B%9D%EB%B3%84-%ED%85%8C%EC%8A%A4%ED%8A%B8(Embedding-%EC%83%9D%EB%9E%B5))
+  - 멀티 스레드 → 멀테 프로세스 & Redis 구조 변경
+    - [[Gunicorn] gunicorn.config.py 구성 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-gunicorn.config.py-%EA%B5%AC%EC%84%B1-%EC%84%A4%EA%B3%84)
+    - [[Gunicorn] 멀티 프로세스 아키텍쳐 Docker 활용 관련](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-Docker-%ED%99%9C%EC%9A%A9-%EA%B4%80%EB%A0%A8)
+    - [[Gunicorn] 모델 preload 주의 사항 (프로세스 간 리소스 공유 이슈)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%AA%A8%EB%8D%B8-preload-%EC%A3%BC%EC%9D%98-%EC%82%AC%ED%95%AD-(%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EA%B0%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EA%B3%B5%EC%9C%A0-%EC%9D%B4%EC%8A%88))
+    - [[Gunicorn] 멀티 프로세스 서버 로그 분석](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%9C%EB%B2%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EC%84%9D)
+    - [[Redis] 도입 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BRedis%5D-%EB%8F%84%EC%9E%85-%EC%A7%84%ED%96%89)
+    - [추후 도입하 사항들](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B6%94%ED%9B%84-%EB%8F%84%EC%9E%85%ED%95%A0-%EC%82%AC%ED%95%AD%EB%93%A4)
+  - 메시지 큐 & Kafka 도입 계획
+    - [우리 서비스에 메시지 큐 도입이 적절한 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85%EC%9D%B4-%EC%A0%81%EC%A0%88%ED%95%9C-%EC%9D%B4%EC%9C%A0)
+    - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)  
+### c. 관련 지식
+  - 
+---
 ## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
 - [모델 API 설계 - 1단계 과제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/API-%EC%84%A4%EA%B3%84-%E2%80%90-1%EB%8B%A8%EA%B3%84-%EA%B3%BC%EC%A0%9C)
