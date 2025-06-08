@@ -20,14 +20,20 @@
     - [V2 로직(pHash + Hamming Distance 활용)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V2-%EB%A1%9C%EC%A7%81(OpenCV-%ED%99%9C%EC%9A%A9))
 ### 저품질 사진 필터링
   - 구현 완료 사항
-  - 개선 계획
-- 하이라이트 사진 추천
+    - [V1 로직(CLIP Prompt Embedding)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V1-%EB%A1%9C%EC%A7%81(CLIP-Prompt-Embedding))
+    - [V2 로직(OpenCV Laplacian Variance)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V2-%EB%A1%9C%EC%A7%81(OpenCV-Laplacian-Variance))
+### 하이라이트 사진 추천
   - 구현 완료 사항
-  - 개선 계획
-- 인물 분류
+    - [V1 로직(Linear Probing)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V1-%EB%A1%9C%EC%A7%81(Linear-Probing))
+  - [개선 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Aesthetic-Score-%EA%B3%A0%EB%8F%84%ED%99%94-%EB%B0%A9%EC%95%88)
+### 인물 분류
   - 구현 완료 사항
-  - 개선 계획
-- 관련 지식
+    - [인물 분류 성능 향상 (DBSCAN vs HDBSCAN 비교, 클러스터링 후처리 적용)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EB%AC%BC-%EB%B6%84%EB%A5%98-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81-(DBSCAN-vs-HDBSCAN-%EB%B9%84%EA%B5%90,-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EB%A7%81-%ED%9B%84%EC%B2%98%EB%A6%AC-%EC%A0%81%EC%9A%A9))
+    - [GPU 서버에서 인물 분류 속도 최적화 시도](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/gpu-%EC%84%9C%EB%B2%84%EC%97%90%EC%84%9C-%EC%9D%B8%EB%AC%BC-%EB%B6%84%EB%A5%98-%EC%86%8D%EB%8F%84-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%8B%9C%EB%8F%84)
+### 관련 지식
+  - [[카테고리 분류] CLIP 이미지 임베딩과 텍스트 임베딩이 따로 군집을 이루는 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%B6%84%EB%A5%98%5D-CLIP-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%9E%84%EB%B2%A0%EB%94%A9%EC%9D%B4-%EB%94%B0%EB%A1%9C-%EA%B5%B0%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%A3%A8%EB%8A%94-%EC%9D%B4%EC%9C%A0)
+  - [[저품질 사진 필터링] Quality Assessment 방식](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%A0%80%ED%92%88%EC%A7%88-%EC%82%AC%EC%A7%84-%ED%95%84%ED%84%B0%EB%A7%81%5D-Quality-Assessment-%EB%B0%A9%EC%8B%9D)
+  - [[하이라이트 사진 추천] CLIP knows image aesthetics 논문 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-CLIP-knows-image-aesthetics-%EB%85%BC%EB%AC%B8-%EC%9A%94%EC%95%BD)
 
 ## 📦 03. API 설계
 - [API 명세 - 구글 시트](https://docs.google.com/spreadsheets/d/1spP9P88Rj7WwetS3SQaXliyv_WitiE8YSmn95qWlQ6A/edit?gid=1878554884#gid=1878554884)
