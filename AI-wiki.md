@@ -7,18 +7,18 @@
 - [컨벤션](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [개발 세팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B0%9C%EB%B0%9C-%EC%84%B8%ED%8C%85)
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
-
+---
 ## 02. 기능 구현 및 개선
-- 카테고리 분류
+### 카테고리 분류
   - 구현 완료 사항
     - [V1 로직](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V1-%EB%A1%9C%EC%A7%81)
     - [V2 로직(계층 구조 도입)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V2-%EB%A1%9C%EC%A7%81(%EA%B3%84%EC%B8%B5-%EA%B5%AC%EC%A1%B0-%EB%8F%84%EC%9E%85))
   - [개선 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B6%94%EA%B0%80%EC%A0%81%EC%9C%BC%EB%A1%9C-%EA%B0%9C%EC%84%A0%ED%95%A0-%EC%82%AC%ED%95%AD)
-- 중복 사진 판별
+### 중복 사진 판별
   - 구현 완료 사항
     - [V1 로직(CLIP 활용)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V1-%EB%A1%9C%EC%A7%81(CLIP-%ED%99%9C%EC%9A%A9))
     - [V2 로직(pHash + Hamming Distance 활용)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/V2-%EB%A1%9C%EC%A7%81(OpenCV-%ED%99%9C%EC%9A%A9))
-- 저품질 사진 필터링
+### 저품질 사진 필터링
   - 구현 완료 사항
   - 개선 계획
 - 하이라이트 사진 추천
