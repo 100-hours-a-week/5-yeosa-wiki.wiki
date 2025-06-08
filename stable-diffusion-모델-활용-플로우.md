@@ -1,14 +1,18 @@
-### 📌 개요
+# stable diffusion
 
-백엔드에서 **이미지 파일명과 스타일명**을 입력한다.
+진행 상태: 완료
+상위 작업: 3. 모델 활용 플로우 (3%20%E1%84%86%E1%85%A9%E1%84%83%E1%85%A6%E1%86%AF%20%E1%84%92%E1%85%AA%E1%86%AF%E1%84%8B%E1%85%AD%E1%86%BC%20%E1%84%91%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A9%E1%84%8B%E1%85%AE%201d954217ba3f807d92c9e138de8d9dc9.md)
 
-CPU 서버는 이를 바탕으로 스타일 프롬프트를 **Gemini API로 생성**하고,
+# 1. 개요
 
-해당 프롬프트 및 변환 설정을 **GPU 서버에서 동작 중인 Stable Diffusion WebUI에 API 요청**한다.
+- 백엔드에서 **이미지 파일명과 스타일명**을 입력한다.
+- CPU 서버는 이를 바탕으로 스타일 프롬프트를 **Gemini API로 생성**하고,
+- 해당 프롬프트 및 변환 설정을 **GPU 서버에서 동작 중인 Stable Diffusion WebUI에 API 요청**한다.
+- 결과 이미지는 base64 디코딩 후 GCS에 업로드되고, 해당 URL이 백엔드에 반환된다.
 
-결과 이미지는 base64 디코딩 후 GCS에 업로드되고, 해당 URL이 백엔드에 반환된다.
+---
 
-## 전체 처리 흐름 요약
+# 2. 전체 처리 흐름 요약
 
 ```
 [1] 백엔드에서 이미지 파일명 + 스타일명 입력
@@ -26,9 +30,11 @@ CPU 서버는 이를 바탕으로 스타일 프롬프트를 **Gemini API로 생�
 [7] GCS URL 반환
 ```
 
-## 단계별 설명 (CPU 서버 관점)
+---
 
-### 1. 백엔드 입력 예시
+# 3. 단계별 설명 (CPU 서버 관점)
+
+## a. 백엔드 입력 예시
 
 ```json
 {
@@ -37,9 +43,7 @@ CPU 서버는 이를 바탕으로 스타일 프롬프트를 **Gemini API로 생�
 }
 ```
 
----
-
-### 2. 이미지 base64 변환
+## b. 이미지 base64 변환
 
 ```python
 import base64
@@ -49,11 +53,9 @@ def image_to_base64(image_path: str) -> str:
         return base64.b64encode(f.read()).decode("utf-8")
 ```
 
----
+## c. Gemini API 요청 프롬프트 구성
 
-### 3. Gemini API 요청 프롬프트 구성
-
-Gemini에게 요청 시 **예시 프롬프트**를 함께 제공하여 스타일을 유도함:
+- Gemini에게 요청 시 **예시 프롬프트**를 함께 제공하여 스타일을 유도함:
 
 ```python
 style = "ghibli"
@@ -67,9 +69,7 @@ gemini_instruction = (
 )
 ```
 
----
-
-### 4. 최종 프롬프트 조합 코드
+## d. 최종 프롬프트 조합 코드
 
 ```python
 def build_final_prompt(style: str, gemini_tags: str) -> str:
@@ -78,15 +78,13 @@ def build_final_prompt(style: str, gemini_tags: str) -> str:
     return f"{style} style, {gemini_tags}, {base_tags}, {lora_tag}"
 ```
 
-### 예시 출력:
+- 예시 출력
 
 ```
 ghibli style, 1girl, 1boy, looking at viewer, ..., clean lineart, ..., <lora:ghibli_style_offset:1.1>
 ```
 
----
-
-### 5. Stable Diffusion 고정 negative_prompt (코드 내 상수)
+## e. Stable Diffusion 고정 negative_prompt (코드 내 상수)
 
 ```python
 NEGATIVE_PROMPT = (
@@ -96,9 +94,7 @@ NEGATIVE_PROMPT = (
 )
 ```
 
----
-
-### 6. Stable Diffusion 서버 요청 코드 예시
+## f. Stable Diffusion 서버 요청 코드 예시
 
 ```python
 import requests
@@ -160,9 +156,7 @@ def request_sd_image(prompt: str, image_base64: str) -> str:
     return response.json()["images"][0]
 ```
 
----
-
-## 7. Stable Diffusion 응답 base64 → 이미지 디코딩 및 저장/반환
+## g. Stable Diffusion 응답 base64 → 이미지 디코딩 및 저장/반환
 
 ```python
 import base64
@@ -183,55 +177,53 @@ def save_base64_image(base64_str: str, save_dir: str = "./results/") -> str:
     return save_path  # 또는 GCS 업로드 후 URL 반환
 ```
 
-> 사용 예시:
-> 
+- 사용 예시:
+    
+    ```python
+    result_path = save_base64_image(sd_response_base64)
+    ```
+    
+    - GCS에 업로드하기 위해, upload_to_gcs() 함수에 result_path를 넘기기
+    - `upload_to_gcs()` 함수 (GCS 업로드 + URL 반환)
+        
+        ```python
+        from google.cloud import storage
+        
+        def upload_to_gcs(
+            local_path: str,
+            bucket_name: str,
+            gcs_path: str,
+            credentials_path: str
+        ) -> str:
+            """
+            로컬 파일을 GCS에 업로드하고 공개 URL 반환
+        
+            Args:
+                local_path (str): 업로드할 로컬 파일 경로
+                bucket_name (str): GCS 버킷 이름
+                gcs_path (str): GCS 내 저장 경로 (예: "stylized/user1/image.jpg")
+                credentials_path (str): 서비스 계정 키 JSON 경로
+        
+            Returns:
+                str: 업로드된 이미지의 GCS 공개 URL
+            """
+            # GCS 클라이언트 초기화
+            client = storage.Client.from_service_account_json(credentials_path)
+            bucket = client.bucket(bucket_name)
+            blob = bucket.blob(gcs_path)
+        
+            # 파일 업로드
+            blob.upload_from_filename(local_path)
+        
+            # 공개 URL 반환
+            return f"https://storage.googleapis.com/{bucket_name}/{gcs_path}"
+        ```
+        
 
-```python
-result_path = save_base64_image(sd_response_base64)
-```
+## h. 플로우 요약 문장
 
-> GCS에 업로드하기 위해, upload_to_gcs() 함수에 result_path를 넘기기
-> 
-
-### `upload_to_gcs()` 함수 (GCS 업로드 + URL 반환)
-
-```python
-from google.cloud import storage
-
-def upload_to_gcs(
-    local_path: str,
-    bucket_name: str,
-    gcs_path: str,
-    credentials_path: str
-) -> str:
-    """
-    로컬 파일을 GCS에 업로드하고 공개 URL 반환
-
-    Args:
-        local_path (str): 업로드할 로컬 파일 경로
-        bucket_name (str): GCS 버킷 이름
-        gcs_path (str): GCS 내 저장 경로 (예: "stylized/user1/image.jpg")
-        credentials_path (str): 서비스 계정 키 JSON 경로
-
-    Returns:
-        str: 업로드된 이미지의 GCS 공개 URL
-    """
-    # GCS 클라이언트 초기화
-    client = storage.Client.from_service_account_json(credentials_path)
-    bucket = client.bucket(bucket_name)
-    blob = bucket.blob(gcs_path)
-
-    # 파일 업로드
-    blob.upload_from_filename(local_path)
-
-    # 공개 URL 반환
-    return f"https://storage.googleapis.com/{bucket_name}/{gcs_path}"
-```
-
----
-
-## 🧾 전체 Stable Diffusion 스타일 변환 처리 플로우 (요약 문단)
-
-> 백엔드에서 이미지 파일명과 원하는 스타일명이 전달되면, CPU 서버는 해당 이미지를 base64로 인코딩하고, Gemini API에 예시 프롬프트와 함께 요청을 보내 이미지 스타일에 적합한 태그 기반 텍스트 프롬프트를 생성. 
-이후 이 프롬프트에 스타일명, 고정된 표현 방식, LoRA 태그를 조합하여 최종 프롬프트를 구성하고, 고정된 negative prompt와 함께 Stable Diffusion GPU 서버로 API 요청을 전송. 응답으로 받은 base64 이미지는 로컬에 저장되거나 GCS에 업로드되며, 최종적으로 저장된 이미지의 경로(URL)가 반환.
->
+- 백엔드에서 이미지 파일명과 원하는 스타일명이 전달되면, CPU 서버는 해당 이미지를 base64로 인코딩하고,
+    - Gemini API에 예시 프롬프트와 함께 요청을 보내 이미지 스타일에 적합한 태그 기반 텍스트 프롬프트를 생성.
+- 이후 이 프롬프트에 스타일명, 고정된 표현 방식, LoRA 태그를 조합하여 최종 프롬프트를 구성하고,
+    - 고정된 negative prompt와 함께 Stable Diffusion GPU 서버로 API 요청을 전송.
+    - 응답으로 받은 base64 이미지는 로컬에 저장되거나 GCS에 업로드되며, 최종적으로 저장된 이미지의 경로(URL)가 반환.
