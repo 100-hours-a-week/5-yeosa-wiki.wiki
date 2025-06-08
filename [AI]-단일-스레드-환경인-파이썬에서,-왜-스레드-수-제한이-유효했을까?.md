@@ -1,9 +1,3 @@
-# 왜 GIL에도 불구하고, torch.set_num_threads가 유효할까?
-
-진행 상태: 완료
-상위 작업: CLIP (https://www.notion.so/CLIP-1d954217ba3f80bcb11ee0b50b7cc772?pvs=21)
-WIKI: https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BAI%5D-%EB%8B%A8%EC%9D%BC-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%99%98%EA%B2%BD%EC%9D%B8-%ED%8C%8C%EC%9D%B4%EC%8D%AC%EC%97%90%EC%84%9C,-%EC%99%9C-%EC%8A%A4%EB%A0%88%EB%93%9C-%EC%88%98-%EC%A0%9C%ED%95%9C%EC%9D%B4-%EC%9C%A0%ED%9A%A8%ED%96%88%EC%9D%84%EA%B9%8C%3F
-
 # 1. 이 생각이 들게 된 계기
 
 - 기본적으로 Python은 GIL로 인해 **단일 스레드 환경**으로 작동하는 것으로 알고 있었음.
