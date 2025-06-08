@@ -1,5 +1,7 @@
 [스레드 분리(run_in_executor)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%B6%84%EB%A6%AC(run_in_executor))
+
 [[Deprecated] Serial Task Queue 구현](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BDeprecated%5D-Serial-Task-Queue-%EA%B5%AC%ED%98%84)
+
 [semaphore 설정]()
 
 # 1. 메시지 큐 → 적절하지 않음
