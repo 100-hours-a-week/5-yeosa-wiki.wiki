@@ -162,7 +162,7 @@
     - [[Gunicorn] 모델 preload 주의 사항 (프로세스 간 리소스 공유 이슈)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%AA%A8%EB%8D%B8-preload-%EC%A3%BC%EC%9D%98-%EC%82%AC%ED%95%AD-(%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EA%B0%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EA%B3%B5%EC%9C%A0-%EC%9D%B4%EC%8A%88))
     - [[Gunicorn] 멀티 프로세스 서버 로그 분석](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%9C%EB%B2%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EC%84%9D)
     - [[Redis] 도입 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BRedis%5D-%EB%8F%84%EC%9E%85-%EC%A7%84%ED%96%89)
-    - [추후 도입하 사항들](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B6%94%ED%9B%84-%EB%8F%84%EC%9E%85%ED%95%A0-%EC%82%AC%ED%95%AD%EB%93%A4)
+    - [추후 도입할 사항들](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B6%94%ED%9B%84-%EB%8F%84%EC%9E%85%ED%95%A0-%EC%82%AC%ED%95%AD%EB%93%A4)
   - 메시지 큐 & Kafka 도입 계획
     - [우리 서비스에 메시지 큐 도입이 적절한 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85%EC%9D%B4-%EC%A0%81%EC%A0%88%ED%95%9C-%EC%9D%B4%EC%9C%A0)
     - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)  
