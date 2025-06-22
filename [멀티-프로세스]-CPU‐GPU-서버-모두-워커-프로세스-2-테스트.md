@@ -32,7 +32,7 @@ cpu worker: 3, gpu worker: 2
     - 그런데 cpu 워커 감소로 categories 요청 처리까지 병렬성 제한함
     - gpu 서버 embedding 경합 완화의 효과(긍정)와 cpu 서버 categories 처리 속도 제한(부정)을 동시에 가짐
 
-|  | gpu 싱글 프로세스 | gpu 워커 프로세스 2개
+| gpu 싱글 프로세스 | gpu 워커 프로세스 2개
 (cpu 워커 3개) | cpu gpu 모두 
 워커 프로세스 2개 | 비교  |
 | --- | --- | --- | --- | --- |
