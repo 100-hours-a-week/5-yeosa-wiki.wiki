@@ -131,7 +131,6 @@
 
 ### a. 완료 사항
   - [CORS 검토](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CORS-%EA%B2%80%ED%86%A0)
-  - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
   - 이미지 로딩 개선
     - [로딩 방식 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A1%9C%EB%94%A9-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0)
     - [비동기 구조 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B9%84%EB%8F%99%EA%B8%B0-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
@@ -157,7 +156,7 @@
     - [GPU 사용 최적화를 위해 개선한 코드](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/GPU-%EC%82%AC%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%B4-%EA%B0%9C%EC%84%A0%ED%95%9C-%EC%BD%94%EB%93%9C)
     - [[도입 무산] CPU - GPU 이미지와 태스크 결과 전송 구현](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%8F%84%EC%9E%85-%EB%AC%B4%EC%82%B0%5D-CPU-%E2%80%90-GPU-%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80-%ED%83%9C%EC%8A%A4%ED%81%AC-%EA%B2%B0%EA%B3%BC-%EC%A0%84%EC%86%A1-%EA%B5%AC%ED%98%84)
     - [CPU - GPU 연동 부하테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CPU-%E2%80%90-GPU-%EC%97%B0%EB%8F%99-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
-  - GPPU 모델 서빙 최적화
+  - GPU 모델 서빙 최적화
     - [Multi Stream 도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Multi-Stream-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
     - [로깅을 통해 태스크별 소요 시간 파악](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A1%9C%EA%B9%85%EC%9D%84-%ED%86%B5%ED%95%B4-%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EC%86%8C%EC%9A%94-%EC%8B%9C%EA%B0%84-%ED%8C%8C%EC%95%85)
     - [이미지 전처리 과정 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%A0%84%EC%B2%98%EB%A6%AC-%EA%B3%BC%EC%A0%95-%EA%B0%9C%EC%84%A0)
@@ -182,6 +181,7 @@
     - [우리 서비스에 메시지 큐 도입이 적절한 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85%EC%9D%B4-%EC%A0%81%EC%A0%88%ED%95%9C-%EC%9D%B4%EC%9C%A0)
     - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
     - [카프카 도입 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B9%B4%ED%94%84%EC%B9%B4-%EB%8F%84%EC%9E%85-%EC%84%A4%EA%B3%84)
+  - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
 ### c. 관련 지식
   - [FastAPI + Uvicorn 동작 원리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI---Uvicorn-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
   - [FastAPI 요청 처리 흐름](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84)
@@ -209,6 +209,8 @@
   - [[리팩토링] mypy를 이용한 타입힌트, 서브 클래스 시그니처 불일치, 타입 불일치 리팩토링](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%5D-mypy%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%ED%83%80%EC%9E%85%ED%9E%8C%ED%8A%B8,-%EC%84%9C%EB%B8%8C-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98-%EB%B6%88%EC%9D%BC%EC%B9%98,-%ED%83%80%EC%9E%85-%EB%B6%88%EC%9D%BC%EC%B9%98-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)
   - [[트러블 슈팅] torch 2.5.1 버전 설치 문제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-torch-2.5.1-%EB%B2%84%EC%A0%84-%EC%84%A4%EC%B9%98-%EB%AC%B8%EC%A0%9C)
   - [[트러블 슈팅] 도커로 서버 실행 시 문제점 파악을 위해 로깅 추가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EB%8F%84%EC%BB%A4%EB%A1%9C-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89-%EC%8B%9C-%EB%AC%B8%EC%A0%9C%EC%A0%90-%ED%8C%8C%EC%95%85%EC%9D%84-%EC%9C%84%ED%95%B4-%EB%A1%9C%EA%B9%85-%EC%B6%94%EA%B0%80)
+  - [[트러블 슈팅] artifact registry에 이미지 등록
+](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-artifact-registry%EC%97%90-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%93%B1%EB%A1%9D)
 ### c. 관련 지식
   - [FastAPI 로깅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EB%A1%9C%EA%B9%85)
 
