@@ -106,9 +106,9 @@
 
 ## c. 전체 생성 흐름
 
-/Users/simon.lee/Downloads/59f10df6-b32b-4da9-b757-f1f99e73ada7_Export-e996865e-343f-4549-8a62-4970dc1f695e/🏞️ 온기 AI 1d754217ba3f80a88852ca62770f8aa0/설계 1d754217ba3f805a91aaf2d1849c43da/[이미지 스타일 변환] Stable Diffusion과 활용  21854217ba3f8030b750d4d2ec216b7d/스크린샷_2025-06-20_오후_3.47.39.png
-/Users/simon.lee/Downloads/59f10df6-b32b-4da9-b757-f1f99e73ada7_Export-e996865e-343f-4549-8a62-4970dc1f695e/🏞️ 온기 AI 1d754217ba3f80a88852ca62770f8aa0/설계 1d754217ba3f805a91aaf2d1849c43da/[이미지 스타일 변환] Stable Diffusion과 활용  21854217ba3f8030b750d4d2ec216b7d/스크린샷_2025-06-20_오후_4.00.51.png
-![1_Ah26iHT7hKahvfXXOInb3A.webp](%5B%E1%84%8B%E1%85%B5%E1%84%86%E1%85%B5%E1%84%8C%E1%85%B5%20%E1%84%89%E1%85%B3%E1%84%90%E1%85%A1%E1%84%8B%E1%85%B5%E1%86%AF%20%E1%84%87%E1%85%A7%E1%86%AB%E1%84%92%E1%85%AA%E1%86%AB%5D%20Stable%20Diffusion%E1%84%80%E1%85%AA%20%E1%84%92%E1%85%AA%E1%86%AF%E1%84%8B%E1%85%AD%E1%86%BC%20%2021854217ba3f8030b750d4d2ec216b7d/1_Ah26iHT7hKahvfXXOInb3A.webp)
+<img width="690" alt="스크린샷_2025-06-20_오후_3 47 39" src="https://github.com/user-attachments/assets/e9b3a32b-e326-4b66-a873-0cc16dd12d9d" />
+
+
 
 1. 랜덤 노이즈 latent 생성
 2. CLIP으로 프롬프트 → 임베딩
