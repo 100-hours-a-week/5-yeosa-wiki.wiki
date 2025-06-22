@@ -235,7 +235,7 @@ task_func = partial(
 | 평균 임베딩 시간 (`embedding_duration`) | **3099ms** | **2958ms** |
 | 평균 HTTP 응답 시간 (`http_req_duration`) | 3.09s | 2.95s |
 | 평균 전체 iteration 시간 (`iteration_duration`) | 7.08s | 6.94s |
-| GPU 사용률 | ~20% | ~20% |
+| GPU 사용률 | ~50% | ~50% |
 | GPU vRAM 사용량 | **11.86% (~1.9GB)** | **13.66% (~2.2GB)** |
 | CPU 사용률 | **최대 90%** | **최대 90%** |
 
@@ -251,7 +251,7 @@ task_func = partial(
 
 → **즉, stream 4는 실제로 일부 병렬화를 해내긴 했다**는 의미
 
-### 나. **GPU 사용률은 여전히 낮다 (둘 다 20%)**
+### 나. **GPU 사용률은 여전히 낮다 (둘 다 40%)**
 
 이건 **병렬 커널이 GPU를 꽉 채우지 못한다는 것**을 의미
 
@@ -289,13 +289,3 @@ task_func = partial(
 
 - 이미 CPU 병목 → GPU가 놀고 있음
 - stream 수를 늘려봐야 더 많은 커널을 던질 CPU 여력이 없음
-
-## b. 추천 개선 방향
-
-| 제안 | 설명 |
-| --- | --- |
-| Gunicorn 도입 | 각 worker가 독립적으로 CPU와 GPU 자원을 씀 → CPU 병목 완화 가능 |
-| `.to(device)`를 stream 안으로 이동 | 메모리 복사 병목 최소화 (`non_blocking=True` 포함) |
-| `torch.cuda.synchronize(stream)` 삽입 | 정확한 GPU 연산 타이밍 측정 가능 |
-| 이미지 로딩 최적화 | PIL → OpenCV, `cv2.IMREAD_UNCHANGED`, async 로더, pinned memory 등 |
-| 프로파일링 도구 사용 | `torch.profiler`, `nvprof`, `nsight`로 커널별 시간 확인 |
