@@ -10,6 +10,8 @@
 - [컨벤션](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [개발 세팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B0%9C%EB%B0%9C-%EC%84%B8%ED%8C%85)
 - [실행 스크립트 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%8B%A4%ED%96%89-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%A0%95%EB%A6%AC)
+- [멀티 프로세스 & 레디스 터미널 명령어 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-&-%EB%A0%88%EB%94%94%EC%8A%A4-%ED%84%B0%EB%AF%B8%EB%84%90-%EB%AA%85%EB%A0%B9%EC%96%B4-%EC%A0%95%EB%A6%AC)
+- [CPU/GPU 사용량 로깅(in GCP)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CPU-GPU-%EC%82%AC%EC%9A%A9%EB%9F%89-%EB%A1%9C%EA%B9%85(in-GCP))
 
 </details>
 
@@ -117,6 +119,7 @@
   - [[카테고리 분류] CLIP 이미지 임베딩과 텍스트 임베딩이 따로 군집을 이루는 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%B6%84%EB%A5%98%5D-CLIP-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%9E%84%EB%B2%A0%EB%94%A9%EC%9D%B4-%EB%94%B0%EB%A1%9C-%EA%B5%B0%EC%A7%91%EC%9D%84-%EC%9D%B4%EB%A3%A8%EB%8A%94-%EC%9D%B4%EC%9C%A0)
   - [[저품질 사진 필터링] Quality Assessment 방식](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%A0%80%ED%92%88%EC%A7%88-%EC%82%AC%EC%A7%84-%ED%95%84%ED%84%B0%EB%A7%81%5D-Quality-Assessment-%EB%B0%A9%EC%8B%9D)
   - [[하이라이트 사진 추천] CLIP knows image aesthetics 논문 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-CLIP-knows-image-aesthetics-%EB%85%BC%EB%AC%B8-%EC%9A%94%EC%95%BD)
+  - [[이미지 스타일 변환] Stable Diffusion과 활용 방식](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%8A%A4%ED%83%80%EC%9D%BC-%EB%B3%80%ED%99%98%5D-Stable-Diffusion%EA%B3%BC-%ED%99%9C%EC%9A%A9-%EB%B0%A9%EC%8B%9D)
 
 </details>
 
@@ -132,6 +135,7 @@
   - 이미지 로딩 개선
     - [로딩 방식 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A1%9C%EB%94%A9-%EB%B0%A9%EC%8B%9D-%EA%B0%9C%EC%84%A0)
     - [비동기 구조 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B9%84%EB%8F%99%EA%B8%B0-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
+    - [GPU 서버에서 이미지 로딩 및 디코딩 최적화 시도](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/GPU-%EC%84%9C%EB%B2%84%EC%97%90%EC%84%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%A1%9C%EB%94%A9-%EB%B0%8F-%EB%94%94%EC%BD%94%EB%94%A9-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%8B%9C%EB%8F%84)
   - CPU 서버 과부하 대응(MVP)
     - [def → async def 변환](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/def-%E2%86%92-async-def-%EB%B3%80%ED%99%98)
     - [FastAPI 동작 원리를 활용한 전략](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%A0%84%EB%9E%B5)
@@ -151,21 +155,33 @@
     - [구조 요약](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B5%AC%EC%A1%B0-%EC%9A%94%EC%95%BD)
     - [고려 사항](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EA%B3%A0%EB%A0%A4-%EC%82%AC%ED%95%AD)
     - [GPU 사용 최적화를 위해 개선한 코드](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/GPU-%EC%82%AC%EC%9A%A9-%EC%B5%9C%EC%A0%81%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%B4-%EA%B0%9C%EC%84%A0%ED%95%9C-%EC%BD%94%EB%93%9C)
-### b. 향후 계획
-  - GPU에서 모델 병렬 처리 계획
+    - [[도입 무산] CPU - GPU 이미지와 태스크 결과 전송 구현](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%8F%84%EC%9E%85-%EB%AC%B4%EC%82%B0%5D-CPU-%E2%80%90-GPU-%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80-%ED%83%9C%EC%8A%A4%ED%81%AC-%EA%B2%B0%EA%B3%BC-%EC%A0%84%EC%86%A1-%EA%B5%AC%ED%98%84)
+    - [CPU - GPU 연동 부하테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CPU-%E2%80%90-GPU-%EC%97%B0%EB%8F%99-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
+  - GPPU 모델 서빙 최적화
     - [Multi Stream 도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Multi-Stream-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
-    - [왜 Multi Stream이 효과가 없는가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%99%9C-Multi-Stream%EC%9D%B4-%ED%9A%A8%EA%B3%BC%EA%B0%80-%EC%97%86%EB%8A%94%EA%B0%80)
-    - [병목지점 식별 테스트(Embedding 생략)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B3%91%EB%AA%A9%EC%A7%80%EC%A0%90-%EC%8B%9D%EB%B3%84-%ED%85%8C%EC%8A%A4%ED%8A%B8(Embedding-%EC%83%9D%EB%9E%B5))
-  - 멀티 스레드 → 멀테 프로세스 & Redis 구조 변경
+    - [로깅을 통해 태스크별 소요 시간 파악](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A1%9C%EA%B9%85%EC%9D%84-%ED%86%B5%ED%95%B4-%ED%83%9C%EC%8A%A4%ED%81%AC%EB%B3%84-%EC%86%8C%EC%9A%94-%EC%8B%9C%EA%B0%84-%ED%8C%8C%EC%95%85)
+    - [이미지 전처리 과정 개선](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%A0%84%EC%B2%98%EB%A6%AC-%EA%B3%BC%EC%A0%95-%EA%B0%9C%EC%84%A0)
+    - [CPU 교체 후 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CPU-%EA%B5%90%EC%B2%B4-%ED%9B%84-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [배치 처리 도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%B0%B0%EC%B9%98-%EC%B2%98%EB%A6%AC-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [torch.set_num_threads 제한 후 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/torch.set_num_threads-%EC%A0%9C%ED%95%9C-%ED%9B%84-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [Multi Stream 재도입 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Multi-Stream-%EC%9E%AC%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+  - 멀티 스레드 → 멀테 프로세스
     - [[Gunicorn] gunicorn.config.py 구성 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-gunicorn.config.py-%EA%B5%AC%EC%84%B1-%EC%84%A4%EA%B3%84)
     - [[Gunicorn] 멀티 프로세스 아키텍쳐 Docker 활용 관련](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-Docker-%ED%99%9C%EC%9A%A9-%EA%B4%80%EB%A0%A8)
     - [[Gunicorn] 모델 preload 주의 사항 (프로세스 간 리소스 공유 이슈)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%AA%A8%EB%8D%B8-preload-%EC%A3%BC%EC%9D%98-%EC%82%AC%ED%95%AD-(%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EA%B0%84-%EB%A6%AC%EC%86%8C%EC%8A%A4-%EA%B3%B5%EC%9C%A0-%EC%9D%B4%EC%8A%88))
     - [[Gunicorn] 멀티 프로세스 서버 로그 분석](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BGunicorn%5D-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%9C%EB%B2%84-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EC%84%9D)
     - [[Redis] 도입 진행](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5BRedis%5D-%EB%8F%84%EC%9E%85-%EC%A7%84%ED%96%89)
-    - [추후 도입할 사항들](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B6%94%ED%9B%84-%EB%8F%84%EC%9E%85%ED%95%A0-%EC%82%AC%ED%95%AD%EB%93%A4)
+    - [[멀티 프로세스][CPU server] 단일 프로세스 → 멀티 프로세스 (병목 개선 및 트러블 슈팅)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D%5Bcpu-server%5D-%EB%8B%A8%EC%9D%BC-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%E2%86%92-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-(%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0-%EB%B0%8F-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85))
+    - [[멀티 프로세스][both server]  멀티 프로세스 (병목 개선 및 트러블 슈팅)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D%5Bboth-server%5D--%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-(%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0-%EB%B0%8F-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85))
+    - [[멀티 프로세스] 단일 프로세스, 멀티 프로세스 성능 비교(리소스 사용량, 테스크별 지연시간)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-%EB%8B%A8%EC%9D%BC-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4,-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90(%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%82%AC%EC%9A%A9%EB%9F%89,-%ED%85%8C%EC%8A%A4%ED%81%AC%EB%B3%84-%EC%A7%80%EC%97%B0%EC%8B%9C%EA%B0%84))
+    - [[멀티 프로세스] GPU 서버 워커 프로세스 3→2 감축 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-GPU-%EC%84%9C%EB%B2%84-%EC%9B%8C%EC%BB%A4-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-3%E2%86%922-%EA%B0%90%EC%B6%95-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+    - [[멀티 프로세스] CPU-GPU 서버 모두 워커 프로세스 2 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-CPU%E2%80%90GPU-%EC%84%9C%EB%B2%84-%EB%AA%A8%EB%91%90-%EC%9B%8C%EC%BB%A4-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-2-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+
+### b. 향후 계획
   - 메시지 큐 & Kafka 도입 계획
     - [우리 서비스에 메시지 큐 도입이 적절한 이유](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90-%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85%EC%9D%B4-%EC%A0%81%EC%A0%88%ED%95%9C-%EC%9D%B4%EC%9C%A0)
-    - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)  
+    - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
+    - [카프카 도입 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B9%B4%ED%94%84%EC%B9%B4-%EB%8F%84%EC%9E%85-%EC%84%A4%EA%B3%84)
 ### c. 관련 지식
   - [FastAPI + Uvicorn 동작 원리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI---Uvicorn-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
   - [FastAPI 요청 처리 흐름](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84)
