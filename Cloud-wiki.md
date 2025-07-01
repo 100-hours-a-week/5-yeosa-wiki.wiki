@@ -50,7 +50,7 @@
 [Fail2Ban 기반 침입 차단 및 Discord 실시간 알림 대응 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Fail2Ban-%EA%B8%B0%EB%B0%98-%EC%B9%A8%EC%9E%85-%EC%B0%A8%EB%8B%A8-%EB%B0%8F-Discord-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%95%8C%EB%A6%BC-%EB%8C%80%EC%9D%91-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
 ---
-<h1><strong>TroubleShooting</strong></h1>
+### TroubleShooting
 
 단일 인스턴스
 
