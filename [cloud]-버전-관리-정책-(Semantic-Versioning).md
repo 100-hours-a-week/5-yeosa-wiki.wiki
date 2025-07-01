@@ -157,11 +157,3 @@ MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]
 | Release Note 작성 | 모든 운영 버전은 GitHub Release로 문서화 |
 | 자동화 연동 | tag → build → 배포까지 자동화 |
 | :latest 지양 | 항상 명시적 버전 사용 |
-
----
-
-📌 **추가 제안**
-
-원하시면 [version.sh](http://version.sh/) 또는 release.yml 자동화 스크립트도 함께 작성해드릴 수 있습니다.
-
-예: main 브랜치 + tag 존재 시 → 자동으로 CHANGELOG 생성 및 릴리즈 업로드 등.
