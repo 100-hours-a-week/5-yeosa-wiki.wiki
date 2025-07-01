@@ -24,6 +24,10 @@
 ---
 단일 인스턴스
 
+[Proxy Server?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Proxy-Serve%3F)<br>
+
+[VPN? IPsec VPN?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-VPN-%EB%8F%84%EC%9E%85-%EB%B0%8F-IPsec-VPN-%EC%84%A0%ED%83%9D%3F)<br>
+
 [Sentry 연동 및 Discord 알림 설정 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Sentry-%EC%97%B0%EB%8F%99-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%84%A4%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
 [버전 관리 정책 (Semantic Versioning)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-%EC%A0%95%EC%B1%85-(Semantic-Versioning)) <br>
@@ -38,6 +42,8 @@
 
 ---
 3tier
+
+[CDN?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CDN%3F)<br>
 
 [Spring Boot 로그 S3 자동 저장 및 Discord 알림 시스템](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Spring-Boot-%EB%A1%9C%EA%B7%B8-S3-%EC%9E%90%EB%8F%99-%EC%A0%80%EC%9E%A5-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%8B%9C%EC%8A%A4%ED%85%9C)<br>
 
