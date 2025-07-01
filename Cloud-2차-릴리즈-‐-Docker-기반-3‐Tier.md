@@ -8,6 +8,7 @@
 
 <h1><strong>관련 문서</strong></h1>
 
+[Sentry 연동 및 Discord 알림 설정 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Sentry-%EC%97%B0%EB%8F%99-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%84%A4%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 [버전 관리 정책 (Semantic Versioning)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-%EC%A0%95%EC%B1%85-(Semantic-Versioning)) <br>
 [APM 도입 ‐ SigNoz](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-APM-%EB%8F%84%EC%9E%85-%E2%80%90-SigNoz)
 [GCP Cloud Armor 보안 정책 구성 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-GCP-Cloud-Armor-%EB%B3%B4%EC%95%88-%EC%A0%95%EC%B1%85-%EA%B5%AC%EC%84%B1-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
@@ -16,6 +17,7 @@
 
 <h1><strong>TroubleShooting</strong></h1>
 
+[Sentry set‐commits 오류 트러블슈팅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud-%E2%80%90-troubleshooting%5D-Sentry-set%E2%80%90commits-%EC%98%A4%EB%A5%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)<br>
 [GitHub Actions Runner 환경 오동작 트러블슈팅 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud-%E2%80%90-troubleshooting%5D-GitHub-Actions-Runner-%ED%99%98%EA%B2%BD-%EC%98%A4%EB%8F%99%EC%9E%91-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
 # 프로젝트 인프라 기술 도입 보고서
