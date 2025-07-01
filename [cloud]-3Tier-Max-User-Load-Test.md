@@ -42,30 +42,23 @@ export const options = {
 - **테스트 기간 (Duration)**: 20분 (15분 램프업 → 5분 램프다운)
 - **최대 VUs (vus_max)**: 200
 
-### **4.2 Counters & Rates**
+### 4.2 Counters & Rates
 
-| **지표** | **Count** | **Rate** |
-| --- | --- | --- |
-| 수신 데이터량
-(data_received) | 14.1 GB | 11.8 MB/s |
-| 전송 데이터량
-(data_sent) | 11.8 GB | 9.8 MB/s |
-| HTTP 요청 수
-(http_reqs) | 61,200 | 50.91 req/s |
-| Iterations | 13,500 | 11.23 iter/s |
-| HTTP 실패율
-(http_req_failed) | 0 건 | 0.01 /s |
+| **지표**                          | **Count** | **Rate**       |
+|----------------------------------|----------:|---------------:|
+| 수신 데이터량 (data_received)     |   14.1 GB | 11.8 MB/s      |
+| 전송 데이터량 (data_sent)         |   11.8 GB |  9.8 MB/s      |
+| HTTP 요청 수 (http_reqs)         |   61,200  | 50.91 req/s    |
+| Iterations                       |   13,500  | 11.23 iter/s   |
+| HTTP 실패율 (http_req_failed)     |       0 건 |  0.01 /s       |
 
-### **4.3 Trends (응답·반복 소요 시간)**
+### 4.3 Trends (응답·반복 소요 시간)
 
-| **지표** | **평균 (avg)** | **중앙값 (med)** | **P90** | **P95** | **최대 (max)** |
-| --- | --- | --- | --- | --- | --- |
-| 전체 요청 소요 시간
-(http_req_duration) | 1 s | 65 ms | 4 s | 13 s | 30 s |
-| 서버 응답 대기 시간 (TTFB)
-(http_req_waiting) | 1 s | 61 ms | 4 s | 13 s | 30 s |
-| 사이클당 전체 소요 시간
-(iteration_duration) | 9 s | 3 s | 28 s | 31 s | 1 m |
+| **지표**                                    | **평균 (avg)** | **중앙값 (med)** | **P90** | **P95** | **최대 (max)** |
+|---------------------------------------------|--------------:|-----------------:|--------:|--------:|---------------:|
+| 전체 요청 소요 시간 (http_req_duration)      |         1 s   |           65 ms  |   4 s   |  13 s   |          30 s  |
+| 서버 응답 대기 시간 (TTFB) (http_req_waiting) |         1 s   |           61 ms  |   4 s   |  13 s   |          30 s  |
+| 사이클당 전체 소요 시간 (iteration_duration)  |         9 s   |            3 s   |  28 s   |  31 s   |           1 m  |
 
 ---
 
