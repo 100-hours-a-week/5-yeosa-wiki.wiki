@@ -75,6 +75,7 @@ export const options = {
 1. **처리량 & 응답성**
     - VU 200 상태에서 HTTP 요청 약 50 req/s, Iteration 약 11 iter/s로 안정적 처리
     - p50 65 ms / p95 13 s 수준, 읽기 중심 시나리오(95%)에 대해 허용 범위 내 응답
+        - p95 기준 15s 예상 - 비동기 처리 방식으로 앨범을 생성해주기 때문에 허용범위
 2. **구성 한계**
     - 급격한 스파이크(순간 대량 업로드) 시에는 스케일링 지연 가능
     - 장시간 부하 → 스케일 인/아웃 사이클 검증 필요
@@ -97,6 +98,12 @@ export const options = {
     - 1시간 이상 지속 부하 → 스케일 인/아웃 주기 및 안정성 검증
 
 ---
+
+### 8. 보고서
+![image](https://github.com/user-attachments/assets/326e2a24-9f2c-45a9-bf23-601597a50e4e)
+![image](https://github.com/user-attachments/assets/1dd42067-ceef-47d8-ae96-d6519cafe929)
+
+
 
 ### 전체 스크립트
 
