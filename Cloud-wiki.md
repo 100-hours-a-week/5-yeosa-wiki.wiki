@@ -11,7 +11,7 @@
 - [3차 릴리즈 - EKS 전환 및 Helm 기반 배포](#3차-릴리즈---EKS-전환-및-Helm-기반-배포)
 - [4차 릴리즈 - 운영 최적화 및 리소스 보호](#4차-릴리즈---운영-최적화-및-리소스-보호)
 
-## 단계별 작업 및 관련 문서
+## 단계별 작업
 - [[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-1%EB%8B%A8%EA%B3%84:-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)  
 - [[2단계 - CI(지속적 통합) 파이프라인 구축]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)<br>
 - [[3단계 - CD(지속적 배포) 파이프라인 구축]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)<br>
@@ -20,8 +20,8 @@
 - [[6단계 - Kubernetes(AWS ECS or EKS)기반 배포 자동화]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-6%EB%8B%A8%EA%B3%84-:-Kubernetes(AWS-ECS-or-EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
 # 기술 도입 이유
-## [Cloud Why](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Why)
-## [Cloud Test](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Test)
+## [관련 문서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Why)
+## [Test](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Test)
 
 ## 릴리즈 요약
 
