@@ -6,8 +6,6 @@
 
 [Sentry 연동 및 Discord 알림 설정 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Sentry-%EC%97%B0%EB%8F%99-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%84%A4%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
-[버전 관리 정책 (Semantic Versioning)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-%EC%A0%95%EC%B1%85-(Semantic-Versioning)) <br>
-
 [APM 도입 ‐ SigNoz](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-APM-%EB%8F%84%EC%9E%85-%E2%80%90-SigNoz) <br>
 
 [GCP Cloud Armor 보안 정책 구성 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-GCP-Cloud-Armor-%EB%B3%B4%EC%95%88-%EC%A0%95%EC%B1%85-%EA%B5%AC%EC%84%B1-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
@@ -20,6 +18,8 @@
 3tier
 
 [CDN?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CDN%3F)<br>
+
+[버전 관리 정책 (Semantic Versioning)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC-%EC%A0%95%EC%B1%85-(Semantic-Versioning)) <br>
 
 [Spring Boot 로그 S3 자동 저장 및 Discord 알림 시스템](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Spring-Boot-%EB%A1%9C%EA%B7%B8-S3-%EC%9E%90%EB%8F%99-%EC%A0%80%EC%9E%A5-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%8B%9C%EC%8A%A4%ED%85%9C)<br>
 
