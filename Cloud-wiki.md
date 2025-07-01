@@ -21,7 +21,12 @@
 
 # 기술 도입 이유
 ## [관련 문서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Why)
-## [Test](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-Test)
+## Test
+[]()<br>
+[]()<br>
+[3Tier Max User Load Test](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-3Tier-Max-User-Load-Test)<br>
+[]()<br>
+[]()<br>
 
 ## 릴리즈 요약
 
