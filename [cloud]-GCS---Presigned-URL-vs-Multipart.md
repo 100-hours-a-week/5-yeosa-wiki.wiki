@@ -1,4 +1,4 @@
-<h3>(Test) GCS + Presigned URL vs Multipart</h3>
+<h3> GCS + Presigned URL vs Multipart</h3>
 <h2>이미지 업로드 성능 비교 – Multipart vs Presigned URL + GCS</h2>
 <h3>개요</h3>
 <p>기존 Spring Boot의 Multipart 업로드 방식과</p>
