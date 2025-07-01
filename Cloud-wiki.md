@@ -20,8 +20,17 @@
 - [[6단계 - Kubernetes(AWS ECS or EKS)기반 배포 자동화]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-6%EB%8B%A8%EA%B3%84-:-Kubernetes(AWS-ECS-or-EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
 ## [관련 문서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-%EA%B4%80%EB%A0%A8-%EB%AC%B8%EC%84%9C)<br>
+> **Ongi 프로젝트의 인프라 전략과 기술 선택의 전개 과정을 담은 문서입니다.** 
+> 각 릴리즈 단계마다 서비스 규모, 운영 효율성, 안정성 요구에 따라 
+> **적합한 기술과 아키텍처를 도입하고 검증한 근거**를 기록합니다.
 
 ## [TroubleShooting && Test](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/TroubleShooting-&&-Test) <br>
+> **Ongi 프로젝트의 운영 안정성 및 품질 보증을 위한 운영·검증 매뉴얼입니다.**<br>
+> • **트러블슈팅 가이드**<br>
+> 장애 증상별 진단 절차, 로그 분석·모니터링 기법, 재현 테스트와 원인 규명 과정을 단계별로 정리하고, 과거 사례별 해결 방안을 스크립트와 함께 기록하여 신속한 복구 역량을 확보합니다.<br>
+> • **테스트 페이지 안내**<br>
+> 유닛·통합·부하 테스트 환경 구성, 자동화 스크립트, 성능 측정 지표, 테스트 데이터 관리 방안을 릴리즈 단계별로 정리하고, 주요 테스트 케이스와 실제 수행 결과(로그·그래프 포함)를 기록하여 서비스 출시 전후 품질 보증의 근거로 활용합니다.
+
 
 ---
 
