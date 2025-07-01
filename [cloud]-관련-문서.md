@@ -1,8 +1,8 @@
 단일 인스턴스
 
-[Proxy Server?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Proxy-Serve%3F)<br>
+[Proxy Server?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Proxy-Server%3F)<br>
 
-[VPN? IPsec VPN?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-VPN-%EB%8F%84%EC%9E%85-%EB%B0%8F-IPsec-VPN-%EC%84%A0%ED%83%9D%3F)<br>
+[VPN? IPsec VPN?](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-VPN%3F-IPsec-VPN-%3F)<br>
 
 [Sentry 연동 및 Discord 알림 설정 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Sentry-%EC%97%B0%EB%8F%99-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%84%A4%EC%A0%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
