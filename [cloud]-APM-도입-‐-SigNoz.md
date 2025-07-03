@@ -73,7 +73,8 @@
 ## **6. 구현 및 운영 계획**
 
 - **아키텍처 다이어그램**
-![image](https://github.com/user-attachments/assets/e01c77df-820f-4b36-bc9e-cc1552fbdcfa)
+<img width="827" alt="스크린샷 2025-07-03 오후 3 17 06" src="https://github.com/user-attachments/assets/f4d29379-761e-4e69-abb8-98dbaf35726d" />
+
 
 - **구현 단계 요약**
     1. Secret Manager에 signoz_ingestion_key 등록
