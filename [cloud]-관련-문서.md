@@ -12,7 +12,7 @@
 
 [Self‐Hosted Runner & Flyway Migration Documentation](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Self%E2%80%90Hosted-Runner-&-Flyway-Migration-Documentation)<br>
 
-[GCP서버 자원 자동화 시스템 구축 (with Cloud Function Cloud Build)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-GCP%EC%84%9C%EB%B2%84-%EC%9E%90%EC%9B%90-%EC%9E%90%EB%8F%99%ED%99%94-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95-(with-Cloud-Function---Cloud-Build))<br>
+[GCP서버 자원 자동화 시스템 구축 및 운영시간 구분 (with Cloud Scheduler + Cloud Function + Cloud Build)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-GCP%EC%84%9C%EB%B2%84-%EC%9E%90%EC%9B%90-%EC%9E%90%EB%8F%99%ED%99%94-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95-%EB%B0%8F-%EC%9A%B4%EC%98%81%EC%8B%9C%EA%B0%84-%EA%B5%AC%EB%B6%84-(with-Cloud-Scheduler---Cloud-Function---Cloud-Build))<br>
 
 ---
 3tier
