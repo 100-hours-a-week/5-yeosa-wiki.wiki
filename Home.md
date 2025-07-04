@@ -82,4 +82,4 @@
 - [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki 바로가기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Backend-Wiki)
 - [Cloud Wiki 바로가기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-wiki)
-- [AI Wiki 바로가기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/AI-wiki)
+- [FastAPI server Wiki 바로가기](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-server-wiki)
