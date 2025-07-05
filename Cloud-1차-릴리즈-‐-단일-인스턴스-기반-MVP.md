@@ -11,8 +11,7 @@
 
 <h1><strong>관련 문서</strong></h1>
 
-[Spring Boot 로그 S3 자동 저장 및 Discord 알림 시스템](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Spring-Boot-%EB%A1%9C%EA%B7%B8-S3-%EC%9E%90%EB%8F%99-%EC%A0%80%EC%9E%A5-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%8B%9C%EC%8A%A4%ED%85%9C)<br>
-[MySQL 재해복구 전략 (Disaster Recovery Strategy)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-DB-%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EC%A0%84%EB%9E%B5)<br>
+[Spring Boot 로그 S3 자동 저장 및 Discord 알림 시스템](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Spring-Boot-%EB%A1%9C%EA%B7%B8-S3-%EC%9E%90%EB%8F%99-%EC%A0%80%EC%9E%A5-%EB%B0%8F-Discord-%EC%95%8C%EB%A6%BC-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 [MySQL, Bind Mount → Docker Named Volume](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-MySQL,-Bind-Mount-%E2%86%92-Docker-Named-Volume)<br>
 [CloudFront S3를 통한 커스텀 도메인 이미지 제공 구성 가이드](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-CloudFront---S3%EB%A5%BC-%ED%86%B5%ED%95%9C-%EC%BB%A4%EC%8A%A4%ED%85%80-%EB%8F%84%EB%A9%94%EC%9D%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%A0%9C%EA%B3%B5-%EA%B5%AC%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)<br>
 [Fail2Ban 기반 침입 차단 및 Discord 실시간 알림 대응 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Fail2Ban-%EA%B8%B0%EB%B0%98-%EC%B9%A8%EC%9E%85-%EC%B0%A8%EB%8B%A8-%EB%B0%8F-Discord-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%95%8C%EB%A6%BC-%EB%8C%80%EC%9D%91-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
