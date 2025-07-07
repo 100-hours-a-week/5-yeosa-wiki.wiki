@@ -186,7 +186,7 @@
   - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
   - FLUX 1 Kontext dev 모델 서빙 과정
     - [FLUX.1 Kontext (dev) 모델 (작성 중)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FLUX.1-Kontext-(dev)-%EB%AA%A8%EB%8D%B8)
-    - [Pytorch 추론 가속 기법 정리(https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pytorch-%EC%B6%94%EB%A1%A0-%EA%B0%80%EC%86%8D-%EA%B8%B0%EB%B2%95-%EC%A0%95%EB%A6%AC)
+    - [Pytorch 추론 가속 기법 정리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pytorch-%EC%B6%94%EB%A1%A0-%EA%B0%80%EC%86%8D-%EA%B8%B0%EB%B2%95-%EC%A0%95%EB%A6%AC)
     - [Pytorch 추론 가속 기법 테스트 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pytorch-%EC%B6%94%EB%A1%A0-%EA%B0%80%EC%86%8D-%EA%B8%B0%EB%B2%95-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B3%84%ED%9A%8D)
 
 ### c. 관련 지식
