@@ -175,6 +175,8 @@
     - [[멀티 프로세스] 단일 프로세스, 멀티 프로세스 성능 비교(리소스 사용량, 테스크별 지연시간)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-%EB%8B%A8%EC%9D%BC-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4,-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90(%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%82%AC%EC%9A%A9%EB%9F%89,-%ED%85%8C%EC%8A%A4%ED%81%AC%EB%B3%84-%EC%A7%80%EC%97%B0%EC%8B%9C%EA%B0%84))
     - [[멀티 프로세스] GPU 서버 워커 프로세스 3→2 감축 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-GPU-%EC%84%9C%EB%B2%84-%EC%9B%8C%EC%BB%A4-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-3%E2%86%922-%EA%B0%90%EC%B6%95-%ED%85%8C%EC%8A%A4%ED%8A%B8)
     - [[멀티 프로세스] CPU-GPU 서버 모두 워커 프로세스 2 테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%5D-CPU%E2%80%90GPU-%EC%84%9C%EB%B2%84-%EB%AA%A8%EB%91%90-%EC%9B%8C%EC%BB%A4-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-2-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+  - 클라우드 배포
+    - [CI/CD 최적화(CI 시간 최적화)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/CI-CD-%EC%B5%9C%EC%A0%81%ED%99%94)
 
 ### b. 향후 계획
   - 메시지 큐 & Kafka 도입 계획
@@ -182,6 +184,11 @@
     - [메시지 큐 도입 시나리오](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EB%A9%94%EC%8B%9C%EC%A7%80-%ED%81%90-%EB%8F%84%EC%9E%85-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
     - [카프카 도입 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%B9%B4%ED%94%84%EC%B9%B4-%EB%8F%84%EC%9E%85-%EC%84%A4%EA%B3%84)
   - [Python 성능 최적화(feat. HYPERCONNECT Tech Blog)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Python-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94(feat.-HYPERCONNECT-Tech-Blog))
+  - FLUX 1 Kontext dev 모델 서빙 과정
+    - [FLUX.1 Kontext (dev) 모델 (작성 중)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FLUX.1-Kontext-(dev)-%EB%AA%A8%EB%8D%B8)
+    - [Pytorch 추론 가속 기법 정리(https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pytorch-%EC%B6%94%EB%A1%A0-%EA%B0%80%EC%86%8D-%EA%B8%B0%EB%B2%95-%EC%A0%95%EB%A6%AC)
+    - [Pytorch 추론 가속 기법 테스트 계획](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Pytorch-%EC%B6%94%EB%A1%A0-%EA%B0%80%EC%86%8D-%EA%B8%B0%EB%B2%95-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B3%84%ED%9A%8D)
+
 ### c. 관련 지식
   - [FastAPI + Uvicorn 동작 원리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI---Uvicorn-%EB%8F%99%EC%9E%91-%EC%9B%90%EB%A6%AC)
   - [FastAPI 요청 처리 흐름](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EC%9A%94%EC%B2%AD-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84)
@@ -203,16 +210,22 @@
 <details>
 
 ### a. 기능 구현 관련
+  - [[트러블 슈팅] 레디스 일부 요청 임베딩 캐싱 실패 원인 파악](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-%EB%A0%88%EB%94%94%EC%8A%A4-%EC%9D%BC%EB%B6%80-%EC%9A%94%EC%B2%AD-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%BA%90%EC%8B%B1-%EC%8B%A4%ED%8C%A8-%EC%9B%90%EC%9D%B8-%ED%8C%8C%EC%95%85)
   - [[트러블 슈팅] 멀티프로세스 도입 테스트 Value is not an object: null](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-%EB%A9%80%ED%8B%B0%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%84%EC%9E%85-%ED%85%8C%EC%8A%A4%ED%8A%B8-Value-is-not-an-object:-null)
   - [[트러블 슈팅][하이라이트 사진 추천] Linear Probing 학습 과정](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D%5B%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%82%AC%EC%A7%84-%EC%B6%94%EC%B2%9C%5D-Linear-Probing-%ED%95%99%EC%8A%B5-%EA%B3%BC%EC%A0%95)
+  - [[트러블 슈팅] Redis too many connection](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-Redis-too-many-connection)
+  - [[트러블 슈팅] GPU 서버 멀티 프로세스 도입 (gunicorn cuda does not allow reinitialize)](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-GPU-%EC%84%9C%EB%B2%84-%EB%A9%80%ED%8B%B0-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EB%8F%84%EC%9E%85-(gunicorn-cuda-does-not-allow-reinitialize))
 ### b. 환경 관련
   - [[리팩토링] mypy를 이용한 타입힌트, 서브 클래스 시그니처 불일치, 타입 불일치 리팩토링](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81%5D-mypy%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%ED%83%80%EC%9E%85%ED%9E%8C%ED%8A%B8,-%EC%84%9C%EB%B8%8C-%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98-%EB%B6%88%EC%9D%BC%EC%B9%98,-%ED%83%80%EC%9E%85-%EB%B6%88%EC%9D%BC%EC%B9%98-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)
   - [[트러블 슈팅] torch 2.5.1 버전 설치 문제](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-torch-2.5.1-%EB%B2%84%EC%A0%84-%EC%84%A4%EC%B9%98-%EB%AC%B8%EC%A0%9C)
   - [[트러블 슈팅] 도커로 서버 실행 시 문제점 파악을 위해 로깅 추가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EB%8F%84%EC%BB%A4%EB%A1%9C-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89-%EC%8B%9C-%EB%AC%B8%EC%A0%9C%EC%A0%90-%ED%8C%8C%EC%95%85%EC%9D%84-%EC%9C%84%ED%95%B4-%EB%A1%9C%EA%B9%85-%EC%B6%94%EA%B0%80)
   - [[트러블 슈팅] artifact registry에 이미지 등록
 ](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-artifact-registry%EC%97%90-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%93%B1%EB%A1%9D)
+  - [[트러블 슈팅] from diffusers import FluxKontextPipeline 불가](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-from-diffusers-import-FluxKontextPipeline-%EB%B6%88%EA%B0%80)
+
 ### c. 관련 지식
   - [FastAPI 로깅](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/FastAPI-%EB%A1%9C%EA%B9%85)
+  - [모델 양자화 - bitsandbytes 작동 원리](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/bitsandbytes-%EC%9E%91%EB%8F%99-%EC%9B%90%EB%A6%AC)
 
 </details>
 
