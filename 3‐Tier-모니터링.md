@@ -168,6 +168,17 @@ Application 옵션
 - dev-ai-fastapi-gpu
 - prod-ai-fastapi
 - dev-ai-fastapi-gpu
+<img alt="image" src="https://github.com/user-attachments/assets/ec0757e8-7366-4e0c-865a-962679203ad6" />
+CPU
+<img alt="image" src="https://github.com/user-attachments/assets/d271a41b-b978-48bb-8694-d628f9b467d6" />
+GPU
+
+| 패널 제목 | 확인할 수 있는 지표 |
+| --- | --- |
+| Total Requests | 전체 API 요청 수의 누적 합계 |
+| Request Count | `/api/albums/categories` 등 엔드포인트 별 요청 수 |
+| Percent of 2xx Requests | 성공 요청 확률 |
+| PR 99 Requests Duration | 전체 요청 중 상위 1%에 해당하는 응답 시간 (최악의 상황에 가까운 응답 지연) |
 
 2. 시스템 모니터링
 - dev-ai
@@ -177,3 +188,51 @@ Application 옵션
 - prod-backend
 
 3. Kafka 모니터링
+<img alt="image" src="https://github.com/user-attachments/assets/6c1a8eea-0cd7-46f9-bb15-29e15a9be1da" />
+
+| 패널 제목 | 확인할 수 있는 지표 | 설명 |
+| --- | --- | --- |
+| **Message in per second** | 초당 수신 메시지 수 | 각 토픽(topic) 별로 얼마나 자주 메시지가 들어오고 있는지를 초 단위로 확인 |
+| **Message in per minute** | 분당 수신 메시지 수 | 초당보다 더 느슨한 단위로 메시지 유입량을 확인 가능 |
+| **Lag by Consumer Group** | 컨슈머 그룹별 Lag (지연량) | 각 컨슈머 그룹이 최신 오프셋을 얼마나 따라잡지 못하고 있는지를 나타냄 (Lag = 처리 안 된 메시지 수) |
+| **Message consume per minute** | 컨슈머 그룹별 분당 소비량 | 각 컨슈머 그룹이 얼마나 빠르게 메시지를 처리하고 있는지 파악 |
+| **Partitions per Topic** | 각 토픽의 파티션 수 | 스루풋 및 병렬 소비 성능에 영향을 주는 구성 요소로, 토픽마다 파티션 수가 어떻게 설정되어 있는지 시각화 |
+
+4. GPU 서버 모니터링
+<img alt="image" src="https://github.com/user-attachments/assets/ef8b06c3-52b8-487d-be90-baf2658a8f8a" />
+
+| 항목 | 설명 | 해석 |
+| --- | --- | --- |
+| **GPU 이름** | 사용 중인 GPU 모델 | GCP AI 플랫폼에서 자주 사용되는 모델 |
+| **P-State** | 성능 상태 (P0~P12) | 최상위 성능 모드로 동작 중 (Full Power) |
+| **GPU Utilization %** | GPU 연산 코어 사용률 | 현재 연산 작업 없음 (idle 상태) |
+| **Memory Allocation %** | 예약된 GPU 메모리 비율 | 일부 프로세스가 메모리만 잡고 있음 |
+| **Memory Utilization %** | 실제 메모리 사용률 | 실제 연산에서는 사용되지 않고 있음 |
+| **Power Draw %** | 전력 사용률 (TDP 대비) | GPU는 일부분만 활성화됨 (대기 or 경량 처리 중) |
+| **Temperature** | 현재 온도 | 정상, 낮은 온도 (idle 상태 추정) |
+| **Driver/VBIOS Version** | 드라이버 및 바이오스 정보 | 최신 드라이버 사용 가능성 |
+| **Memory Allocation (GB)** | 할당된 메모리 그래프 | 메모리는 로드됨 (inference 환경 추정) |
+| **Power Draw (W)** | 전력 소비량 그래프 | T4의 TDP가 70W임을 감안하면 절반 이하 |
+| **GPU Utilization (그래프)** | 시간대별 GPU 사용률 | 연산 처리가 없는 상태 지속 |
+| **Memory Utilization (그래프)** | 시간대별 메모리 사용률 | 연산용으로 메모리 사용되지 않음 |
+| **Clock Speeds** |  |  |
+| (Graphics / Video / SM / Memory) | 클럭 속도 (MHz or GHz) | 메모리는 로드되었으나 실제 연산 없음 (idle 시 유지 클럭 올라간 상태) |
+
+5. SpringBoot APM 모니터링
+
+| 영역 | 주요 정보 | 설명 |
+| --- | --- | --- |
+| Basic Statistics | Uptime, Heap/Non-Heap, Open File | 시스템 기본 정보 및 메모리 상태 |
+| CPU / Load | CPU 사용률, Load Average | 인스턴스 CPU 상태 및 부하 |
+| Thread & GC | GC 횟수, Stop-the-world 시간, 쓰레드 수 | GC 동작 및 성능 병목 여부 확인 |
+| Memory (Heap/Non-Heap/JVM) | JVM Heap 세부 영역별 사용량 | Eden/Old/Survivor/Metaspace 등 |
+| HikariCP | DB 커넥션 풀 상태 | 커넥션 수, 획득/사용 시간, Timeout 등 |
+| HTTP 요청 | 요청 수, 응답 시간 | 엔드포인트별 호출 추이 확인 |
+| Logback | INFO/ERROR 로그 카운트 | 오류 로그 발생 추이 |
+
+6. 로그 모니터링
+<img alt="image" src="https://github.com/user-attachments/assets/e92962e0-2d93-4ea4-9231-39fa74a64ab6" />
+
+7. MySQL 모니터링 대시보드
+<img alt="image" src="https://github.com/user-attachments/assets/35ca1f2a-68f1-4800-8112-42b28a4f3d8c" />
+- 노랑: prod / 초록: dev
