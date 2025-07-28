@@ -32,3 +32,5 @@
 [Fail2Ban 기반 침입 차단 및 Discord 실시간 알림 대응 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%5Bcloud%5D-Fail2Ban-%EA%B8%B0%EB%B0%98-%EC%B9%A8%EC%9E%85-%EC%B0%A8%EB%8B%A8-%EB%B0%8F-Discord-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%95%8C%EB%A6%BC-%EB%8C%80%EC%9D%91-%EB%B3%B4%EA%B3%A0%EC%84%9C)<br>
 
 [3-Tier 모니터링 보고서](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/3%E2%80%90Tier-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81)
+
+[K6를 이용한 온기 앨범 생성 부하테스트](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/K6%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%98%A8%EA%B8%B0-%EC%95%A8%EB%B2%94-%EC%83%9D%EC%84%B1-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
