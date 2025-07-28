@@ -169,9 +169,13 @@ Application 옵션
 - prod-ai-fastapi
 - dev-ai-fastapi-gpu
 <img alt="image" src="https://github.com/user-attachments/assets/ec0757e8-7366-4e0c-865a-962679203ad6" />
-CPU
+
+> CPU
+>
 <img alt="image" src="https://github.com/user-attachments/assets/d271a41b-b978-48bb-8694-d628f9b467d6" />
-GPU
+
+> GPU
+>
 
 | 패널 제목 | 확인할 수 있는 지표 |
 | --- | --- |
