@@ -23,8 +23,9 @@
 | MM/DD ~ | 작업 내용 |
 
 <br />
-## 설계 
-### 컨벤션 룰
+
+## 설계  
+### 컨벤션 룰  
 
 [개발 표준 및 구조 설계](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%ED%91%9C%EC%A4%80-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EC%84%A4%EA%B3%84)
 
