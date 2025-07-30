@@ -29,6 +29,7 @@
 
 ## Tech Spec.
 
+1. [인증 도메인](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/%EC%9D%B8%EC%A6%9D-%EB%8F%84%EB%A9%94%EC%9D%B8-Tech-Spec.)
 
 ### 코드 컨벤션 (Prettier & ESLint)
 **네이밍 규칙**
