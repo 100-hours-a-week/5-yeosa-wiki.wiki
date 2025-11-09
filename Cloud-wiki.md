@@ -8,8 +8,6 @@
 
 - [1차 릴리즈 - 단일 인스턴스 기반 MVP](#1차-릴리즈---단일-인스턴스-기반-mvp)
 - [2차 릴리즈 - Docker 기반 3-Tier](#2차-릴리즈---Docker-기반-3-Tier)
-- [3차 릴리즈 - EKS 전환 및 Helm 기반 배포](#3차-릴리즈---EKS-전환-및-Helm-기반-배포)
-- [4차 릴리즈 - 운영 최적화 및 리소스 보호](#4차-릴리즈---운영-최적화-및-리소스-보호)
 
 ## 단계별 작업
 - [[1단계 - Big Bang 방식 수작업 배포]](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/Cloud-%EA%B3%BC%EC%A0%9C-1%EB%8B%A8%EA%B3%84:-Big-Bang-%EB%B0%A9%EC%8B%9D-%EC%88%98%EC%9E%91%EC%97%85-%EB%B0%B0%ED%8F%AC)  
@@ -94,7 +92,6 @@
     - Transit Gateway 구성, EKS 다중 VPC 확장
 - **도입 기술:** EKS, Helm, Ingress-Nginx, ECR, ServiceAccount, TGW
 
-➡️ [[3차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/3.md)]
 
 ---
 
@@ -107,7 +104,6 @@
     - 태그 기반 비용 분석 체계화
     - 리소스 잠금(Locking), 기술 부채 정리
 
-➡️ [[4차 릴리즈 상세 페이지](https://github.com/100-hours-a-week/5-yeosa-wiki/wiki/releases/4.md)]
 
 ---
 
